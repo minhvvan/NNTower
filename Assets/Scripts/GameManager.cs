@@ -47,6 +47,19 @@ public class GameManager : Singleton<GameManager>
             }
         }
     }
+
+    public void SaveGameData()
+    {
+        string json = JsonUtility.ToJson(_gameData);
+        PlayerPrefs.SetString("GameData", json);
+        PlayerPrefs.Save();
+    }
+
+    public void LoadGameData()
+    {
+        string json = PlayerPrefs.GetString("GameState", "{}");
+        _gameData = JsonUtility.FromJson<GameData>(json);
+    }
 }
 
 
