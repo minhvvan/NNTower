@@ -12,6 +12,7 @@ public enum GameState
 
 public class GameManager : Singleton<GameManager>
 {
+    private GameData _gameData =  new GameData();
     private GameState _gameState = GameState.MainMenu;
     public SerializedDictionary<GameState, GameObject> CanvasDict = new ();
     
