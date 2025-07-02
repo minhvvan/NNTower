@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: adb9c12a8c6c949f7af83a3d238359d0, type: 3}
+  m_Name: vFolders Data
+  m_EditorClassIdentifier: 
+  folderDatas_byGuid:
+    keys:
+    - 99befe0e797654f45a058c64d9433abf
+    - 2c1c14de5e8911048a5ae5122fad70cb
+    - ac1d5736f3d0bd740b87e05f307aa628
+    - 109e9bdd0fcc649c5bc59085c35bdc83
+    - 70c88bb79d26b024790f7fa45c0c4952
+    - d7cbcf70f7e4b5742bb9034e91e7cf64
+    values:
+    - iconNameOrGuid: 
+      colorIndex: 4
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 8
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 6
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 2
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 1
+      isIconRecursive: 0
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 3
+      isIconRecursive: 0
+      isColorRecursive: 0
+  bookmarks:
+  - guid: 2c1c14de5e8911048a5ae5122fad70cb
+  - guid: ac1d5736f3d0bd740b87e05f307aa628
+  - guid: 99befe0e797654f45a058c64d9433abf
+  - guid: d7cbcf70f7e4b5742bb9034e91e7cf64
+  - guid: 109e9bdd0fcc649c5bc59085c35bdc83
+  - guid: 70c88bb79d26b024790f7fa45c0c4952
