@@ -13,18 +13,28 @@ public enum GameState
 public class GameManager : Singleton<GameManager>
 {
     public GameData Data { get; set; } = new GameData();
-    private GameState _gameState = GameState.MainMenu;
-    public SerializedDictionary<GameState, GameObject> CanvasDict = new ();
+    
+    private GameState _curGameState = GameState.MainMenu;
+    [SerializeField]
+    private SerializedDictionary<GameState, GameObject> CanvasDict = new ();
+    
     
     public void ChangeState(GameState state)
     {
-        if (_gameState == state) return;
-        
-        CanvasDict[_gameState].SetActive(false);
-        _gameState =  state;
-        CanvasDict[_gameState].SetActive(true);
+        if (_curGameState == state) return;
 
-        switch (_gameState)
+        if (CanvasDict.TryGetValue(_curGameState, out var prevCanvas))
+        {
+            prevCanvas.SetActive(false);
+        }
+        _curGameState =  state;
+        if (CanvasDict.TryGetValue(_curGameState, out var nextCanvas))
+        {
+            nextCanvas.SetActive(true);
+        }
+
+        //바뀐 게임 상태에 따른 동작 실행
+        switch (_curGameState)
         {
             case GameState.MainMenu:
                 break;
@@ -39,9 +49,10 @@ public class GameManager : Singleton<GameManager>
 
     public void Update()
     {
+        //테스트 코드
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            if (_gameState == GameState.MainMenu)
+            if (_curGameState == GameState.MainMenu)
             {
                 ChangeState(GameState.GamePlay);
             }
