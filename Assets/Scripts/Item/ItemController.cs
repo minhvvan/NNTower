@@ -40,4 +40,12 @@ public class ItemController : MonoBehaviour
             item.Use();
         }
     }
+
+    public void Initialize()
+    {
+        foreach (var pair in _itemDict)
+        {
+            pair.Value?.Clear();
+        }
+    }
 }

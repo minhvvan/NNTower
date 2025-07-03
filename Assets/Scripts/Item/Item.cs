@@ -16,6 +16,10 @@ public abstract class Item : MonoBehaviour
         _itemNum--;
         OnUse();
     }
+    public void Clear()
+    {
+        _itemNum = 0;
+    }
     
     public abstract void OnUse();
 }
