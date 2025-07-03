@@ -16,31 +16,25 @@ public class GameManager : Singleton<GameManager>
     
     private GameState _curGameState = GameState.MainMenu;
     [SerializeField]
-    private SerializedDictionary<GameState, GameObject> CanvasDict = new ();
-    
     
     public void ChangeState(GameState state)
     {
         if (_curGameState == state) return;
-
-        if (CanvasDict.TryGetValue(_curGameState, out var prevCanvas))
-        {
-            prevCanvas.SetActive(false);
-        }
         _curGameState =  state;
-        if (CanvasDict.TryGetValue(_curGameState, out var nextCanvas))
-        {
-            nextCanvas.SetActive(true);
-        }
 
         //바뀐 게임 상태에 따른 동작 실행
         switch (_curGameState)
         {
             case GameState.MainMenu:
+                UIManager.Instance.ShowPanel(Constants.UIName.MainMenuPanelUI);
+                UIManager.Instance.HidePanel(Constants.UIName.GamePanelUI);
                 break;
             case GameState.GamePlay:
+                UIManager.Instance.ShowPanel(Constants.UIName.GamePanelUI);
+                UIManager.Instance.HidePanel(Constants.UIName.MainMenuPanelUI);
                 break;
             case GameState.GameOver:
+                UIManager.Instance.ShowPanel(Constants.UIName.GameRestartPanelUI);
                 break;
             default: 
                 break;
