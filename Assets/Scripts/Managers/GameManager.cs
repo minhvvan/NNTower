@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
+using Managers;
 using UnityEngine;
+using Utils;
 
 public enum GameState
 {
@@ -15,6 +17,7 @@ public class GameManager : Singleton<GameManager>
     public GameData Data { get; set; } = new GameData();
     
     private GameState _curGameState = GameState.MainMenu;
+    
     [SerializeField]
     private SerializedDictionary<GameState, GameObject> CanvasDict = new ();
     
@@ -33,18 +36,8 @@ public class GameManager : Singleton<GameManager>
             nextCanvas.SetActive(true);
         }
 
-        //바뀐 게임 상태에 따른 동작 실행
-        switch (_curGameState)
-        {
-            case GameState.MainMenu:
-                break;
-            case GameState.GamePlay:
-                break;
-            case GameState.GameOver:
-                break;
-            default: 
-                break;
-        }
+        //바뀐 게임 상태에 따른 이벤트 트리거
+        EventManager.Instance.TriggerEvent(GameEvents.GameStateChanged, _curGameState);
     }
 
     public void Update()
