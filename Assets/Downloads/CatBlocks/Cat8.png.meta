@@ -1,0 +1,194 @@
+fileFormatVersion: 2
+guid: 247a621f148abf045a47f8d1783fa2e1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7473217744710300771
+    second: KakaoTalk_20250703_143748442_07_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1024
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: KakaoTalk_20250703_143748442_07_0
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 531
+        width: 2277
+        height: 1455
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -422.5, y: -658.5}
+        - {x: -353.5, y: -539.5}
+        - {x: 132.5, y: -440.5}
+        - {x: 248.5, y: -436.5}
+        - {x: 604.5, y: -331.5}
+        - {x: 732.5, y: -399.5}
+        - {x: 811.5, y: -345.5}
+        - {x: 859.5, y: -194.5}
+        - {x: 984.0332, y: -308.22656}
+        - {x: 1138.5, y: -180.5}
+        - {x: 1138.5, y: -43.5}
+        - {x: 955.5, y: 36.5}
+        - {x: 598.5, y: 291.5}
+        - {x: 400.5, y: 345.5}
+        - {x: 211.5, y: 330.5}
+        - {x: 148.5, y: 425.5}
+        - {x: 52.5, y: 387.5}
+        - {x: -128.5, y: 439.5}
+        - {x: -318.5, y: 369.5}
+        - {x: -369.5, y: 523.5}
+        - {x: -327.5, y: 654.5}
+        - {x: -388.5, y: 724.5}
+        - {x: -460.5, y: 714.5}
+        - {x: -647.5, y: 636.5}
+        - {x: -794.5, y: 634.5}
+        - {x: -893.295, y: 727.5}
+        - {x: -984.0782, y: 727.5}
+        - {x: -1062.5, y: 632.5}
+        - {x: -1053.5, y: 457.5}
+        - {x: -1138.5, y: 341.5}
+        - {x: -1114.5, y: 149.5}
+        - {x: -1134.8125, y: -54.745895}
+        - {x: -1078.2871, y: -234.58015}
+        - {x: -1004.6329, y: -340.768}
+        - {x: -840.1954, y: -532.59125}
+        - {x: -660.5, y: -643.5}
+        - {x: -628.5, y: -725.5}
+        - {x: -461.6465, y: -727.5}
+      tessellationDetail: 0.03
+      bones: []
+      spriteID: d9b85655e0cc94890800000000000000
+      internalID: -7473217744710300771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a043efbf5abc9314dbcd324ce11d6ff3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      KakaoTalk_20250703_143748442_07_0: -7473217744710300771
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
