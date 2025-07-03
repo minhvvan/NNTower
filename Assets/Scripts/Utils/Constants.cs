@@ -17,6 +17,9 @@ public static class Constants
         None,
         MainMenuPanelUI,
         GamePanelUI,
+        SettingsPanelUI,
+        PausePanelUI,
+        GameRestartPanelUI,
         Max
     }
     

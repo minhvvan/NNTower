@@ -6,7 +6,7 @@ public class UIManager: Singleton<UIManager>
 {
     [SerializeField] private SerializedDictionary<Constants.UIName, PanelUI> uiDict = new ();
 
-    public void ShowPopupPanel(Constants.UIName panelName)
+    public void ShowPanel(Constants.UIName panelName, bool isHidePrevPanel = true)
     {
         if (uiDict.TryGetValue(panelName, out var panel))
         {
@@ -14,7 +14,7 @@ public class UIManager: Singleton<UIManager>
         }   
     }
     
-    public void HidePopupPanel(Constants.UIName panelName)
+    public void HidePanel(Constants.UIName panelName)
     {
         if (uiDict.TryGetValue(panelName, out var panel))
         {
@@ -26,11 +26,11 @@ public class UIManager: Singleton<UIManager>
     {
         if (Input.GetKeyDown(KeyCode.Q))
         {
-            ShowPopupPanel(Constants.UIName.MainMenuPanelUI);
+            ShowPanel(Constants.UIName.MainMenuPanelUI);
         }
         else if (Input.GetKeyDown(KeyCode.W))
         {
-            HidePopupPanel(Constants.UIName.MainMenuPanelUI);
+            HidePanel(Constants.UIName.MainMenuPanelUI);
         }
     }
 }
