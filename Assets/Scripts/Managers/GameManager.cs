@@ -15,7 +15,23 @@ public class GameManager : Singleton<GameManager>
     public GameData Data { get; set; } = new GameData();
     
     private GameState _curGameState = GameState.MainMenu;
-    [SerializeField]
+    
+    [SerializeField] private ItemController _itemController = null;
+    [SerializeField] private BlockController _blockController = null;
+
+
+
+    protected override void Initialize()
+    {
+        InitializeControllers();
+    }
+
+    public void InitializeControllers()
+    {
+        //아이템 및 블럭 초기화
+        _itemController?.Initialize();
+        //_blockController?.Initilaize();
+    }
     
     public void ChangeState(GameState state)
     {
@@ -30,6 +46,7 @@ public class GameManager : Singleton<GameManager>
                 UIManager.Instance.HidePanel(Constants.UIName.GamePanelUI);
                 break;
             case GameState.GamePlay:
+                InitializeControllers();
                 UIManager.Instance.ShowPanel(Constants.UIName.GamePanelUI);
                 UIManager.Instance.HidePanel(Constants.UIName.MainMenuPanelUI);
                 break;
