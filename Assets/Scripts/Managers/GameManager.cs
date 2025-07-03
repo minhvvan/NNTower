@@ -44,6 +44,7 @@ public class GameManager : Singleton<GameManager>
     public void ResetGame()
     {
         //TODO: 게임 상태 초기화 
+        _curGameState = GameState.GamePlay;
         Debug.Log("Reset Game");
     }
 
