@@ -6,6 +6,7 @@ namespace Utils
     {
         // 매개변수 있는 이벤트들
         public static readonly EventKey<int> ScoreChanged = new EventKey<int>("ScoreChanged");
+        public static readonly EventKey<GameState> GameStateChanged = new EventKey<GameState>("GameStateChanged");
         
         // 매개변수 없는 이벤트들
         public static readonly EventKey LeftMoveBtnClicked = new EventKey(Constants.EventName.LeftMoveBtnClicked);
