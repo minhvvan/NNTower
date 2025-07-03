@@ -7,7 +7,7 @@ public enum GameState
 {
     MainMenu, 
     GamePlay,
-    GameOver
+    GameOver,
 }
 
 public class GameManager : Singleton<GameManager>
@@ -34,11 +34,28 @@ public class GameManager : Singleton<GameManager>
                 UIManager.Instance.HidePanel(Constants.UIName.MainMenuPanelUI);
                 break;
             case GameState.GameOver:
-                UIManager.Instance.ShowPanel(Constants.UIName.GameRestartPanelUI);
+                UIManager.Instance.ShowPanel(Constants.UIName.GameResultPanelUI);
                 break;
             default: 
                 break;
         }
+    }
+
+    public void ResetGame()
+    {
+        //TODO: 게임 상태 초기화 
+        Debug.Log("Reset Game");
+    }
+
+    public void PauseGame()
+    {
+        //TODO: 게임 일시 정지
+        UIManager.Instance.ShowPanel(Constants.UIName.PausePanelUI);
+    }
+
+    public void ResumeGame()
+    {
+        //TODO: 게임 재개
     }
 
     public void Update()
@@ -46,9 +63,9 @@ public class GameManager : Singleton<GameManager>
         //테스트 코드
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            if (_curGameState == GameState.MainMenu)
+            if (_curGameState == GameState.GamePlay)
             {
-                ChangeState(GameState.GamePlay);
+                PauseGame();
             }
         }
     }
