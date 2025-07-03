@@ -7,7 +7,8 @@ public class BlockController : MonoBehaviour
     [SerializeField] private List<GameObject> block;
     [SerializeField] private Transform floorPoint;
     
-    private List<Rigidbody2D> blockList = new List<Rigidbody2D>();
+    //쌓은 블록들의 Rigidbody를 가지고 있는 리스트
+    private List<Rigidbody2D> blocksRgList = new List<Rigidbody2D>();
 
     private float maxHeight = 0f; 
     GameObject currentBlock;
@@ -24,6 +25,7 @@ public class BlockController : MonoBehaviour
 
     void Update()
     {
+        // 떨어지지 않을 때만 체크
         if (!isFalling)
         {
             float horizontal = Input.GetAxis("Horizontal");
@@ -50,9 +52,10 @@ public class BlockController : MonoBehaviour
         }
     }
     
+    // 모든 블럭들이 멈춤 상태인지 체크하는 함수
     bool AreAllBlocksSleeping()
     {
-        foreach (var rb in blockList)
+        foreach (var rb in blocksRgList)
         {
             if (rb.linearVelocity.magnitude > sleepThreshold)
                 return false;
@@ -60,6 +63,7 @@ public class BlockController : MonoBehaviour
         return true;
     }
 
+    // 모든 블럭들이 멈춤 상태인지 확인 후 높이 및 카메라랑 스폰 위치 조절
     IEnumerator CheckBlocksSleeping()
     {
         var wait = new WaitForSeconds(checkInterval);
@@ -84,13 +88,14 @@ public class BlockController : MonoBehaviour
         }
     }
     
+    // 블럭 랜덤 생성함수
     GameObject CreateBlock()
     {
         int rand = Random.Range(0, block.Count);
         GameObject newBlock = Instantiate(block[rand], transform.position, Quaternion.identity);
         Rigidbody2D rg = newBlock.GetComponent<Rigidbody2D>();
         rg.simulated = false;
-        blockList.Add(rg);
+        blocksRgList.Add(rg);
         return newBlock;
     }
 }

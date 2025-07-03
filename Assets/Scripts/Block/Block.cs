@@ -2,11 +2,13 @@ using UnityEngine;
 
 public class Block : MonoBehaviour
 {
+    // 아이템 사용시 true
     public bool isConnect = false;
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (isConnect) // 떨어지는 블럭일 때만 결합
         {
+            // JointConnect
             Rigidbody2D otherRb = collision.rigidbody;
 
             if (otherRb != null)
@@ -22,6 +24,7 @@ public class Block : MonoBehaviour
         }
     }
     
+    // 제거 아아템 함수
     public void DestroyBlock()
     {
         Destroy(gameObject);
