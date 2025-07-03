@@ -2,8 +2,8 @@ using UnityEngine;
 
 public abstract class Item : MonoBehaviour
 {
-    private ItemType _itemType  = ItemType.None;
-    private int _itemNum = 0;
+    protected ItemType _itemType  = ItemType.None;
+    protected int _itemNum = 0;
     
     public void Add(int amount = 1)
     {
