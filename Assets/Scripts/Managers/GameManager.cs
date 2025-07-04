@@ -26,14 +26,14 @@ public class GameManager : Singleton<GameManager>
 
     protected override void Initialize()
     {
-        InitializeControllers();
+        //InitializeControllers();
     }
 
     public void InitializeControllers()
     {
         //아이템 및 블럭 초기화
         _itemController?.Initialize();
-        //_blockController?.Initilaize();
+        _blockController?.Initialize();
     }
     
     public void ChangeState(GameState state)
@@ -52,6 +52,7 @@ public class GameManager : Singleton<GameManager>
                 break;
             case GameState.GamePlay:
                 InitializeControllers();
+                if (Camera.main != null) Camera.main.transform.position = new Vector3(0, 0, -10);
                 UIManager.Instance.ShowPanel(Constants.UIName.GamePanelUI, () =>
                 {
                     ResetGame();
@@ -69,6 +70,7 @@ public class GameManager : Singleton<GameManager>
     public void ResetGame()
     {
         _curGameState = GameState.GamePlay;
+        InitializeControllers();
         
         // 타이머 재설정
         gameTimer.ResetTimer();
