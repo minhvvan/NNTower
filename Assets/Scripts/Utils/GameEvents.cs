@@ -1,4 +1,6 @@
 ﻿using System;
+using UI;
+using UnityEngine;
 
 namespace Utils
 {
@@ -7,9 +9,14 @@ namespace Utils
         // 매개변수 있는 이벤트들
         public static readonly EventKey<int> ScoreChanged = new EventKey<int>("ScoreChanged");
         public static readonly EventKey<GameState> GameStateChanged = new EventKey<GameState>("GameStateChanged");
+        public static readonly EventKey<float> MoveBtnClicked = new EventKey<float>(Constants.EventName.MoveBtnClicked);
+        public static readonly EventKey<bool> RotationBtnClicked = new EventKey<bool>(Constants.EventName.RotationBtnClicked);
+        public static readonly EventKey<float> MaxHeightUpdate  = new EventKey<float>(Constants.EventName.MaxHeightUpdate);
+        public static readonly EventKey<int> MaxCountUpdate  = new EventKey<int>(Constants.EventName.MaxCountUpdate);
         
         // 매개변수 없는 이벤트들
         public static readonly EventKey LeftMoveBtnClicked = new EventKey(Constants.EventName.LeftMoveBtnClicked);
+        public static readonly EventKey DropBtnClicked = new EventKey(Constants.EventName.DropBtnClicked);
     }
 
     // 매개변수 있는 이벤트 키
