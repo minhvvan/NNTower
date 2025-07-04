@@ -16,18 +16,23 @@ public class BlockController : MonoBehaviour
     //쌓은 블록들의 Rigidbody를 가지고 있는 리스트
     private List<Rigidbody2D> blocksRgList = new List<Rigidbody2D>();
 
-    private float maxHeight = 0f; 
+    private float maxHeight = 0f;
     GameObject currentBlock;
     bool isFalling;
+    
+    private float _remainTime = 10f;
     
     private bool isRotate;
     private float horizontal;
     private bool drop = false;
     private readonly float checkInterval = 0.1f;
     private readonly float sleepThreshold = 0.01f;
-    
-    
-    
+
+    private void Awake()
+    {
+        EventManager.Instance.AddListener(GameEvents.ItemUsed, OnUseItem);
+    }
+
     void Start()
     {
         EventManager.Instance.AddListener(GameEvents.MoveBtnClicked, OnMoveBtnClicked);
@@ -38,6 +43,15 @@ public class BlockController : MonoBehaviour
 
     void Update()
     {
+        if (AreAllBlocksSleeping())
+        {
+            _remainTime -= Time.deltaTime;
+            if (_remainTime <= 0)
+            {
+                DropBlock();
+            }
+        }
+        
         // 떨어지지 않을 때만 체크
         if (!isFalling)
         {
@@ -45,10 +59,7 @@ public class BlockController : MonoBehaviour
             
             if (drop)
             {
-                drop = false;
-                isFalling = true;
-                currentBlock.GetComponent<Rigidbody2D>().simulated = true;
-                StartCoroutine(CheckBlocksSleeping());
+                DropBlock();
             }
 
             if (isRotate)
@@ -97,6 +108,7 @@ public class BlockController : MonoBehaviour
                 isFalling = false;
                 EventManager.Instance.TriggerEvent(GameEvents.MaxCountUpdate, blocksRgList.Count);
                 currentBlock = CreateBlock();
+                _remainTime = 10.0f;
                 yield break;
             }
             yield return wait;
@@ -110,8 +122,39 @@ public class BlockController : MonoBehaviour
         GameObject newBlock = Instantiate(block[rand], transform.position, Quaternion.identity);
         Rigidbody2D rg = newBlock.GetComponent<Rigidbody2D>();
         rg.simulated = false;
-        blocksRgList.Add(rg);
         return newBlock;
+    }
+
+    private void DropBlock()
+    {
+        drop = false;
+        isFalling = true;
+        currentBlock.GetComponent<Rigidbody2D>().simulated = true;
+        StartCoroutine(CheckBlocksSleeping());
+    }
+
+    private void OnUseItem(ItemType itemType)
+    {
+        if (AreAllBlocksSleeping())
+        {
+            switch (itemType)
+            {
+                case ItemType.AddTime:
+                    AddTime();
+                    break;
+                case ItemType.Attach:
+                    SetAttachCurBlock();
+                    break;
+                case ItemType.Change:
+                    ChangeBlock();
+                    break;
+                case ItemType.Remove:
+                    DeleteTouchedBlock();
+                    break;
+                default:
+                    break;
+            }
+        }
     }
 
     private void OnMoveBtnClicked(float data)
@@ -128,4 +171,25 @@ public class BlockController : MonoBehaviour
     {
         drop = true;
     }
+    
+    private void AddTime(float time = 10f)
+    {
+        _remainTime += time;
+    }
+    private void SetAttachCurBlock()
+    {
+        currentBlock.GetComponent<Block>().isConnect = true;
+    }
+    private void ChangeBlock()
+    {
+        Destroy(currentBlock.gameObject);
+        currentBlock = CreateBlock();
+    }
+    private void DeleteTouchedBlock()
+    {
+        if (blocksRgList.Count <= 0) return;
+        
+        
+    }
+    
 }
