@@ -40,15 +40,6 @@ public class BlockController : MonoBehaviour
 
     void Update()
     {
-        if (AreAllBlocksSleeping())
-        {
-            _remainTime -= Time.deltaTime;
-            if (_remainTime <= 0)
-            {
-                DropBlock();
-            }
-        }
-        
         // 떨어지지 않을 때만 체크
         if (!isFalling)
         {
@@ -173,7 +164,7 @@ public class BlockController : MonoBehaviour
     
     private void AddTime(float time = 10f)
     {
-        _remainTime += time;
+        //_remainTime += time;
     }
     private void SetAttachCurBlock()
     {
@@ -187,8 +178,6 @@ public class BlockController : MonoBehaviour
     private void DeleteTouchedBlock()
     {
         if (blocksRgList.Count <= 0) return;
-        
-        
     }
     
 }
