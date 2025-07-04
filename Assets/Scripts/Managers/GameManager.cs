@@ -51,15 +51,15 @@ public class GameManager : Singleton<GameManager>
                 });
                 break;
             case GameState.GamePlay:
-                InitializeControllers();
                 if (Camera.main != null) Camera.main.transform.position = new Vector3(0, 0, -10);
                 UIManager.Instance.ShowPanel(Constants.UIName.GamePanelUI, () =>
                 {
-                    ResetGame();
                     UIManager.Instance.HidePanel(Constants.UIName.MainMenuPanelUI);
+                    ResetGame();
                 });
                 break;
             case GameState.GameOver:
+                gameTimer.PauseTimer();
                 UIManager.Instance.ShowPanel(Constants.UIName.GameResultPanelUI);
                 break;
             default: 
