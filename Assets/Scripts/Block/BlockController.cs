@@ -1,6 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using Managers;
+using UI;
 using UnityEngine;
+using Utils;
+using Random = UnityEngine.Random;
 
 public class BlockController : MonoBehaviour
 {
@@ -14,12 +19,20 @@ public class BlockController : MonoBehaviour
     GameObject currentBlock;
     bool isFalling;
     
+    private bool isRotate;
+    private float horizontal;
+    private bool drop = false;
     private readonly float checkInterval = 0.1f;
     private readonly float moveSpeed = 1f;
     private readonly float sleepThreshold = 0.01f;
     
+    
+    
     void Start()
     {
+        EventManager.Instance.AddListener(GameEvents.MoveBtnClicked, OnMoveBtnClicked);
+        EventManager.Instance.AddListener(GameEvents.RotationBtnClicked, OnRotationBtnClicked);
+        EventManager.Instance.AddListener(GameEvents.DropBtnClicked, OnDropBtnClicked);
         currentBlock = CreateBlock();
     }
 
@@ -28,17 +41,17 @@ public class BlockController : MonoBehaviour
         // 떨어지지 않을 때만 체크
         if (!isFalling)
         {
-            float horizontal = Input.GetAxis("Horizontal");
             currentBlock.transform.position += new Vector3(horizontal, 0f, 0f) * (moveSpeed * Time.deltaTime);
             
-            if (Input.GetKeyDown(KeyCode.Space))
+            if (drop)
             {
+                drop = false;
                 isFalling = true;
                 currentBlock.GetComponent<Rigidbody2D>().simulated = true;
                 StartCoroutine(CheckBlocksSleeping());
             }
 
-            if (Input.GetKey(KeyCode.R))
+            if (isRotate)
             {
                 var currentRotation = currentBlock.transform.eulerAngles.z;
                 currentRotation = Mathf.MoveTowardsAngle(
@@ -79,8 +92,10 @@ public class BlockController : MonoBehaviour
                     maxHeight = height;
                     if (Camera.main != null) Camera.main.transform.position = new Vector3(0, height, -10);
                     transform.position = new Vector3(0f, height+ 5.5f, 0f) + floorPoint.position;
+                    EventManager.Instance.TriggerEvent(GameEvents.MaxHeightUpdate, maxHeight);
                 }
                 isFalling = false;
+                EventManager.Instance.TriggerEvent(GameEvents.MaxCountUpdate, blocksRgList.Count);
                 currentBlock = CreateBlock();
                 yield break;
             }
@@ -97,5 +112,20 @@ public class BlockController : MonoBehaviour
         rg.simulated = false;
         blocksRgList.Add(rg);
         return newBlock;
+    }
+
+    private void OnMoveBtnClicked(float data)
+    {
+        horizontal = data;
+    }
+
+    private void OnRotationBtnClicked(bool rotate)
+    {
+        isRotate = rotate;
+    }
+    
+    private void OnDropBtnClicked()
+    {
+        drop = true;
     }
 }
