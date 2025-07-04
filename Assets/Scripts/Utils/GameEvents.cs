@@ -14,9 +14,11 @@ namespace Utils
         public static readonly EventKey<float> MaxHeightUpdate  = new EventKey<float>(Constants.EventName.MaxHeightUpdate);
         public static readonly EventKey<int> MaxCountUpdate  = new EventKey<int>(Constants.EventName.MaxCountUpdate);
         public static readonly EventKey<ItemType> ItemUsed = new EventKey<ItemType>("ItemUsed");
+        public static readonly EventKey<float> TimerProgress  = new EventKey<float>(Constants.EventName.TimerProgress);
         // 매개변수 없는 이벤트들
         public static readonly EventKey LeftMoveBtnClicked = new EventKey(Constants.EventName.LeftMoveBtnClicked);
         public static readonly EventKey DropBtnClicked = new EventKey(Constants.EventName.DropBtnClicked);
+        public static readonly EventKey TimerExpired  = new EventKey(Constants.EventName.TimerExpired);
     }
 
     // 매개변수 있는 이벤트 키

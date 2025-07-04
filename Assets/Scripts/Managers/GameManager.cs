@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
+using Managers;
+using Timer;
 using UnityEngine;
+using Utils;
 
 public enum GameState
 {
@@ -10,6 +13,7 @@ public enum GameState
     GameOver,
 }
 
+[RequireComponent(typeof(GameTimer))]
 public class GameManager : Singleton<GameManager>
 {
     public GameData Data { get; set; } = new GameData();
@@ -18,8 +22,7 @@ public class GameManager : Singleton<GameManager>
     
     [SerializeField] private ItemController _itemController = null;
     [SerializeField] private BlockController _blockController = null;
-
-
+    [SerializeField] private GameTimer gameTimer = null;
 
     protected override void Initialize()
     {
@@ -48,14 +51,15 @@ public class GameManager : Singleton<GameManager>
                 });
                 break;
             case GameState.GamePlay:
-                InitializeControllers();
                 if (Camera.main != null) Camera.main.transform.position = new Vector3(0, 0, -10);
                 UIManager.Instance.ShowPanel(Constants.UIName.GamePanelUI, () =>
                 {
                     UIManager.Instance.HidePanel(Constants.UIName.MainMenuPanelUI);
+                    ResetGame();
                 });
                 break;
             case GameState.GameOver:
+                gameTimer.PauseTimer();
                 UIManager.Instance.ShowPanel(Constants.UIName.GameResultPanelUI);
                 break;
             default: 
@@ -65,20 +69,33 @@ public class GameManager : Singleton<GameManager>
 
     public void ResetGame()
     {
-        //TODO: 게임 상태 초기화 
-        ChangeState(GameState.GamePlay);
-        Debug.Log("Reset Game");
+        _curGameState = GameState.GamePlay;
+        InitializeControllers();
+        
+        // 타이머 재설정
+        gameTimer.ResetTimer();
+        
+        // 타이머 종료 이벤트 구독
+        EventManager.Instance.RemoveListener(GameEvents.TimerExpired, OnTimerExpired);
+        EventManager.Instance.AddListener(GameEvents.TimerExpired, OnTimerExpired);
+    }
+
+    private void OnTimerExpired()
+    {
+        // 타이머 종료시 게임 오버
+        // TODO: GameMode 변경 적용시 변경되어야 함
+        ChangeState(GameState.GameOver);
     }
 
     public void PauseGame()
     {
-        //TODO: 게임 일시 정지
         UIManager.Instance.ShowPanel(Constants.UIName.PausePanelUI);
+        gameTimer.PauseTimer();
     }
 
     public void ResumeGame()
     {
-        //TODO: 게임 재개
+        gameTimer.ResumeTimer();
     }
 
     public void Update()
