@@ -21,6 +21,7 @@ public class BlockController : MonoBehaviour
     bool isFalling;
     
     private float _remainTime = 10f;
+    private bool _isDeleteMode = false;
     
     private bool isRotate;
     private float horizontal;
@@ -40,8 +41,26 @@ public class BlockController : MonoBehaviour
 
     void Update()
     {
+        if (_isDeleteMode)
+        {
+            if (Input.GetMouseButtonDown(0))
+            {
+                Vector2 worldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                Collider2D hit = Physics2D.OverlapPoint(worldPos);
+                if (hit != null)
+                {
+                    Rigidbody2D rb = hit.attachedRigidbody;
+                    if (rb != null && blocksRgList.Contains(rb))
+                    {
+                        blocksRgList.Remove(rb);
+                        Destroy(rb.gameObject);
+                        _isDeleteMode = false;
+                    }
+                }
+            }
+        }
         // 떨어지지 않을 때만 체크
-        if (!isFalling)
+        if (!isFalling && !_isDeleteMode)
         {
             currentBlock.transform.position += new Vector3(horizontal, 0f, 0f) * (blockMoveData.moveSpeed * Time.deltaTime);
             
@@ -178,6 +197,7 @@ public class BlockController : MonoBehaviour
     private void DeleteTouchedBlock()
     {
         if (blocksRgList.Count <= 0) return;
+        _isDeleteMode = true;
     }
     
 }
