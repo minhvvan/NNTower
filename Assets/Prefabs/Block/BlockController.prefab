@@ -54,3 +54,4 @@ MonoBehaviour:
   - {fileID: 4734433611967613977, guid: 7fc0570de858c634a80e10580141adfc, type: 3}
   - {fileID: 3716032039022326421, guid: c61a2d03ae11bc04ebed79086b269c77, type: 3}
   floorPoint: {fileID: 0}
+  blockMoveData: {fileID: 11400000, guid: 8d30330a856c2f749848eb1c35030cd5, type: 2}
