@@ -11,15 +11,19 @@ namespace Timer
         
         private float _currentTime;
         private bool _isRunning;
+        private bool _isExpired;
 
         private void Start()
         {
             _isRunning = false;
+            _isExpired = false;
         }
 
         public void ResetTimer()
         {
             _currentTime = maxTime;
+            _isExpired = false;
+            
             EventManager.Instance.TriggerEvent(GameEvents.TimerProgress, _currentTime/maxTime);
             ResumeTimer();
         }
@@ -40,6 +44,11 @@ namespace Timer
             {
                 _currentTime -= Time.deltaTime;
                 EventManager.Instance.TriggerEvent(GameEvents.TimerProgress, _currentTime/maxTime);
+                if (_currentTime <= 0 && !_isExpired)
+                {
+                    _isExpired = true;
+                    EventManager.Instance.TriggerEvent(GameEvents.TimerExpired);
+                }
             }
         }
     }

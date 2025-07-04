@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
+using Managers;
 using Timer;
 using UnityEngine;
+using Utils;
 
 public enum GameState
 {
@@ -66,10 +68,21 @@ public class GameManager : Singleton<GameManager>
 
     public void ResetGame()
     {
-        //TODO: 게임 상태 초기화 
         _curGameState = GameState.GamePlay;
+        
+        // 타이머 재설정
         gameTimer.ResetTimer();
         
+        // 타이머 종료 이벤트 구독
+        EventManager.Instance.RemoveListener(GameEvents.TimerExpired, OnTimerExpired);
+        EventManager.Instance.AddListener(GameEvents.TimerExpired, OnTimerExpired);
+    }
+
+    private void OnTimerExpired()
+    {
+        // 타이머 종료시 게임 오버
+        // TODO: GameMode 변경 적용시 변경되어야 함
+        ChangeState(GameState.GameOver);
     }
 
     public void PauseGame()

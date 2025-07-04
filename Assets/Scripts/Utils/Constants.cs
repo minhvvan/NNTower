@@ -14,6 +14,7 @@ public static class Constants
         public const string DropBtnClicked = "DropBtnClicked";
         
         public const string TimerProgress = "TimerProgress";
+        public const string TimerExpired = "TimerExpired";
     }
 
     #endregion
