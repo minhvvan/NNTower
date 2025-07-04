@@ -28,13 +28,10 @@ public class BlockController : MonoBehaviour
     private readonly float checkInterval = 0.1f;
     private readonly float sleepThreshold = 0.01f;
 
-    private void Awake()
-    {
-        EventManager.Instance.AddListener(GameEvents.ItemUsed, OnUseItem);
-    }
 
     void Start()
     {
+        EventManager.Instance.AddListener(GameEvents.ItemUsed, OnUseItem);
         EventManager.Instance.AddListener(GameEvents.MoveBtnClicked, OnMoveBtnClicked);
         EventManager.Instance.AddListener(GameEvents.RotationBtnClicked, OnRotationBtnClicked);
         EventManager.Instance.AddListener(GameEvents.DropBtnClicked, OnDropBtnClicked);
@@ -129,7 +126,9 @@ public class BlockController : MonoBehaviour
     {
         drop = false;
         isFalling = true;
-        currentBlock.GetComponent<Rigidbody2D>().simulated = true;
+        Rigidbody2D rg = currentBlock.GetComponent<Rigidbody2D>();
+        blocksRgList.Add(rg);
+        rg.simulated = true;
         StartCoroutine(CheckBlocksSleeping());
     }
 
