@@ -154,6 +154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f5b25e724b1476591b02e2ed02c9aae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  rectTransform: {fileID: 736083709433203213}
   startButton: {fileID: 3662470027984482118}
   settingButton: {fileID: 7498909965053127822}
 --- !u!1 &3456705202709815380

@@ -42,13 +42,17 @@ public class GameManager : Singleton<GameManager>
         switch (_curGameState)
         {
             case GameState.MainMenu:
-                UIManager.Instance.ShowPanel(Constants.UIName.MainMenuPanelUI);
-                UIManager.Instance.HidePanel(Constants.UIName.GamePanelUI);
+                UIManager.Instance.ShowPanel(Constants.UIName.MainMenuPanelUI, () =>
+                {
+                    UIManager.Instance.HidePanel(Constants.UIName.GamePanelUI);
+                });
                 break;
             case GameState.GamePlay:
                 InitializeControllers();
-                UIManager.Instance.ShowPanel(Constants.UIName.GamePanelUI);
-                UIManager.Instance.HidePanel(Constants.UIName.MainMenuPanelUI);
+                UIManager.Instance.ShowPanel(Constants.UIName.GamePanelUI, () =>
+                {
+                    UIManager.Instance.HidePanel(Constants.UIName.MainMenuPanelUI);
+                });
                 break;
             case GameState.GameOver:
                 UIManager.Instance.ShowPanel(Constants.UIName.GameResultPanelUI);

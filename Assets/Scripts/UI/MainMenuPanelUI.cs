@@ -26,14 +26,16 @@ namespace UI
             UIManager.Instance.ShowPanel(Constants.UIName.SettingsPanelUI);
         }
 
-        public override void Show()
+        public override void Show(Action onShowCallback = null)
         {
             gameObject.SetActive(true);
+            onShowCallback?.Invoke();
         }
 
-        public override void Hide()
+        public override void Hide(Action onHideCallback = null)
         {
             gameObject.SetActive(false);
+            onHideCallback?.Invoke();
         }
     }
 }

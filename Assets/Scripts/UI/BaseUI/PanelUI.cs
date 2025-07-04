@@ -1,10 +1,19 @@
-﻿using UnityEngine;
+﻿using System;
+using DG.Tweening;
+using UnityEngine;
 
 namespace UI.BaseUI
 {
     public abstract class PanelUI: MonoBehaviour
     {
-        public abstract void Show();
-        public abstract void Hide();
+        [SerializeField] protected RectTransform rectTransform;
+        
+        public abstract void Show(Action onShowCallback = null);
+        public abstract void Hide(Action onHideCallback = null);
+
+        protected void OnDestroy()
+        {
+            rectTransform.DOKill();
+        }
     }
 }

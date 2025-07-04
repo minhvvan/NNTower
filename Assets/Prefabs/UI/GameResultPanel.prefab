@@ -426,6 +426,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a136c0636db54d6f9be81ddfaa636be4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  rectTransform: {fileID: 736083709433203213}
   restartButton: {fileID: 5663160540226411085}
   mainMenuButton: {fileID: 6024758001018197511}
 --- !u!1 &7014587194404502149

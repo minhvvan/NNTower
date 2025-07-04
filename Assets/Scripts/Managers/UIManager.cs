@@ -1,3 +1,4 @@
+using System;
 using AYellowpaper.SerializedCollections;
 using UI.BaseUI;
 using UnityEngine;
@@ -6,19 +7,19 @@ public class UIManager: Singleton<UIManager>
 {
     [SerializeField] private SerializedDictionary<Constants.UIName, PanelUI> uiDict = new ();
 
-    public void ShowPanel(Constants.UIName panelName, bool isHidePrevPanel = true)
+    public void ShowPanel(Constants.UIName panelName, Action callback = null)
     {
         if (uiDict.TryGetValue(panelName, out var panel))
         {
-            panel.Show();
+            panel.Show(callback);
         }   
     }
     
-    public void HidePanel(Constants.UIName panelName)
+    public void HidePanel(Constants.UIName panelName, Action callback = null)
     {
         if (uiDict.TryGetValue(panelName, out var panel))
         {
-            panel.Hide();
+            panel.Hide(callback);
         }
     }
 
