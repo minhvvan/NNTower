@@ -21,6 +21,7 @@ public class BlockController : MonoBehaviour
     bool isFalling;
     
     private float _remainTime = 10f;
+    private bool _isDeleteMode = false;
     
     private bool isRotate;
     private float horizontal;
@@ -28,13 +29,10 @@ public class BlockController : MonoBehaviour
     private readonly float checkInterval = 0.1f;
     private readonly float sleepThreshold = 0.01f;
 
-    private void Awake()
-    {
-        EventManager.Instance.AddListener(GameEvents.ItemUsed, OnUseItem);
-    }
 
     void Start()
     {
+        EventManager.Instance.AddListener(GameEvents.ItemUsed, OnUseItem);
         EventManager.Instance.AddListener(GameEvents.MoveBtnClicked, OnMoveBtnClicked);
         EventManager.Instance.AddListener(GameEvents.RotationBtnClicked, OnRotationBtnClicked);
         EventManager.Instance.AddListener(GameEvents.DropBtnClicked, OnDropBtnClicked);
@@ -43,8 +41,26 @@ public class BlockController : MonoBehaviour
 
     void Update()
     {
+        if (_isDeleteMode)
+        {
+            if (Input.GetMouseButtonDown(0))
+            {
+                Vector2 worldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+                Collider2D hit = Physics2D.OverlapPoint(worldPos);
+                if (hit != null)
+                {
+                    Rigidbody2D rb = hit.attachedRigidbody;
+                    if (rb != null && blocksRgList.Contains(rb))
+                    {
+                        blocksRgList.Remove(rb);
+                        Destroy(rb.gameObject);
+                        _isDeleteMode = false;
+                    }
+                }
+            }
+        }
         // 떨어지지 않을 때만 체크
-        if (!isFalling)
+        if (!isFalling && !_isDeleteMode)
         {
             currentBlock.transform.position += new Vector3(horizontal, 0f, 0f) * (blockMoveData.moveSpeed * Time.deltaTime);
             
@@ -120,7 +136,9 @@ public class BlockController : MonoBehaviour
     {
         drop = false;
         isFalling = true;
-        currentBlock.GetComponent<Rigidbody2D>().simulated = true;
+        Rigidbody2D rg = currentBlock.GetComponent<Rigidbody2D>();
+        blocksRgList.Add(rg);
+        rg.simulated = true;
         StartCoroutine(CheckBlocksSleeping());
     }
 
@@ -179,6 +197,7 @@ public class BlockController : MonoBehaviour
     private void DeleteTouchedBlock()
     {
         if (blocksRgList.Count <= 0) return;
+        _isDeleteMode = true;
     }
     
 }
