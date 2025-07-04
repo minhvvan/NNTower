@@ -28,15 +28,15 @@ public class BlockController : MonoBehaviour
     private bool drop = false;
     private readonly float checkInterval = 0.1f;
     private readonly float sleepThreshold = 0.01f;
-
+    private Vector3 startPos;
 
     void Start()
     {
+        startPos = transform.position;
         EventManager.Instance.AddListener(GameEvents.ItemUsed, OnUseItem);
         EventManager.Instance.AddListener(GameEvents.MoveBtnClicked, OnMoveBtnClicked);
         EventManager.Instance.AddListener(GameEvents.RotationBtnClicked, OnRotationBtnClicked);
         EventManager.Instance.AddListener(GameEvents.DropBtnClicked, OnDropBtnClicked);
-        currentBlock = CreateBlock();
     }
 
     void Update()
@@ -60,7 +60,7 @@ public class BlockController : MonoBehaviour
             }
         }
         // 떨어지지 않을 때만 체크
-        if (!isFalling && !_isDeleteMode)
+        if (!isFalling && !_isDeleteMode && currentBlock != null)
         {
             currentBlock.transform.position += new Vector3(horizontal, 0f, 0f) * (blockMoveData.moveSpeed * Time.deltaTime);
             
@@ -142,6 +142,25 @@ public class BlockController : MonoBehaviour
         StartCoroutine(CheckBlocksSleeping());
     }
 
+    public void Initialize()
+    {
+        StopAllCoroutines();
+        EventManager.Instance.TriggerEvent(GameEvents.MaxCountUpdate, 0);
+        EventManager.Instance.TriggerEvent(GameEvents.MaxHeightUpdate, 0);
+        maxHeight = 0;
+        transform.position = startPos;
+        isFalling = false;
+        drop = false;
+        _isDeleteMode = false;
+        foreach (var block in blocksRgList)
+        {
+            Destroy(block.gameObject);
+        }
+        if(currentBlock != null) Destroy(currentBlock);
+        blocksRgList.Clear();
+        currentBlock = CreateBlock();
+    }
+    
     private void OnUseItem(ItemType itemType)
     {
         if (AreAllBlocksSleeping())
