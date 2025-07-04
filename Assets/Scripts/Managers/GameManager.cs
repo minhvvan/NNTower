@@ -7,7 +7,7 @@ public enum GameState
 {
     MainMenu, 
     GamePlay,
-    GameOver
+    GameOver,
 }
 
 public class GameManager : Singleton<GameManager>
@@ -15,7 +15,23 @@ public class GameManager : Singleton<GameManager>
     public GameData Data { get; set; } = new GameData();
     
     private GameState _curGameState = GameState.MainMenu;
-    [SerializeField]
+    
+    [SerializeField] private ItemController _itemController = null;
+    [SerializeField] private BlockController _blockController = null;
+
+
+
+    protected override void Initialize()
+    {
+        InitializeControllers();
+    }
+
+    public void InitializeControllers()
+    {
+        //아이템 및 블럭 초기화
+        _itemController?.Initialize();
+        //_blockController?.Initilaize();
+    }
     
     public void ChangeState(GameState state)
     {
@@ -30,15 +46,34 @@ public class GameManager : Singleton<GameManager>
                 UIManager.Instance.HidePanel(Constants.UIName.GamePanelUI);
                 break;
             case GameState.GamePlay:
+                InitializeControllers();
                 UIManager.Instance.ShowPanel(Constants.UIName.GamePanelUI);
                 UIManager.Instance.HidePanel(Constants.UIName.MainMenuPanelUI);
                 break;
             case GameState.GameOver:
-                UIManager.Instance.ShowPanel(Constants.UIName.GameRestartPanelUI);
+                UIManager.Instance.ShowPanel(Constants.UIName.GameResultPanelUI);
                 break;
             default: 
                 break;
         }
+    }
+
+    public void ResetGame()
+    {
+        //TODO: 게임 상태 초기화 
+        _curGameState = GameState.GamePlay;
+        Debug.Log("Reset Game");
+    }
+
+    public void PauseGame()
+    {
+        //TODO: 게임 일시 정지
+        UIManager.Instance.ShowPanel(Constants.UIName.PausePanelUI);
+    }
+
+    public void ResumeGame()
+    {
+        //TODO: 게임 재개
     }
 
     public void Update()
@@ -46,9 +81,9 @@ public class GameManager : Singleton<GameManager>
         //테스트 코드
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            if (_curGameState == GameState.MainMenu)
+            if (_curGameState == GameState.GamePlay)
             {
-                ChangeState(GameState.GamePlay);
+                PauseGame();
             }
         }
     }
