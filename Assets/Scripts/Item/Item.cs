@@ -1,9 +1,12 @@
+using Managers;
 using UnityEngine;
+using Utils;
 
-public abstract class Item : MonoBehaviour
+public class Item : MonoBehaviour
 {
-    protected ItemType _itemType  = ItemType.None;
-    protected int _itemNum = 0;
+    [SerializeField]
+    private ItemType _itemType  = ItemType.None;
+    private int _itemNum = 0;
     
     public void Add(int amount = 1)
     {
@@ -20,6 +23,9 @@ public abstract class Item : MonoBehaviour
     {
         _itemNum = 0;
     }
-    
-    public abstract void OnUse();
+
+    private void OnUse()
+    {
+        EventManager.Instance.TriggerEvent(GameEvents.ItemUsed, _itemType);
+    }
 }
