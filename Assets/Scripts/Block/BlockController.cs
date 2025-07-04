@@ -11,6 +11,7 @@ public class BlockController : MonoBehaviour
 {
     [SerializeField] private List<GameObject> block;
     [SerializeField] private Transform floorPoint;
+    [SerializeField] private BlockMoveData blockMoveData;
     
     //쌓은 블록들의 Rigidbody를 가지고 있는 리스트
     private List<Rigidbody2D> blocksRgList = new List<Rigidbody2D>();
@@ -23,7 +24,6 @@ public class BlockController : MonoBehaviour
     private float horizontal;
     private bool drop = false;
     private readonly float checkInterval = 0.1f;
-    private readonly float moveSpeed = 1f;
     private readonly float sleepThreshold = 0.01f;
     
     
@@ -41,7 +41,7 @@ public class BlockController : MonoBehaviour
         // 떨어지지 않을 때만 체크
         if (!isFalling)
         {
-            currentBlock.transform.position += new Vector3(horizontal, 0f, 0f) * (moveSpeed * Time.deltaTime);
+            currentBlock.transform.position += new Vector3(horizontal, 0f, 0f) * (blockMoveData.moveSpeed * Time.deltaTime);
             
             if (drop)
             {
@@ -57,7 +57,7 @@ public class BlockController : MonoBehaviour
                 currentRotation = Mathf.MoveTowardsAngle(
                     currentRotation,
                     currentRotation + 90f,
-                    50f * Time.deltaTime
+                    blockMoveData.rotateSpeed * Time.deltaTime
                 );
                 
                 currentBlock.transform.rotation = Quaternion.Euler(0f, 0f, currentRotation);
