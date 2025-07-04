@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
+using Timer;
 using UnityEngine;
 
 public enum GameState
@@ -10,6 +11,7 @@ public enum GameState
     GameOver,
 }
 
+[RequireComponent(typeof(GameTimer))]
 public class GameManager : Singleton<GameManager>
 {
     public GameData Data { get; set; } = new GameData();
@@ -18,8 +20,7 @@ public class GameManager : Singleton<GameManager>
     
     [SerializeField] private ItemController _itemController = null;
     [SerializeField] private BlockController _blockController = null;
-
-
+    [SerializeField] private GameTimer gameTimer = null;
 
     protected override void Initialize()
     {
@@ -51,6 +52,7 @@ public class GameManager : Singleton<GameManager>
                 InitializeControllers();
                 UIManager.Instance.ShowPanel(Constants.UIName.GamePanelUI, () =>
                 {
+                    ResetGame();
                     UIManager.Instance.HidePanel(Constants.UIName.MainMenuPanelUI);
                 });
                 break;
@@ -66,7 +68,7 @@ public class GameManager : Singleton<GameManager>
     {
         //TODO: 게임 상태 초기화 
         _curGameState = GameState.GamePlay;
-        Debug.Log("Reset Game");
+        gameTimer.ResetTimer();
     }
 
     public void PauseGame()

@@ -17,13 +17,18 @@ namespace UI
     }
     public class GamePanelUI : PanelUI
     {
-        [SerializeField] Button leftMoveBtn;
-        [SerializeField] Button rightMoveBtn;
-        [SerializeField] Button rotationBtn;
-        [SerializeField] Button dropBtn;
-        
-        [SerializeField] TMP_Text MaxHeightText;
-        [SerializeField] TMP_Text MaxCountText;
+        [Header("Buttons")]
+        [SerializeField] private Button leftMoveBtn;
+        [SerializeField] private Button rightMoveBtn;
+        [SerializeField] private Button rotationBtn;
+        [SerializeField] private Button dropBtn;
+
+        [Header("Text")]
+        [SerializeField] private TMP_Text MaxHeightText;
+        [SerializeField] private TMP_Text MaxCountText;
+
+        [Header("Timer")]
+        [SerializeField] private Slider timerSlider;
         
         public override void Show(Action callback = null)
         {
@@ -40,6 +45,9 @@ namespace UI
             RegisterButtonEvents();
             EventManager.Instance.AddListener(GameEvents.MaxHeightUpdate, UpdateMaxHeight);
             EventManager.Instance.AddListener(GameEvents.MaxCountUpdate, UpdateMaxCount);
+            
+            // Timer Binding
+            EventManager.Instance.AddListener(GameEvents.TimerProgress, UpdateTimer);
         }
 
         private void RegisterButtonEvents()
@@ -75,6 +83,12 @@ namespace UI
         private void UpdateMaxCount(int count)
         {
             MaxCountText.text = "MaxCount : " + count;
+        }
+        
+        private void UpdateTimer(float sliderValue)
+        {
+            //TODO: 비율에 따라 색상 변경
+            timerSlider.value = sliderValue;
         }
     }
 }
