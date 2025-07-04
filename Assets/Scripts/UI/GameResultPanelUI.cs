@@ -28,12 +28,12 @@ namespace UI
             GameManager.Instance.ChangeState(GameState.MainMenu);
         }
 
-        public override void Show()
+        public override void Show(Action callback = null)
         {
             gameObject.SetActive(true);
         }
 
-        public override void Hide()
+        public override void Hide(Action callback = null)
         {
             gameObject.SetActive(false);
         }

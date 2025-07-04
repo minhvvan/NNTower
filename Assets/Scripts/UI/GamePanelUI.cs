@@ -25,14 +25,16 @@ namespace UI
         [SerializeField] TMP_Text MaxHeightText;
         [SerializeField] TMP_Text MaxCountText;
         
-        public override void Show()
+        [SerializeField] private RectTransform rectTransform;
+
+        public override void Show(Action callback = null)
         {
-            gameObject.SetActive(true);
+            UIAnimationUtil.SlideInRight(rectTransform, .2f, callback);
         }
 
-        public override void Hide()
+        public override void Hide(Action callback = null)
         {
-            gameObject.SetActive(false);
+            UIAnimationUtil.SlideOutRight(rectTransform, .2f, callback);
         }
 
         private void Start()
