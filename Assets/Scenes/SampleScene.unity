@@ -890,13 +890,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8fc2b720e0d64cc7b0b7016344aa4f2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  rectTransform: {fileID: 657380380}
   leftMoveBtn: {fileID: 1597411087}
   rightMoveBtn: {fileID: 895137636}
   rotationBtn: {fileID: 252070184}
   dropBtn: {fileID: 651642084}
   MaxHeightText: {fileID: 0}
   MaxCountText: {fileID: 0}
-  rectTransform: {fileID: 657380380}
 --- !u!114 &657380382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1135,6 +1135,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1373349844}
     m_Modifications:
+    - target: {fileID: -4025275835196639098, guid: d4c1409bc0ee7ba46b49d31961ad5fa3, type: 3}
+      propertyPath: rectTransform
+      value: 
+      objectReference: {fileID: 896860213}
     - target: {fileID: 736083709433203213, guid: d4c1409bc0ee7ba46b49d31961ad5fa3, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2907,6 +2911,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8827265537809813029, guid: be294406c8994564d892de0867a020f9, type: 3}
+      propertyPath: rectTransform
+      value: 
+      objectReference: {fileID: 1529297922}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

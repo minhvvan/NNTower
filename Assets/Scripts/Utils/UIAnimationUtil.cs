@@ -31,5 +31,30 @@ namespace Utils
                     callback?.Invoke();
                 });
         }
+        
+        public static void PopupShow(RectTransform rectTransform, float duration = 0.2f, Action callback = null)
+        {
+            rectTransform.gameObject.SetActive(true);
+            var originScale = rectTransform.localScale;
+
+            rectTransform.DOScale(0f, 0f);
+            rectTransform.DOScale(originScale, duration).
+                SetEase(Ease.OutBack).
+                OnComplete(() => callback?.Invoke());
+        }
+        
+        public static void PopupHide(RectTransform rectTransform, float duration = 0.2f, Action callback = null)
+        {
+            var originScale = rectTransform.localScale;
+
+            rectTransform.DOScale(0f, duration).
+                SetEase(Ease.InBack).
+                OnComplete(() =>
+                {
+                    rectTransform.localScale = originScale;
+                    rectTransform.gameObject.SetActive(false);
+                    callback?.Invoke();
+                });
+        }
     }
 }

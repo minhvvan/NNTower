@@ -25,8 +25,6 @@ namespace UI
         [SerializeField] TMP_Text MaxHeightText;
         [SerializeField] TMP_Text MaxCountText;
         
-        [SerializeField] private RectTransform rectTransform;
-
         public override void Show(Action callback = null)
         {
             UIAnimationUtil.SlideInRight(rectTransform, .2f, callback);
