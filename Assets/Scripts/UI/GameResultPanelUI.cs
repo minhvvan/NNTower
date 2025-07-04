@@ -2,6 +2,7 @@
 using UI.BaseUI;
 using UnityEngine;
 using UnityEngine.UI;
+using Utils;
 
 namespace UI
 {
@@ -28,14 +29,14 @@ namespace UI
             GameManager.Instance.ChangeState(GameState.MainMenu);
         }
 
-        public override void Show(Action callback = null)
+        public override void Show(Action onShowCallback = null)
         {
-            gameObject.SetActive(true);
+            UIAnimationUtil.PopupShow(rectTransform, 0.2f, onShowCallback);
         }
 
-        public override void Hide(Action callback = null)
+        public override void Hide(Action onHideCallback = null)
         {
-            gameObject.SetActive(false);
+            UIAnimationUtil.PopupHide(rectTransform, 0.2f, onHideCallback);
         }
     }
 }
