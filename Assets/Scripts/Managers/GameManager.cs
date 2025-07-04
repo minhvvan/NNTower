@@ -69,17 +69,18 @@ public class GameManager : Singleton<GameManager>
         //TODO: 게임 상태 초기화 
         _curGameState = GameState.GamePlay;
         gameTimer.ResetTimer();
+        
     }
 
     public void PauseGame()
     {
-        //TODO: 게임 일시 정지
         UIManager.Instance.ShowPanel(Constants.UIName.PausePanelUI);
+        gameTimer.PauseTimer();
     }
 
     public void ResumeGame()
     {
-        //TODO: 게임 재개
+        gameTimer.ResumeTimer();
     }
 
     public void Update()
