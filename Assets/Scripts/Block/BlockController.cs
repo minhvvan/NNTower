@@ -27,10 +27,13 @@ public class BlockController : MonoBehaviour
     
     private bool isRotate;
     private float horizontal;
+    private float stableTimer;
     private bool drop = false;
+    private Vector3 startPos;
+    
     private readonly float checkInterval = 0.1f;
     private readonly float sleepThreshold = 0.01f;
-    private Vector3 startPos;
+    private readonly float stableTime = 0.3f;
 
     void Start()
     {
@@ -101,24 +104,33 @@ public class BlockController : MonoBehaviour
     {
         var wait = new WaitForSeconds(checkInterval);
         yield return wait;
-
+        
         while (true)
         {
             if (AreAllBlocksSleeping())
             {
-                float height = currentBlock.GetComponent<Collider2D>().bounds.max.y - floorPoint.position.y;
-                if (height > maxHeight)
+                if(stableTime <= stableTimer)
                 {
-                    maxHeight = height;
-                    transform.position = new Vector3(0f, height+ 2f, 0f) + floorPoint.position;
-                    EventManager.Instance.TriggerEvent(GameEvents.MaxHeightUpdate, maxHeight);
+                    float height = currentBlock.GetComponent<Collider2D>().bounds.max.y - floorPoint.position.y;
+                    if (height > maxHeight)
+                    {
+                        maxHeight = height;
+                        transform.position = new Vector3(0f, height + 2f, 0f) + floorPoint.position;
+                        EventManager.Instance.TriggerEvent(GameEvents.MaxHeightUpdate, maxHeight);
+                    }
+
+                    isFalling = false;
+                    EventManager.Instance.TriggerEvent(GameEvents.MaxCountUpdate, blocksRgList.Count);
+                    currentBlock = CreateBlock();
+                    gameCamera.Follow = transform;
+                    _remainTime = 10.0f;
+                    yield break;
                 }
-                isFalling = false;
-                EventManager.Instance.TriggerEvent(GameEvents.MaxCountUpdate, blocksRgList.Count);
-                currentBlock = CreateBlock();
-                gameCamera.Follow = transform;
-                _remainTime = 10.0f;
-                yield break;
+                stableTimer += checkInterval;
+            }
+            else
+            {
+                stableTimer = 0f;
             }
             yield return wait;
         }
