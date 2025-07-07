@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Managers;
 using UI;
+using Unity.Cinemachine;
 using UnityEngine;
 using Utils;
 using Random = UnityEngine.Random;
@@ -12,6 +13,7 @@ public class BlockController : MonoBehaviour
     [SerializeField] private List<GameObject> block;
     [SerializeField] private Transform floorPoint;
     [SerializeField] private BlockMoveData blockMoveData;
+    [SerializeField] CinemachineCamera gameCamera;
     
     //쌓은 블록들의 Rigidbody를 가지고 있는 리스트
     private List<Rigidbody2D> blocksRgList = new List<Rigidbody2D>();
@@ -108,13 +110,13 @@ public class BlockController : MonoBehaviour
                 if (height > maxHeight)
                 {
                     maxHeight = height;
-                    if (Camera.main != null) Camera.main.transform.position = new Vector3(0, height, -10);
                     transform.position = new Vector3(0f, height+ 2f, 0f) + floorPoint.position;
                     EventManager.Instance.TriggerEvent(GameEvents.MaxHeightUpdate, maxHeight);
                 }
                 isFalling = false;
                 EventManager.Instance.TriggerEvent(GameEvents.MaxCountUpdate, blocksRgList.Count);
                 currentBlock = CreateBlock();
+                gameCamera.Follow = transform;
                 _remainTime = 10.0f;
                 yield break;
             }
@@ -134,6 +136,7 @@ public class BlockController : MonoBehaviour
 
     private void DropBlock()
     {
+        gameCamera.Follow = currentBlock.transform; 
         drop = false;
         isFalling = true;
         Rigidbody2D rg = currentBlock.GetComponent<Rigidbody2D>();
@@ -159,6 +162,7 @@ public class BlockController : MonoBehaviour
         if(currentBlock != null) Destroy(currentBlock);
         blocksRgList.Clear();
         currentBlock = CreateBlock();
+        gameCamera.Follow = transform;
     }
     
     private void OnUseItem(ItemType itemType)
