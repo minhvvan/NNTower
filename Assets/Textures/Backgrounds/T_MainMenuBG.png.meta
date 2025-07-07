@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5b7046ff94f912443bd9eb740cfb65bf
+guid: f891dba61bc18b14ca97b0de09601947
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 232827870480037313
-    second: TEST_0
+      213: 6850352397346096737
+    second: MainMenuBackground_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 1974
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -97,6 +97,19 @@ TextureImporter:
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
     buildTarget: WebGL
     maxTextureSize: 2048
     resizeAlgorithm: 0
@@ -113,84 +126,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: TEST_0
+      name: MainMenuBackground_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1974
-        height: 2048
+        width: 360
+        height: 640
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape:
-      - - {x: 180, y: -1003}
-        - {x: 409, y: -1024}
-        - {x: 756, y: -1024}
-        - {x: 792, y: -1021}
-        - {x: 823, y: -1024}
-        - {x: 961, y: -1024}
-        - {x: 987, y: -1005}
-        - {x: 987, y: -932}
-        - {x: 972, y: -896}
-        - {x: 876, y: -889}
-        - {x: 821, y: -505}
-        - {x: 865, y: -211}
-        - {x: 903, y: -119}
-        - {x: 942, y: 73}
-        - {x: 929, y: 447}
-        - {x: 913, y: 549}
-        - {x: 974, y: 726}
-        - {x: 975, y: 773}
-        - {x: 939, y: 782}
-        - {x: 809, y: 738}
-        - {x: 778, y: 788}
-        - {x: 709, y: 1024}
-        - {x: 639, y: 1024}
-        - {x: 574, y: 878}
-        - {x: 387, y: 806}
-        - {x: 290, y: 681}
-        - {x: 193, y: 629}
-        - {x: 214, y: 472}
-        - {x: 368, y: 342}
-        - {x: 167, y: 242}
-        - {x: 101, y: 221}
-        - {x: 21, y: 181}
-        - {x: -150, y: -28}
-        - {x: -100, y: 205}
-        - {x: -162, y: 403}
-        - {x: -243, y: 503}
-        - {x: -413, y: 603}
-        - {x: -535, y: 629}
-        - {x: -774, y: 576}
-        - {x: -897, y: 471}
-        - {x: -987, y: 298}
-        - {x: -987, y: 82}
-        - {x: -968, y: -18}
-        - {x: -863, y: -147}
-        - {x: -766, y: -209}
-        - {x: -686, y: -183}
-        - {x: -656, y: -137}
-        - {x: -670, y: -57}
-        - {x: -775, y: 60}
-        - {x: -765, y: 232}
-        - {x: -612, y: 359}
-        - {x: -442, y: 340}
-        - {x: -323, y: 122}
-        - {x: -444, y: -238}
-        - {x: -495, y: -363}
-        - {x: -540, y: -542}
-        - {x: -531, y: -696}
-        - {x: -497, y: -797}
-        - {x: -357, y: -948}
-        - {x: -165, y: -1024}
-        - {x: 73, y: -1024}
-      tessellationDetail: 0.03
+      physicsShape: []
+      tessellationDetail: -1
       bones: []
-      spriteID: 1c5f5c1f6bb2b3300800000000000000
-      internalID: 232827870480037313
+      spriteID: 1664f0ee537511f50800000000000000
+      internalID: 6850352397346096737
       vertices: []
       indices: 
       edges: []
@@ -199,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -209,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      TEST_0: 232827870480037313
+      MainMenuBackground_0: 6850352397346096737
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

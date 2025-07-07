@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: d9bb5d7f7115b764880d6c3e822b5d0f
+guid: 49720838f0410d8409b360fc3aff70f3
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -781696318301556338
-    second: KakaoTalk_20250703_143748442_03_0
+      213: -6941806424688676166
+    second: KakaoTalk_20250703_143748442_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -109,59 +109,86 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: KakaoTalk_20250703_143748442_03_0
+      name: KakaoTalk_20250703_143748442_0
       rect:
         serializedVersion: 2
-        x: 1282
-        y: 209
-        width: 946
-        height: 2099
+        x: 956
+        y: 371
+        width: 1561
+        height: 1881
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape:
-      - - {x: 32.44623, y: -981.3315}
-        - {x: -27, y: -900.5}
-        - {x: 6, y: -611.5}
-        - {x: 63, y: -609.5}
-        - {x: 133, y: -896.5}
-        - {x: 90, y: -963.5}
-        - {x: 138, y: -1043.5}
-        - {x: 282, y: -1009.5}
-        - {x: 258, y: -889.5}
-        - {x: 251, y: -481.5}
-        - {x: 473, y: -580.5}
-        - {x: 473, y: -522.5}
-        - {x: 357, y: -472.5}
-        - {x: 245, y: -332.5}
-        - {x: 224, y: 777.5}
-        - {x: 169, y: 862.5}
-        - {x: 180, y: 1023.5}
-        - {x: 105, y: 1034.5}
-        - {x: 50, y: 978.5}
-        - {x: -87, y: 999.5}
-        - {x: -126, y: 1047.5}
-        - {x: -209, y: 1043.5}
-        - {x: -219, y: 891.5}
-        - {x: -248, y: 749.5}
-        - {x: -321, y: 682.5}
-        - {x: -472.8565, y: 649.16583}
-        - {x: -418, y: 524.5}
-        - {x: -208, y: 601.5}
-        - {x: -158, y: -918.5}
-        - {x: -205.64557, y: -984.7569}
-        - {x: -135.41705, y: -1049.5}
-        - {x: -27.504942, y: -1049.5}
+      - - {x: 115.5, y: -859.5}
+        - {x: 20.5, y: -716.5}
+        - {x: 41.31638, y: -554.7183}
+        - {x: 253.5, y: -437.5}
+        - {x: 475.5, y: -700.5}
+        - {x: 506.5, y: -845.5}
+        - {x: 640.5, y: -832.5}
+        - {x: 780.5, y: -768.8067}
+        - {x: 780.5, y: -693.44763}
+        - {x: 752.5, y: -662.5}
+        - {x: 634.5, y: -612.5}
+        - {x: 478.5, y: -239.5}
+        - {x: 366.5, y: -67.5}
+        - {x: 489.5, y: 57.5}
+        - {x: 517.5, y: 228.5}
+        - {x: 429.5, y: 403.5}
+        - {x: 379.5, y: 690.5}
+        - {x: 320.51755, y: 661.30383}
+        - {x: 261.5, y: 460.5}
+        - {x: 68.5, y: 457.5}
+        - {x: -59.5, y: 681.5}
+        - {x: -151.5, y: 684.5}
+        - {x: -197.5, y: 371.5}
+        - {x: -359.50003, y: 633.9005}
+        - {x: -403.5, y: 709.5}
+        - {x: -410.88675, y: 940.5}
+        - {x: -560.5, y: 911.5}
+        - {x: -535.9278, y: 620.19885}
+        - {x: -432.5, y: 404.5}
+        - {x: -380.05472, y: 229.7016}
+        - {x: -382.5, y: 110.5}
+        - {x: -449.5, y: 31.5}
+        - {x: -647.5, y: -213.5}
+        - {x: -725.5, y: -471.5}
+        - {x: -724.5, y: -675.5}
+        - {x: -769.5, y: -806.5}
+        - {x: -592.5, y: -870.5}
+        - {x: -507.5, y: -833.5}
+        - {x: -534.5, y: -715.5}
+        - {x: -478.5, y: -561.5}
+        - {x: -356.07425, y: -451.95587}
+        - {x: -284.5, y: -526.5}
+        - {x: -249.5, y: -723.5}
+        - {x: -307.5, y: -792.5}
+        - {x: -145.3887, y: -940.07745}
+        - {x: 82.42575, y: -940.07745}
       tessellationDetail: 0.03
       bones: []
-      spriteID: e81b761175bd625f0800000000000000
-      internalID: -781696318301556338
+      spriteID: ab238e406dfb9af90800000000000000
+      internalID: -6941806424688676166
       vertices: []
       indices: 
       edges: []
@@ -170,7 +197,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 8952589e1fa3ebd47855823a77856612
+    spriteID: a105d519e8ced4144a6958c30924192f
     internalID: 0
     vertices: []
     indices: 
@@ -180,7 +207,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      KakaoTalk_20250703_143748442_03_0: -781696318301556338
+      KakaoTalk_20250703_143748442_0: -6941806424688676166
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
