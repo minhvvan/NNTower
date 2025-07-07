@@ -39,7 +39,8 @@ public static class Constants
     public static class SoundName
     {
         public const string BGM = "BGM";
-        public const string IntroMeowSFX = "IntroMeowSFX";
+        public const string IntroMeow = "IntroMeow";
+        public const string ButtonClick = "ButtonClick";
         
     }
     

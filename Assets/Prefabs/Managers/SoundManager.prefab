@@ -48,5 +48,7 @@ MonoBehaviour:
     _serializedList:
     - Key: BGM
       Value: {fileID: 8300000, guid: 2cebe5ef59f447d4d803665e3ecf1a2f, type: 3}
-    - Key: IntroMeowSFX
+    - Key: IntroMeow
       Value: {fileID: 8300000, guid: 69c2d5adf37aa55478c75e9b12be75e9, type: 3}
+    - Key: ButtonClick
+      Value: {fileID: 8300000, guid: ffb159a21c8a04135a5616979c828fab, type: 3}

@@ -64,7 +64,7 @@ namespace UI
             // 애니메이션 시퀀스
             _logoSequence = DOTween.Sequence();
             _logoSequence.Append(logoImage.rectTransform.DOAnchorPosY(originLogoPos.y, 1f).SetEase(Ease.OutBounce))
-                .InsertCallback(0.5f, () => SoundManager.Instance.PlaySfx(Constants.SoundName.IntroMeowSFX))
+                .InsertCallback(0.5f, () => SoundManager.Instance.PlaySfx(Constants.SoundName.IntroMeow))
                 .Append(startButtonRect.DOScale(1f, .8f).SetEase(Ease.OutBack))
                 .Join(settingButtonRect.DOScale(1f, .8f).SetEase(Ease.OutBack))
                 .OnComplete(() =>
