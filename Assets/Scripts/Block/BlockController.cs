@@ -100,6 +100,13 @@ public class BlockController : MonoBehaviour
         return true;
     }
 
+    IEnumerator FollowSpawnPoint()
+    {
+        gameCamera.Follow = transform;
+        yield return new WaitForSeconds(1f);
+        gameCamera.Follow = null;
+    }
+    
     // 모든 블럭들이 멈춤 상태인지 확인 후 높이 및 카메라랑 스폰 위치 조절
     IEnumerator CheckBlocksSleeping()
     {
@@ -122,8 +129,8 @@ public class BlockController : MonoBehaviour
 
                     isFalling = false;
                     EventManager.Instance.TriggerEvent(GameEvents.MaxCountUpdate, blocksRgList.Count);
+                    StartCoroutine(FollowSpawnPoint());
                     currentBlock = CreateBlock();
-                    gameCamera.Follow = transform;
                     _remainTime = 10.0f;
                     yield break;
                 }
@@ -242,8 +249,8 @@ public class BlockController : MonoBehaviour
         if (Camera.main != null)
         {
             float screenCenterY = Screen.height / 2f;
-            Vector3 worldBefore = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width / 2f, screenCenterY, Camera.main.nearClipPlane));
-            Vector3 worldAfter = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width / 2f, screenCenterY+deltaY, Camera.main.nearClipPlane));
+            Vector3 worldBefore = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width / 2f, screenCenterY, -10));
+            Vector3 worldAfter = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width / 2f, screenCenterY+deltaY, -10));
             float worldDeltaY = worldAfter.y - worldBefore.y;
 
             Vector3 move = new Vector3(0f, worldDeltaY, 0f);
@@ -251,7 +258,7 @@ public class BlockController : MonoBehaviour
             Vector3 newPos = Camera.main.transform.position - move;
             newPos.y = Mathf.Clamp(newPos.y, 0f, maxHeight);
 
-            Camera.main.transform.position = newPos;
+            gameCamera.transform.position = newPos;
         }
     }
     
