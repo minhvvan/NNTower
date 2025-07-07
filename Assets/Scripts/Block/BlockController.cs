@@ -104,12 +104,12 @@ public class BlockController : MonoBehaviour
         {
             if (AreAllBlocksSleeping())
             {
-                float height = currentBlock.transform.position.y - floorPoint.position.y;
+                float height = currentBlock.GetComponent<Collider2D>().bounds.max.y - floorPoint.position.y;
                 if (height > maxHeight)
                 {
                     maxHeight = height;
                     if (Camera.main != null) Camera.main.transform.position = new Vector3(0, height, -10);
-                    transform.position = new Vector3(0f, height+ 5.5f, 0f) + floorPoint.position;
+                    transform.position = new Vector3(0f, height+ 2f, 0f) + floorPoint.position;
                     EventManager.Instance.TriggerEvent(GameEvents.MaxHeightUpdate, maxHeight);
                 }
                 isFalling = false;
@@ -187,6 +187,7 @@ public class BlockController : MonoBehaviour
 
     private void OnMoveBtnClicked(float data)
     {
+        if(horizontal != 0 && data != 0) return;
         horizontal = data;
     }
 
