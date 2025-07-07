@@ -80,7 +80,7 @@ public class BlockController : MonoBehaviour
                 var currentRotation = currentBlock.transform.eulerAngles.z;
                 currentRotation = Mathf.MoveTowardsAngle(
                     currentRotation,
-                    currentRotation + 90f,
+                    currentRotation - 90f,
                     blockMoveData.rotateSpeed * Time.deltaTime
                 );
                 
