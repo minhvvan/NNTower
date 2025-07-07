@@ -42,6 +42,7 @@ public class BlockController : MonoBehaviour
         EventManager.Instance.AddListener(GameEvents.MoveBtnClicked, OnMoveBtnClicked);
         EventManager.Instance.AddListener(GameEvents.RotationBtnClicked, OnRotationBtnClicked);
         EventManager.Instance.AddListener(GameEvents.DropBtnClicked, OnDropBtnClicked);
+        EventManager.Instance.AddListener(GameEvents.PanelDragY, OnPanelDragY);
     }
 
     void Update()
@@ -234,6 +235,24 @@ public class BlockController : MonoBehaviour
     {
         if (blocksRgList.Count <= 0) return;
         _isDeleteMode = true;
+    }
+    
+    private void OnPanelDragY(float deltaY)
+    {
+        if (Camera.main != null)
+        {
+            float screenCenterY = Screen.height / 2f;
+            Vector3 worldBefore = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width / 2f, screenCenterY, Camera.main.nearClipPlane));
+            Vector3 worldAfter = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width / 2f, screenCenterY+deltaY, Camera.main.nearClipPlane));
+            float worldDeltaY = worldAfter.y - worldBefore.y;
+
+            Vector3 move = new Vector3(0f, worldDeltaY, 0f);
+
+            Vector3 newPos = Camera.main.transform.position - move;
+            newPos.y = Mathf.Clamp(newPos.y, 0f, maxHeight);
+
+            Camera.main.transform.position = newPos;
+        }
     }
     
 }
