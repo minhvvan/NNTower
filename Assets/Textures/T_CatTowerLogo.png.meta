@@ -3,8 +3,8 @@ guid: ac54dc5bc485e6f4f9b3e134257bd6df
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3712100929134783538
-    second: CatTowerLogo_0
+      213: 2230937058136145587
+    second: T_CatTowerLogo_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: CatTowerLogo_0
+      name: T_CatTowerLogo_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 290
-        height: 249
+        width: 577
+        height: 497
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ec3168c5fd7fb7cc0800000000000000
-      internalID: -3712100929134783538
+      spriteID: 3beb5723f61e5fe10800000000000000
+      internalID: 2230937058136145587
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      CatTowerLogo_0: -3712100929134783538
+      T_CatTowerLogo_0: 2230937058136145587
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
