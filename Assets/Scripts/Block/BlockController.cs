@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Managers;
 using UI;
+using Unity.Cinemachine;
 using UnityEngine;
 using Utils;
 using Random = UnityEngine.Random;
@@ -12,6 +13,7 @@ public class BlockController : MonoBehaviour
     [SerializeField] private List<GameObject> block;
     [SerializeField] private Transform floorPoint;
     [SerializeField] private BlockMoveData blockMoveData;
+    [SerializeField] CinemachineCamera gameCamera;
     
     //쌓은 블록들의 Rigidbody를 가지고 있는 리스트
     private List<Rigidbody2D> blocksRgList = new List<Rigidbody2D>();
@@ -25,10 +27,13 @@ public class BlockController : MonoBehaviour
     
     private bool isRotate;
     private float horizontal;
+    private float stableTimer;
     private bool drop = false;
+    private Vector3 startPos;
+    
     private readonly float checkInterval = 0.1f;
     private readonly float sleepThreshold = 0.01f;
-    private Vector3 startPos;
+    private readonly float stableTime = 0.3f;
 
     void Start()
     {
@@ -37,6 +42,7 @@ public class BlockController : MonoBehaviour
         EventManager.Instance.AddListener(GameEvents.MoveBtnClicked, OnMoveBtnClicked);
         EventManager.Instance.AddListener(GameEvents.RotationBtnClicked, OnRotationBtnClicked);
         EventManager.Instance.AddListener(GameEvents.DropBtnClicked, OnDropBtnClicked);
+        EventManager.Instance.AddListener(GameEvents.PanelDragY, OnPanelDragY);
     }
 
     void Update()
@@ -74,7 +80,7 @@ public class BlockController : MonoBehaviour
                 var currentRotation = currentBlock.transform.eulerAngles.z;
                 currentRotation = Mathf.MoveTowardsAngle(
                     currentRotation,
-                    currentRotation + 90f,
+                    currentRotation - 90f,
                     blockMoveData.rotateSpeed * Time.deltaTime
                 );
                 
@@ -94,29 +100,45 @@ public class BlockController : MonoBehaviour
         return true;
     }
 
+    IEnumerator FollowSpawnPoint()
+    {
+        gameCamera.Follow = transform;
+        yield return new WaitForSeconds(1f);
+        gameCamera.Follow = null;
+    }
+    
     // 모든 블럭들이 멈춤 상태인지 확인 후 높이 및 카메라랑 스폰 위치 조절
     IEnumerator CheckBlocksSleeping()
     {
         var wait = new WaitForSeconds(checkInterval);
         yield return wait;
-
+        
         while (true)
         {
             if (AreAllBlocksSleeping())
             {
-                float height = currentBlock.GetComponent<Collider2D>().bounds.max.y - floorPoint.position.y;
-                if (height > maxHeight)
+                if(stableTime <= stableTimer)
                 {
-                    maxHeight = height;
-                    if (Camera.main != null) Camera.main.transform.position = new Vector3(0, height, -10);
-                    transform.position = new Vector3(0f, height+ 2f, 0f) + floorPoint.position;
-                    EventManager.Instance.TriggerEvent(GameEvents.MaxHeightUpdate, maxHeight);
+                    float height = currentBlock.GetComponent<Collider2D>().bounds.max.y - floorPoint.position.y;
+                    if (height > maxHeight)
+                    {
+                        maxHeight = height;
+                        transform.position = new Vector3(0f, height + 2f, 0f) + floorPoint.position;
+                        EventManager.Instance.TriggerEvent(GameEvents.MaxHeightUpdate, maxHeight);
+                    }
+
+                    isFalling = false;
+                    EventManager.Instance.TriggerEvent(GameEvents.MaxCountUpdate, blocksRgList.Count);
+                    StartCoroutine(FollowSpawnPoint());
+                    currentBlock = CreateBlock();
+                    _remainTime = 10.0f;
+                    yield break;
                 }
-                isFalling = false;
-                EventManager.Instance.TriggerEvent(GameEvents.MaxCountUpdate, blocksRgList.Count);
-                currentBlock = CreateBlock();
-                _remainTime = 10.0f;
-                yield break;
+                stableTimer += checkInterval;
+            }
+            else
+            {
+                stableTimer = 0f;
             }
             yield return wait;
         }
@@ -134,6 +156,7 @@ public class BlockController : MonoBehaviour
 
     private void DropBlock()
     {
+        gameCamera.Follow = currentBlock.transform; 
         drop = false;
         isFalling = true;
         Rigidbody2D rg = currentBlock.GetComponent<Rigidbody2D>();
@@ -159,6 +182,7 @@ public class BlockController : MonoBehaviour
         if(currentBlock != null) Destroy(currentBlock);
         blocksRgList.Clear();
         currentBlock = CreateBlock();
+        gameCamera.Follow = transform;
     }
     
     private void OnUseItem(ItemType itemType)
@@ -218,6 +242,24 @@ public class BlockController : MonoBehaviour
     {
         if (blocksRgList.Count <= 0) return;
         _isDeleteMode = true;
+    }
+    
+    private void OnPanelDragY(float deltaY)
+    {
+        if (Camera.main != null)
+        {
+            float screenCenterY = Screen.height / 2f;
+            Vector3 worldBefore = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width / 2f, screenCenterY, -10));
+            Vector3 worldAfter = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width / 2f, screenCenterY+deltaY, -10));
+            float worldDeltaY = worldAfter.y - worldBefore.y;
+
+            Vector3 move = new Vector3(0f, worldDeltaY, 0f);
+
+            Vector3 newPos = Camera.main.transform.position - move;
+            newPos.y = Mathf.Clamp(newPos.y, 0f, maxHeight);
+
+            gameCamera.transform.position = newPos;
+        }
     }
     
 }
