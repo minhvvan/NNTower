@@ -33,4 +33,16 @@ public static class Constants
     }
     
     #endregion
+    
+    #region SoundName
+
+    public static class SoundName
+    {
+        public const string BGM = "BGM";
+        public const string IntroMeow = "IntroMeow";
+        public const string ButtonClick = "ButtonClick";
+        
+    }
+    
+    #endregion
 }

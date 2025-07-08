@@ -11,7 +11,7 @@ namespace UI.BaseUI
         public abstract void Show(Action onShowCallback = null);
         public abstract void Hide(Action onHideCallback = null);
 
-        protected void OnDestroy()
+        protected virtual void OnDestroy()
         {
             rectTransform.DOKill();
         }
