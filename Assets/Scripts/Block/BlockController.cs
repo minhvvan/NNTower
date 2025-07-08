@@ -132,6 +132,7 @@ public class BlockController : MonoBehaviour
                     StartCoroutine(FollowSpawnPoint());
                     currentBlock = CreateBlock();
                     _remainTime = 10.0f;
+                    drop = false;
                     yield break;
                 }
                 stableTimer += checkInterval;
@@ -157,7 +158,6 @@ public class BlockController : MonoBehaviour
     private void DropBlock()
     {
         gameCamera.Follow = currentBlock.transform; 
-        drop = false;
         isFalling = true;
         Rigidbody2D rg = currentBlock.GetComponent<Rigidbody2D>();
         blocksRgList.Add(rg);
@@ -167,7 +167,7 @@ public class BlockController : MonoBehaviour
 
     public void Initialize()
     {
-        StopAllCoroutines();
+        //StopAllCoroutines();
         EventManager.Instance.TriggerEvent(GameEvents.MaxCountUpdate, 0);
         EventManager.Instance.TriggerEvent(GameEvents.MaxHeightUpdate, 0);
         maxHeight = 0;
@@ -261,5 +261,20 @@ public class BlockController : MonoBehaviour
             gameCamera.transform.position = newPos;
         }
     }
+
+    public void GameOver()
+    {
+        StopAllBlocks();
+        
+    }
     
+    private void StopAllBlocks()
+    {
+        currentBlock.GetComponent<Rigidbody2D>().simulated = false;
+        foreach (var blockRg in blocksRgList)
+        {
+            blockRg.simulated = false;
+        }
+        StopAllCoroutines();
+    }
 }
