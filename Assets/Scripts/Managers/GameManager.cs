@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using Managers;
 using Timer;
+using UI;
 using UnityEngine;
 using Utils;
 
@@ -27,6 +28,9 @@ public class GameManager : Singleton<GameManager>
     protected override void Initialize()
     {
         //InitializeControllers();
+        LoadGameData();
+        EventManager.Instance.AddListener(GameEvents.MaxHeightUpdate, UpdateMaxHeight);
+        EventManager.Instance.AddListener(GameEvents.MaxCountUpdate, UpdateMaxCount);
     }
 
     public void InitializeControllers()
@@ -60,6 +64,7 @@ public class GameManager : Singleton<GameManager>
                 break;
             case GameState.GameOver:
                 gameTimer.PauseTimer();
+                _blockController.GameOver();
                 UIManager.Instance.ShowPanel(Constants.UIName.GameResultPanelUI);
                 break;
             default: 
@@ -74,7 +79,7 @@ public class GameManager : Singleton<GameManager>
         
         // 타이머 재설정
         gameTimer.ResetTimer();
-        
+        UIManager.Instance.GetPanel(Constants.UIName.GameResultPanelUI).GetComponent<GamePanelUI>().SetRecord();
         // 타이머 종료 이벤트 구독
         EventManager.Instance.RemoveListener(GameEvents.TimerExpired, OnTimerExpired);
         EventManager.Instance.AddListener(GameEvents.TimerExpired, OnTimerExpired);
@@ -125,6 +130,29 @@ public class GameManager : Singleton<GameManager>
     {
         Data = new GameData();
         SaveGameData();
+    }
+
+    private void OnApplicationQuit()
+    {
+        SaveGameData();
+    }
+    
+    private void UpdateMaxHeight(float height)
+    {
+        if(Data.MaxHeight < height)
+        {
+            Data.MaxHeight = height;
+            SaveGameData();
+        }
+    }
+
+    private void UpdateMaxCount(int count)
+    {
+        if (Data.MaxNum < count)
+        {
+            Data.MaxNum = count;
+            SaveGameData();
+        }
     }
 }
 

@@ -4,6 +4,7 @@ using TMPro;
 using UI.BaseUI;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 using Utils;
 
@@ -22,17 +23,20 @@ namespace UI
         [SerializeField] private Button rightMoveBtn;
         [SerializeField] private Button rotationBtn;
         [SerializeField] private Button dropBtn;
-
+        
         [Header("Text")]
-        [SerializeField] private TMP_Text MaxHeightText;
-        [SerializeField] private TMP_Text MaxCountText;
-
+        [SerializeField] private TMP_Text CurrentMaxHeightText;
+        [SerializeField] private TMP_Text CurrentMaxCountText;
+        [SerializeField] private TMP_Text MaxHeightRecordText;
+        [SerializeField] private TMP_Text MaxCountRecordText;
+        
         [Header("Timer")]
         [SerializeField] private Slider timerSlider;
         
         public override void Show(Action callback = null)
         {
             UIAnimationUtil.SlideInRight(rectTransform, .2f, callback);
+            SetRecord();
         }
 
         public override void Hide(Action callback = null)
@@ -77,18 +81,24 @@ namespace UI
 
         private void UpdateMaxHeight(float height)
         {
-            MaxHeightText.text = "MaxHeight : " + height.ToString("0.00");
+            CurrentMaxHeightText.text = "MaxHeight : " + height.ToString("0.00");
         }
 
         private void UpdateMaxCount(int count)
         {
-            MaxCountText.text = "MaxCount : " + count;
+            CurrentMaxCountText.text = "MaxCount : " + count;
         }
         
         private void UpdateTimer(float sliderValue)
         {
             //TODO: 비율에 따라 색상 변경
             timerSlider.value = sliderValue;
+        }
+
+        public void SetRecord()
+        {
+            MaxHeightRecordText.text = "HeightRecord : " + GameManager.Instance.Data.MaxHeight.ToString("0.00");
+            MaxCountRecordText.text = "CountRecord : " + GameManager.Instance.Data.MaxNum;
         }
     }
 }
