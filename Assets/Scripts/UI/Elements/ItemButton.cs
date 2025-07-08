@@ -1,49 +1,40 @@
-﻿using DG.Tweening;
+﻿using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace UI.Elements
 {
-    public class ItemButton: MonoBehaviour
+    public class ItemButton : MonoBehaviour
     {
-        [SerializeField] private Button containerButton;
-        [SerializeField] private RectTransform itemPanel;
+        [Header("Components")]
+        [SerializeField] private Button itemButton;
+        [SerializeField] private TMP_Text itemNumText;
+        
+        [Header("Data")]
+        [SerializeField] private ItemType itemType;
+        
+        public Action<ItemType> OnItemButtonClicked;
 
-        private bool _isItemContainerOpened = false;
-        private Sequence _containerSequence;
-
-        public void Start()
+        private void Start()
         {
-            containerButton.onClick.AddListener(OnContainerButtonClick);
+            itemButton.onClick.AddListener(OnItemButtonClick);
         }
 
-        private void OnContainerButtonClick()
+        private void OnItemButtonClick()
         {
-            if (_containerSequence != null && _containerSequence.IsActive())
-            {
-                _containerSequence.Kill(true);
-            }
-            
-            Debug.Log("Click Container");
-            
-            _containerSequence = DOTween.Sequence();
-            
-            if (_isItemContainerOpened)
-            {
-                // Close
-                _containerSequence.Append(itemPanel.DOScaleX(0f, 0.3f)).SetEase(Ease.Linear).
-                    Join(itemPanel.DOScaleY(0f, 0.5f)).SetEase(Ease.InQuad);
-            }
-            else
-            {
-                // Open
-                itemPanel.localScale = new Vector3(0, 0, 1);
-                
-                _containerSequence.Append(itemPanel.DOScaleX(1f, 0.3f)).SetEase(Ease.Linear).
-                    Join(itemPanel.DOScaleY(1f, 0.5f)).SetEase(Ease.InQuad);
-            }
-            
-            _isItemContainerOpened = !_isItemContainerOpened;
+            OnItemButtonClicked?.Invoke(itemType);
+        }
+        
+        private void SetButtonActive(bool active)
+        {
+            itemButton.interactable = active;
+        }
+
+        public void SetItemNum(int num)
+        {
+            SetButtonActive(num != 0);
+            itemNumText.text = num.ToString();
         }
     }
 }
