@@ -23,6 +23,11 @@ public class UIManager: Singleton<UIManager>
         }
     }
 
+    public PanelUI GetPanel(Constants.UIName panelName)
+    {
+        return uiDict[panelName];
+    }
+    
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Q))

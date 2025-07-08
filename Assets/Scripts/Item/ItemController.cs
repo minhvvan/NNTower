@@ -1,7 +1,9 @@
 using System;
 using AYellowpaper.SerializedCollections;
+using Managers;
+using UI.Elements;
 using UnityEngine;
-using UnityEngine.UI;
+using Utils;
 
 
 public enum ItemType
@@ -10,42 +12,55 @@ public enum ItemType
 }
 public class ItemController : MonoBehaviour
 {
-    [SerializeField]
-    private SerializedDictionary<ItemType, Button>  ItemButtons = new ();
+    [SerializeField] private SerializedDictionary<ItemType, ItemButton>  ItemButtons = new ();
+    [SerializeField] private ItemData itmData;
+
+    private SerializedDictionary<ItemType, int>  _itemDict =  new ();
     
-    private SerializedDictionary<ItemType, Item>  _itemDict =  new ();
-
-
     private void Awake()
     {
         foreach (var pair in ItemButtons)
         {
-            var itemType = pair.Key;
-            pair.Value.onClick.AddListener(() => UseItem(itemType));
+            pair.Value.OnItemButtonClicked +=  UseItem;
         }
     }
 
     private void AddItem(ItemType itemType)
     {        
-        if (_itemDict.TryGetValue(itemType, out var item))
+        if (_itemDict.ContainsKey(itemType))
         {
-            item.Add();
+            _itemDict[itemType]++;
+            SetItemNum(itemType);
         }
     }
 
     private void UseItem(ItemType itemType)
     { 
-        if (_itemDict.TryGetValue(itemType, out var item))
+        if (_itemDict.ContainsKey(itemType))
         {
-            item.Use();
+            if (_itemDict[itemType] == 0) return;
+            
+            _itemDict[itemType]--;
+            
+            EventManager.Instance.TriggerEvent(GameEvents.ItemUsed, itemType);
+            SetItemNum(itemType);
+        }
+    }
+
+    private void SetItemNum(ItemType itemType)
+    {
+        if (ItemButtons.TryGetValue(itemType, out var button))
+        {
+            button.SetItemNum(_itemDict[itemType]);
         }
     }
 
     public void Initialize()
     {
-        foreach (var pair in _itemDict)
+        foreach (var pair in itmData.itemDict)
         {
-            pair.Value?.Clear();
+            _itemDict[pair.Key] = pair.Value;
+            SetItemNum(pair.Key);
         }
     }
 }
