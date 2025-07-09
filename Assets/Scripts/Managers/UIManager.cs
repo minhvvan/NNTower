@@ -22,7 +22,7 @@ public class UIManager: Singleton<UIManager>
             panel.Hide(callback);
         }
     }
-
+    
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Q))

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using Managers;
@@ -23,10 +24,14 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private ItemController _itemController = null;
     [SerializeField] private BlockController _blockController = null;
     [SerializeField] private GameTimer gameTimer = null;
+    
+    [SerializeField] private GameObject transitionObject = null;
 
     protected override void Initialize()
     {
         //InitializeControllers();
+        LoadGameData();
+        
     }
 
     public void InitializeControllers()
@@ -39,9 +44,34 @@ public class GameManager : Singleton<GameManager>
     public void ChangeState(GameState state)
     {
         if (_curGameState == state) return;
-        _curGameState =  state;
 
-        //바뀐 게임 상태에 따른 동작 실행
+        // MainMenu, GamePlay일 때만 트랜지션
+        if (state == GameState.MainMenu || state == GameState.GamePlay)
+        {
+            StartCoroutine(ChangeStateWithTransition(state));
+        }
+        else
+        {
+            // 나머지는 즉시 변경
+            ApplyState(state);
+        }
+    }
+    
+    
+    private IEnumerator ChangeStateWithTransition(GameState nextState)
+    {
+        // 트랜지션 활성화
+        transitionObject.SetActive(true);
+        yield return new WaitForSeconds(0.6f);
+        ApplyState(nextState);
+        yield return new WaitForSeconds(0.4f);
+        transitionObject.SetActive(false);
+    }
+
+    private void ApplyState(GameState state)
+    {
+        _curGameState = state;
+
         switch (_curGameState)
         {
             case GameState.MainMenu:
@@ -50,6 +80,7 @@ public class GameManager : Singleton<GameManager>
                     UIManager.Instance.HidePanel(Constants.UIName.GamePanelUI);
                 });
                 break;
+
             case GameState.GamePlay:
                 if (Camera.main != null) Camera.main.transform.position = new Vector3(0, 0, -10);
                 UIManager.Instance.ShowPanel(Constants.UIName.GamePanelUI, () =>
@@ -58,11 +89,11 @@ public class GameManager : Singleton<GameManager>
                     ResetGame();
                 });
                 break;
+
             case GameState.GameOver:
                 gameTimer.PauseTimer();
+                _blockController.GameOver();
                 UIManager.Instance.ShowPanel(Constants.UIName.GameResultPanelUI);
-                break;
-            default: 
                 break;
         }
     }
@@ -74,8 +105,8 @@ public class GameManager : Singleton<GameManager>
         
         // 타이머 재설정
         gameTimer.ResetTimer();
-        
         // 타이머 종료 이벤트 구독
+        EventManager.Instance.TriggerEvent(GameEvents.SetMaxScore);
         EventManager.Instance.RemoveListener(GameEvents.TimerExpired, OnTimerExpired);
         EventManager.Instance.AddListener(GameEvents.TimerExpired, OnTimerExpired);
     }
@@ -110,20 +141,54 @@ public class GameManager : Singleton<GameManager>
         }
     }
 
-    public void SaveGameData()
+    private void SaveGameData()
     {
         string json = JsonUtility.ToJson(Data);
         PlayerPrefs.SetString("GameData", json);
         PlayerPrefs.Save();
     }
-    public void LoadGameData()
+
+    public void SaveGameData(int score)
     {
-        string json = PlayerPrefs.GetString("GameData", "{}");
-        Data = JsonUtility.FromJson<GameData>(json);
+        if (score <= Data.MaxScore) return;
+        Data.MaxScore = score;
+        SaveGameData();
+    }
+
+    private void LoadGameData()
+    {
+        string json = PlayerPrefs.GetString("GameData", null);
+
+        if (string.IsNullOrEmpty(json))
+        {
+            Debug.LogWarning("GameData not found in PlayerPrefs. Creating new data.");
+            Data = new GameData();
+            return;
+        }
+
+        try
+        {
+            Data = JsonUtility.FromJson<GameData>(json);
+            if (Data == null)
+            {
+                Debug.LogError("Failed to parse GameData JSON. Creating new data.");
+                Data = new GameData();
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"Exception while parsing GameData: {e.Message}");
+            Data = new GameData();
+        }
     }
     public void DeleteGameData()
     {
         Data = new GameData();
+        SaveGameData();
+    }
+
+    private void OnApplicationQuit()
+    {
         SaveGameData();
     }
 }

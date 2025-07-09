@@ -15,6 +15,9 @@ public static class Constants
         
         public const string TimerProgress = "TimerProgress";
         public const string TimerExpired = "TimerExpired";
+        
+        public const string SetMaxScore = "SetMaxScore";
+        public const string UpdateScore = "UpdateScore";
     }
 
     #endregion
