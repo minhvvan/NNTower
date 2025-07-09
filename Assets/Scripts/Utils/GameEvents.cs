@@ -11,8 +11,6 @@ namespace Utils
         public static readonly EventKey<GameState> GameStateChanged = new EventKey<GameState>("GameStateChanged");
         public static readonly EventKey<float> MoveBtnClicked = new EventKey<float>(Constants.EventName.MoveBtnClicked);
         public static readonly EventKey<bool> RotationBtnClicked = new EventKey<bool>(Constants.EventName.RotationBtnClicked);
-        public static readonly EventKey<float> MaxHeightUpdate  = new EventKey<float>(Constants.EventName.MaxHeightUpdate);
-        public static readonly EventKey<int> MaxCountUpdate  = new EventKey<int>(Constants.EventName.MaxCountUpdate);
         public static readonly EventKey<ItemType> ItemUsed = new EventKey<ItemType>("ItemUsed");
         public static readonly EventKey<float> TimerProgress  = new EventKey<float>(Constants.EventName.TimerProgress);
         public static readonly EventKey<float> PanelDragY = new EventKey<float>("PanelDragY");

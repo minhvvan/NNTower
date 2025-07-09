@@ -47,8 +47,6 @@ namespace UI
         private void Start()
         {
             RegisterButtonEvents();
-            EventManager.Instance.AddListener(GameEvents.MaxHeightUpdate, UpdateMaxHeight);
-            EventManager.Instance.AddListener(GameEvents.MaxCountUpdate, UpdateMaxCount);
             EventManager.Instance.AddListener(GameEvents.SetMaxScore, SetMaxScore);
             EventManager.Instance.AddListener(GameEvents.UpdateScore, UpdateScore);
             
