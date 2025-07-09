@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using Managers;
 using Timer;
-using UI;
 using UnityEngine;
 using Utils;
 
@@ -107,8 +106,8 @@ public class GameManager : Singleton<GameManager>
         
         // 타이머 재설정
         gameTimer.ResetTimer();
-        UIManager.Instance.GetPanel(Constants.UIName.GameResultPanelUI).GetComponent<GamePanelUI>().SetRecord();
         // 타이머 종료 이벤트 구독
+        EventManager.Instance.TriggerEvent(GameEvents.SetRecord);
         EventManager.Instance.RemoveListener(GameEvents.TimerExpired, OnTimerExpired);
         EventManager.Instance.AddListener(GameEvents.TimerExpired, OnTimerExpired);
     }
@@ -149,10 +148,32 @@ public class GameManager : Singleton<GameManager>
         PlayerPrefs.SetString("GameData", json);
         PlayerPrefs.Save();
     }
-    public void LoadGameData()
+
+    private void LoadGameData()
     {
-        string json = PlayerPrefs.GetString("GameData", "{}");
-        Data = JsonUtility.FromJson<GameData>(json);
+        string json = PlayerPrefs.GetString("GameData", null);
+
+        if (string.IsNullOrEmpty(json))
+        {
+            Debug.LogWarning("GameData not found in PlayerPrefs. Creating new data.");
+            Data = new GameData();
+            return;
+        }
+
+        try
+        {
+            Data = JsonUtility.FromJson<GameData>(json);
+            if (Data == null)
+            {
+                Debug.LogError("Failed to parse GameData JSON. Creating new data.");
+                Data = new GameData();
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"Exception while parsing GameData: {e.Message}");
+            Data = new GameData();
+        }
     }
     public void DeleteGameData()
     {
