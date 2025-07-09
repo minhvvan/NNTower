@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e4d96b82f4df3b24ba023016b0fce4ff
+guid: 99e21047864e469409eb04014f53746b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4960222482144649324
-    second: T_SwitchBGBlack_0
+      213: 723730910049983498
+    second: T_OFF_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: T_SwitchBGBlack_0
+      name: T_OFF_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 177
-        height: 60
+        width: 65
+        height: 29
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 49f9cd0deefb92bb0800000000000000
-      internalID: -4960222482144649324
+      spriteID: a0cdf7e9d653b0a00800000000000000
+      internalID: 723730910049983498
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      T_SwitchBGBlack_0: -4960222482144649324
+      T_OFF_0: 723730910049983498
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
