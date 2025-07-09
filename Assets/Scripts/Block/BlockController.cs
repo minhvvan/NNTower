@@ -124,11 +124,9 @@ public class BlockController : MonoBehaviour
                     {
                         maxHeight = height;
                         transform.position = new Vector3(0f, height + 2f, 0f) + floorPoint.position;
-                        EventManager.Instance.TriggerEvent(GameEvents.MaxHeightUpdate, maxHeight);
                     }
 
                     isFalling = false;
-                    EventManager.Instance.TriggerEvent(GameEvents.MaxCountUpdate, blocksRgList.Count);
                     currentScore = CalculateScore();
                     EventManager.Instance.TriggerEvent(GameEvents.UpdateScore, currentScore);
                     StartCoroutine(FollowSpawnPoint());
@@ -170,8 +168,6 @@ public class BlockController : MonoBehaviour
     public void Initialize()
     {
         //StopAllCoroutines();
-        EventManager.Instance.TriggerEvent(GameEvents.MaxCountUpdate, 0);
-        EventManager.Instance.TriggerEvent(GameEvents.MaxHeightUpdate, 0);
         EventManager.Instance.TriggerEvent(GameEvents.UpdateScore, 0);
         maxHeight = 0;
         currentScore = 0;
