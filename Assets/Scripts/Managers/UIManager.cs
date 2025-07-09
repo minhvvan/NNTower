@@ -22,11 +22,6 @@ public class UIManager: Singleton<UIManager>
             panel.Hide(callback);
         }
     }
-
-    public PanelUI GetPanel(Constants.UIName panelName)
-    {
-        return uiDict[panelName];
-    }
     
     private void Update()
     {

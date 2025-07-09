@@ -52,6 +52,7 @@ namespace UI
             
             // Timer Binding
             EventManager.Instance.AddListener(GameEvents.TimerProgress, UpdateTimer);
+            EventManager.Instance.AddListener(GameEvents.SetRecord, SetRecord);
         }
 
         private void RegisterButtonEvents()
@@ -97,8 +98,10 @@ namespace UI
 
         public void SetRecord()
         {
-            MaxHeightRecordText.text = "HeightRecord : " + GameManager.Instance.Data.MaxHeight.ToString("0.00");
-            MaxCountRecordText.text = "CountRecord : " + GameManager.Instance.Data.MaxNum;
+            var data = GameManager.Instance.Data;
+            if(data == null) return;
+            MaxHeightRecordText.text = "HeightRecord : " + data.MaxHeight.ToString("0.00");
+            MaxCountRecordText.text = "CountRecord : " + data.MaxNum;
         }
     }
 }

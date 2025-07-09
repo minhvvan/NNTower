@@ -20,6 +20,7 @@ namespace Utils
         public static readonly EventKey LeftMoveBtnClicked = new EventKey(Constants.EventName.LeftMoveBtnClicked);
         public static readonly EventKey DropBtnClicked = new EventKey(Constants.EventName.DropBtnClicked);
         public static readonly EventKey TimerExpired  = new EventKey(Constants.EventName.TimerExpired);
+        public static readonly EventKey SetRecord = new EventKey(Constants.EventName.SetRecord);
     }
 
     // 매개변수 있는 이벤트 키
