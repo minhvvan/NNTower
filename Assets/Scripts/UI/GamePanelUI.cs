@@ -27,8 +27,8 @@ namespace UI
         [Header("Text")]
         [SerializeField] private TMP_Text CurrentMaxHeightText;
         [SerializeField] private TMP_Text CurrentMaxCountText;
-        [SerializeField] private TMP_Text MaxHeightRecordText;
-        [SerializeField] private TMP_Text MaxCountRecordText;
+        [SerializeField] private TMP_Text CurrentScoreText;
+        [SerializeField] private TMP_Text MaxScoreText;
         
         [Header("Timer")]
         [SerializeField] private Slider timerSlider;
@@ -36,7 +36,7 @@ namespace UI
         public override void Show(Action callback = null)
         {
             UIAnimationUtil.SlideInRight(rectTransform, .2f, callback);
-            SetRecord();
+            SetMaxScore();
         }
 
         public override void Hide(Action callback = null)
@@ -49,10 +49,11 @@ namespace UI
             RegisterButtonEvents();
             EventManager.Instance.AddListener(GameEvents.MaxHeightUpdate, UpdateMaxHeight);
             EventManager.Instance.AddListener(GameEvents.MaxCountUpdate, UpdateMaxCount);
+            EventManager.Instance.AddListener(GameEvents.SetMaxScore, SetMaxScore);
+            EventManager.Instance.AddListener(GameEvents.UpdateScore, UpdateScore);
             
             // Timer Binding
             EventManager.Instance.AddListener(GameEvents.TimerProgress, UpdateTimer);
-            EventManager.Instance.AddListener(GameEvents.SetRecord, SetRecord);
         }
 
         private void RegisterButtonEvents()
@@ -96,12 +97,16 @@ namespace UI
             timerSlider.value = sliderValue;
         }
 
-        public void SetRecord()
+        private void SetMaxScore()
         {
             var data = GameManager.Instance.Data;
             if(data == null) return;
-            MaxHeightRecordText.text = "HeightRecord : " + data.MaxHeight.ToString("0.00");
-            MaxCountRecordText.text = "CountRecord : " + data.MaxNum;
+            MaxScoreText.text =  data.MaxScore.ToString();
+        }
+
+        private void UpdateScore(int score)
+        {
+            CurrentScoreText.text = score.ToString();
         }
     }
 }

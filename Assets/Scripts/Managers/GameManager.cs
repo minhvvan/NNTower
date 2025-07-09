@@ -31,8 +31,7 @@ public class GameManager : Singleton<GameManager>
     {
         //InitializeControllers();
         LoadGameData();
-        EventManager.Instance.AddListener(GameEvents.MaxHeightUpdate, UpdateMaxHeight);
-        EventManager.Instance.AddListener(GameEvents.MaxCountUpdate, UpdateMaxCount);
+        
     }
 
     public void InitializeControllers()
@@ -107,7 +106,7 @@ public class GameManager : Singleton<GameManager>
         // 타이머 재설정
         gameTimer.ResetTimer();
         // 타이머 종료 이벤트 구독
-        EventManager.Instance.TriggerEvent(GameEvents.SetRecord);
+        EventManager.Instance.TriggerEvent(GameEvents.SetMaxScore);
         EventManager.Instance.RemoveListener(GameEvents.TimerExpired, OnTimerExpired);
         EventManager.Instance.AddListener(GameEvents.TimerExpired, OnTimerExpired);
     }
@@ -142,11 +141,18 @@ public class GameManager : Singleton<GameManager>
         }
     }
 
-    public void SaveGameData()
+    private void SaveGameData()
     {
         string json = JsonUtility.ToJson(Data);
         PlayerPrefs.SetString("GameData", json);
         PlayerPrefs.Save();
+    }
+
+    public void SaveGameData(int score)
+    {
+        if (score <= Data.MaxScore) return;
+        Data.MaxScore = score;
+        SaveGameData();
     }
 
     private void LoadGameData()
@@ -184,24 +190,6 @@ public class GameManager : Singleton<GameManager>
     private void OnApplicationQuit()
     {
         SaveGameData();
-    }
-    
-    private void UpdateMaxHeight(float height)
-    {
-        if(Data.MaxHeight < height)
-        {
-            Data.MaxHeight = height;
-            SaveGameData();
-        }
-    }
-
-    private void UpdateMaxCount(int count)
-    {
-        if (Data.MaxNum < count)
-        {
-            Data.MaxNum = count;
-            SaveGameData();
-        }
     }
 }
 

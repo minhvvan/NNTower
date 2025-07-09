@@ -21,8 +21,8 @@ public class BlockController : MonoBehaviour
     private float maxHeight = 0f;
     GameObject currentBlock;
     bool isFalling;
+    private int currentScore = 0;
     
-    private float _remainTime = 10f;
     private bool _isDeleteMode = false;
     
     private bool isRotate;
@@ -30,7 +30,7 @@ public class BlockController : MonoBehaviour
     private float stableTimer;
     private bool drop = false;
     private Vector3 startPos;
-    
+
     private readonly float checkInterval = 0.1f;
     private readonly float sleepThreshold = 0.01f;
     private readonly float stableTime = 0.3f;
@@ -129,9 +129,10 @@ public class BlockController : MonoBehaviour
 
                     isFalling = false;
                     EventManager.Instance.TriggerEvent(GameEvents.MaxCountUpdate, blocksRgList.Count);
+                    currentScore = CalculateScore();
+                    EventManager.Instance.TriggerEvent(GameEvents.UpdateScore, currentScore);
                     StartCoroutine(FollowSpawnPoint());
                     currentBlock = CreateBlock();
-                    _remainTime = 10.0f;
                     drop = false;
                     yield break;
                 }
@@ -157,6 +158,7 @@ public class BlockController : MonoBehaviour
 
     private void DropBlock()
     {
+        StopCoroutine(FollowSpawnPoint());
         gameCamera.Follow = currentBlock.transform; 
         isFalling = true;
         Rigidbody2D rg = currentBlock.GetComponent<Rigidbody2D>();
@@ -170,7 +172,9 @@ public class BlockController : MonoBehaviour
         //StopAllCoroutines();
         EventManager.Instance.TriggerEvent(GameEvents.MaxCountUpdate, 0);
         EventManager.Instance.TriggerEvent(GameEvents.MaxHeightUpdate, 0);
+        EventManager.Instance.TriggerEvent(GameEvents.UpdateScore, 0);
         maxHeight = 0;
+        currentScore = 0;
         transform.position = startPos;
         isFalling = false;
         drop = false;
@@ -265,7 +269,7 @@ public class BlockController : MonoBehaviour
     public void GameOver()
     {
         StopAllBlocks();
-        
+        GameManager.Instance.SaveGameData(currentScore);
     }
     
     private void StopAllBlocks()
@@ -276,5 +280,10 @@ public class BlockController : MonoBehaviour
             blockRg.simulated = false;
         }
         StopAllCoroutines();
+    }
+
+    private int CalculateScore()
+    {
+        return Mathf.RoundToInt(maxHeight * 100 + blocksRgList.Count * 30);
     }
 }
