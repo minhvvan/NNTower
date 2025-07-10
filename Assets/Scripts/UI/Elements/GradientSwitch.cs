@@ -12,6 +12,8 @@ namespace UI.Elements
         [SerializeField] private Image switchBackGroundImage;
         [SerializeField] private Image onTextImage;
         [SerializeField] private Image offTextImage;
+
+        public Action<bool> onSwitchValueChanged;
         
         [Header("Red Gradient Theme")]
         public Color redStartColor = new Color(1f, 0.4f, 0.4f, 1f);      // 빨간 테마 위쪽
@@ -83,6 +85,7 @@ namespace UI.Elements
             }
             
             isOn = !isOn;
+            onSwitchValueChanged?.Invoke(isOn);
         }
 
         private void ChangeBackgroundColor(Color targetColor)

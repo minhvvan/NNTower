@@ -1,18 +1,38 @@
 ﻿using System;
 using UI.BaseUI;
+using UI.Elements;
 using UnityEngine;
 using UnityEngine.UI;
 using Utils;
+using VFolders.Libs;
 
 namespace UI
 {
     public class SettingPanelUI : PanelUI
     {
         [SerializeField] private Button exitBtn;
+        [SerializeField] private GradientSwitch sfxSwitch;
+        [SerializeField] private GradientSwitch bgmSwitch;
 
         private void Start()
         {
             exitBtn.onClick.AddListener(OnExitButtonClick);
+            sfxSwitch.onSwitchValueChanged += OnSfxSwitchChanged;
+            bgmSwitch.onSwitchValueChanged += OnBgmSwitchChanged;
+        }
+
+        private void OnSfxSwitchChanged(bool isOn)
+        {
+            SoundManager.Instance.SetSfxMute(!isOn);
+            GameManager.Instance.Data.SfxMute = !isOn;
+            GameManager.Instance.SaveGameData();
+        }
+
+        private void OnBgmSwitchChanged(bool isOn)
+        {
+            SoundManager.Instance.SetBgmMute(!isOn);
+            GameManager.Instance.Data.BgmMute = !isOn;
+            GameManager.Instance.SaveGameData();
         }
 
         private void OnExitButtonClick()
