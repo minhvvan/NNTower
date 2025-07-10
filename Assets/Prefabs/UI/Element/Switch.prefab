@@ -70,7 +70,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 3140519473430511012, guid: 32afe88c8637af04c8e15730b985be46, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 32afe88c8637af04c8e15730b985be46, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -107,6 +107,7 @@ MonoBehaviour:
   easeType: 6
   leftAnchorX: 0
   rightAnchorX: 0.4
+  switchCapWidth: 0.55
 --- !u!114 &7261406679913685444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217,7 +218,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2984629798629847992, guid: 2ff59d251a581454cb193c0090d22854, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ff59d251a581454cb193c0090d22854, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -292,7 +293,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 723730910049983498, guid: 99e21047864e469409eb04014f53746b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 99e21047864e469409eb04014f53746b, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -335,10 +336,10 @@ RectTransform:
   - {fileID: 1145650865074637826}
   m_Father: {fileID: 2246945983946756938}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.45, y: 0}
-  m_AnchorMax: {x: 0.6, y: 1}
-  m_AnchoredPosition: {x: -111, y: 0}
-  m_SizeDelta: {x: 111, y: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.55, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &7362184086855114357
 CanvasRenderer:
@@ -368,7 +369,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 5054238322793404193, guid: becfc49a35a44604a95d1680a993f5a5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: becfc49a35a44604a95d1680a993f5a5, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -443,7 +444,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7675162241478252340, guid: 295b7b3b95472e143a2fd6cbdf30a031, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 295b7b3b95472e143a2fd6cbdf30a031, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

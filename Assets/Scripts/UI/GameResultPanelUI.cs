@@ -42,7 +42,6 @@ namespace UI
 
         public void OnGameOver(int currentScore)
         {
-            Debug.Log($"GameOver: {currentScore}");
             bestScoreText.text = GameManager.Instance.Data.MaxScore.ToString();
             currentScoreText.text = currentScore.ToString();
         }
