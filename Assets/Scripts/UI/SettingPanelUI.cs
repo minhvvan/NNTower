@@ -16,6 +16,10 @@ namespace UI
 
         private void Start()
         {
+            var data = GameManager.Instance.Data;
+            if (data.BgmMute) bgmSwitch.SetSwitch(false);
+            if (data.SfxMute) bgmSwitch.SetSwitch(false);
+            
             exitBtn.onClick.AddListener(OnExitButtonClick);
             sfxSwitch.onSwitchValueChanged += OnSfxSwitchChanged;
             bgmSwitch.onSwitchValueChanged += OnBgmSwitchChanged;
