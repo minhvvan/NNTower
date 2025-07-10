@@ -139,7 +139,7 @@ public class GameManager : Singleton<GameManager>
         }
     }
 
-    private void SaveGameData()
+    public void SaveGameData()
     {
         string json = JsonUtility.ToJson(Data);
         PlayerPrefs.SetString("GameData", json);
