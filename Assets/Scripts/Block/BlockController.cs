@@ -145,9 +145,13 @@ public class BlockController : MonoBehaviour
     }
     
     // 블럭 랜덤 생성함수
-    GameObject CreateBlock()
+    GameObject CreateBlock(int exceptId = -1)
     {
         int rand = Random.Range(0, block.Count);
+        while (rand == exceptId)
+        {
+            rand = Random.Range(0, block.Count);
+        }
         GameObject newBlock = Instantiate(block[rand], transform.position, Quaternion.identity);
         Rigidbody2D rg = newBlock.GetComponent<Rigidbody2D>();
         rg.simulated = false;
@@ -235,8 +239,9 @@ public class BlockController : MonoBehaviour
     }
     private void ChangeBlock()
     {
+        int curBlockId = currentBlock.GetComponent<Block>().blockID;
         Destroy(currentBlock.gameObject);
-        currentBlock = CreateBlock();
+        currentBlock = CreateBlock(curBlockId);
     }
     private void DeleteTouchedBlock()
     {

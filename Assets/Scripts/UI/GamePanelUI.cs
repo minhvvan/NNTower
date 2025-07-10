@@ -25,8 +25,6 @@ namespace UI
         [SerializeField] private Button dropBtn;
         
         [Header("Text")]
-        [SerializeField] private TMP_Text CurrentMaxHeightText;
-        [SerializeField] private TMP_Text CurrentMaxCountText;
         [SerializeField] private TMP_Text CurrentScoreText;
         [SerializeField] private TMP_Text MaxScoreText;
         
@@ -35,13 +33,17 @@ namespace UI
         
         public override void Show(Action callback = null)
         {
-            UIAnimationUtil.SlideInRight(rectTransform, .2f, callback);
+            //UIAnimationUtil.SlideInRight(rectTransform, .2f, callback);
+            rectTransform.gameObject.SetActive(true);
+            callback?.Invoke();
             SetMaxScore();
         }
 
         public override void Hide(Action callback = null)
         {
-            UIAnimationUtil.SlideOutRight(rectTransform, .2f, callback);
+            //UIAnimationUtil.SlideOutRight(rectTransform, .2f, callback);
+            rectTransform.gameObject.SetActive(false);
+            callback?.Invoke();
         }
 
         private void Start()
@@ -77,16 +79,6 @@ namespace UI
 
             trigger.triggers.Add(downEntry);
             trigger.triggers.Add(upEntry);
-        }
-
-        private void UpdateMaxHeight(float height)
-        {
-            CurrentMaxHeightText.text = "MaxHeight : " + height.ToString("0.00");
-        }
-
-        private void UpdateMaxCount(int count)
-        {
-            CurrentMaxCountText.text = "MaxCount : " + count;
         }
         
         private void UpdateTimer(float sliderValue)

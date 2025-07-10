@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Block : MonoBehaviour
 {
+    public int blockID = -1;
     // 아이템 사용시 true
     public bool isConnect = false;
     void OnCollisionEnter2D(Collision2D collision)
