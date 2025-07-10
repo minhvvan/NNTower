@@ -265,6 +265,7 @@ public class BlockController : MonoBehaviour
     public void GameOver()
     {
         StopAllBlocks();
+        EventManager.Instance.TriggerEvent(GameEvents.GameOver, currentScore);
         GameManager.Instance.SaveGameData(currentScore);
     }
     

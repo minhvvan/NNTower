@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using UnityEngine;
 using Utils;
 
 namespace Managers
@@ -92,6 +93,11 @@ namespace Managers
             {
                 _events.Remove(eventKey.Name);
             }
+        }
+
+        private void OnDestroy()
+        {
+            ClearEvents();
         }
     }
 }

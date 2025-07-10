@@ -18,6 +18,8 @@ public static class Constants
         
         public const string SetMaxScore = "SetMaxScore";
         public const string UpdateScore = "UpdateScore";
+        
+        public const string GameOver = "GameOver";
     }
 
     #endregion
