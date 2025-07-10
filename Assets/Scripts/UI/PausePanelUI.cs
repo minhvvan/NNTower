@@ -33,6 +33,10 @@ namespace UI
             restartButton.onClick.AddListener(OnRestartButtonClick);
             resumeButton.onClick.AddListener(OnResumeButtonClick);
             quitButton.onClick.AddListener(OnQuitButtonClick);
+            
+            var data = GameManager.Instance.Data;
+            if(data.SfxMute) sfxSettingButtonIcon.sprite = offSfxIcon;
+            if(data.BgmMute) bgmSettingButtonIcon.sprite = offBgmIcon;
         }
 
         private void OnSfxSettingButtonClick()
