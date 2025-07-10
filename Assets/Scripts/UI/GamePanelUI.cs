@@ -33,13 +33,17 @@ namespace UI
         
         public override void Show(Action callback = null)
         {
-            UIAnimationUtil.SlideInRight(rectTransform, .2f, callback);
+            //UIAnimationUtil.SlideInRight(rectTransform, .2f, callback);
+            rectTransform.gameObject.SetActive(true);
+            callback?.Invoke();
             SetMaxScore();
         }
 
         public override void Hide(Action callback = null)
         {
-            UIAnimationUtil.SlideOutRight(rectTransform, .2f, callback);
+            //UIAnimationUtil.SlideOutRight(rectTransform, .2f, callback);
+            rectTransform.gameObject.SetActive(false);
+            callback?.Invoke();
         }
 
         private void Start()
