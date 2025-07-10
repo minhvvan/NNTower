@@ -30,6 +30,7 @@ namespace UI.Elements
         [Header("Anchor Positions")]
         [Range(0f, 1f)] public float leftAnchorX = 0.2f;   // 왼쪽 위치
         [Range(0f, 1f)] public float rightAnchorX = 0.8f;  // 오른쪽 위치
+        public float switchCapWidth = 0.6f;  // 스위치 캡 너비
 
         private bool isOn;
         
@@ -117,7 +118,7 @@ namespace UI.Elements
             Vector2 anchorMax = _switchCapRect.anchorMax;
         
             anchorMin.x = anchorX;
-            anchorMax.x = anchorX;
+            anchorMax.x = anchorX + switchCapWidth;
         
             _switchCapRect.anchorMin = anchorMin;
             _switchCapRect.anchorMax = anchorMax;
