@@ -32,10 +32,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 736083709433203213}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 1}
-  m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -220}
-  m_SizeDelta: {x: 577, y: 497}
+  m_AnchorMin: {x: 0.107407406, y: 0.44010416}
+  m_AnchorMax: {x: 0.90925926, y: 0.828125}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &4910682236331951334
 CanvasRenderer:
@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2230937058136145587, guid: ac54dc5bc485e6f4f9b3e134257bd6df, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ac54dc5bc485e6f4f9b3e134257bd6df, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -203,10 +203,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 736083709433203213}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -196.9}
-  m_SizeDelta: {x: 170, y: 170}
+  m_AnchorMin: {x: 0.4074074, y: 0.26822916}
+  m_AnchorMax: {x: 0.6296296, y: 0.39375}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8134816362483472409
 CanvasRenderer:
@@ -236,7 +236,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1099632465643776649, guid: 83c8a505912a6fd4d957c85f075d3c1e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 83c8a505912a6fd4d957c85f075d3c1e, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -324,10 +324,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 736083709433203213}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 48, y: -100}
-  m_SizeDelta: {x: 76, y: 76}
+  m_AnchorMin: {x: 0.06666667, y: 0.859375}
+  m_AnchorMax: {x: 0.1777778, y: 0.921875}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &5130372474524602354
 CanvasRenderer:
@@ -357,7 +357,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1000064499763293361, guid: a14c7d310b6730e4cabc0cec6caf8642, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a14c7d310b6730e4cabc0cec6caf8642, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

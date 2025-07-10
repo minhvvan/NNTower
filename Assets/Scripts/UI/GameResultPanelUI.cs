@@ -1,4 +1,6 @@
 ﻿using System;
+using Managers;
+using TMPro;
 using UI.BaseUI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,17 +12,26 @@ namespace UI
     {
         [SerializeField] private Button restartButton;
         [SerializeField] private Button mainMenuButton;
-
+        [SerializeField] private Button scoreShareButton;
+        [SerializeField] private TMP_Text currentScoreText;
+        [SerializeField] private TMP_Text bestScoreText;
+        
         private void Start()
         {
             restartButton.onClick.AddListener(OnRestartButtonClick);
             mainMenuButton.onClick.AddListener(OnMainMenuButtonClick);
+            scoreShareButton.onClick.AddListener(OnScoreShareButtonClick);
         }
 
         private void OnRestartButtonClick()
         {
             Hide();
             GameManager.Instance.ResetGame();
+        }
+        
+        private void OnScoreShareButtonClick()
+        {
+            //TODO: 점수 공유
         }
 
         private void OnMainMenuButtonClick()
@@ -29,6 +40,12 @@ namespace UI
             GameManager.Instance.ChangeState(GameState.MainMenu);
         }
 
+        public void OnGameOver(int currentScore)
+        {
+            bestScoreText.text = GameManager.Instance.Data.MaxScore.ToString();
+            currentScoreText.text = currentScore.ToString();
+        }
+        
         public override void Show(Action onShowCallback = null)
         {
             UIAnimationUtil.PopupShow(rectTransform, 0.2f, onShowCallback);
