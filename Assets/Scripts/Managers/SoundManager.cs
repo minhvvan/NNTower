@@ -1,3 +1,4 @@
+using System;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
 
@@ -20,7 +21,10 @@ public class SoundManager : Singleton<SoundManager>
         _sfxSource = gameObject.AddComponent<AudioSource>();
         _sfxSource.loop = false;
         _sfxSource.playOnAwake = false;
-        
+    }
+
+    private void Start()
+    {
         SetBgmMute(GameManager.Instance.Data.BgmMute);
         SetSfxMute(GameManager.Instance.Data.SfxMute);
     }

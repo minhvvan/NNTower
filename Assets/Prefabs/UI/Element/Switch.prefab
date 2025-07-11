@@ -97,6 +97,7 @@ MonoBehaviour:
   switchBackGroundImage: {fileID: 4099677734736310232}
   onTextImage: {fileID: 936317469613199648}
   offTextImage: {fileID: 6141984798057366560}
+  switchCapRect: {fileID: 8206052102767822943}
   redStartColor: {r: 0.99607843, g: 0.6784314, b: 0.52156866, a: 1}
   redEndColor: {r: 0.99215686, g: 0.34901962, b: 0.20392157, a: 1}
   redBGColor: {r: 0.57254905, g: 0.0627451, b: 0.08627451, a: 1}

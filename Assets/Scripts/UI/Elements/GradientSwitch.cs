@@ -12,6 +12,9 @@ namespace UI.Elements
         [SerializeField] private Image switchBackGroundImage;
         [SerializeField] private Image onTextImage;
         [SerializeField] private Image offTextImage;
+        [SerializeField] private RectTransform switchCapRect;
+
+        public Action<bool> onSwitchValueChanged;
         
         [Header("Red Gradient Theme")]
         public Color redStartColor = new Color(1f, 0.4f, 0.4f, 1f);      // 빨간 테마 위쪽
@@ -32,7 +35,7 @@ namespace UI.Elements
         [Range(0f, 1f)] public float rightAnchorX = 0.8f;  // 오른쪽 위치
         public float switchCapWidth = 0.6f;  // 스위치 캡 너비
 
-        private bool isOn;
+        private bool _isOn;
         
         private static readonly int StartColorProperty = Shader.PropertyToID("_StartColor");
         private static readonly int EndColorProperty = Shader.PropertyToID("_EndColor");
@@ -46,28 +49,44 @@ namespace UI.Elements
         
         // Anim
         private Tween _switchTween;
-        private RectTransform _switchCapRect;
         
-        private void Start()
+        private void Awake()
         {
-            //TODO: 저장값에 의해 설정되어야 함
-            isOn = true;
+            _isOn = true;
             
             _material = new Material(switchButtonImage.material);
             switchButtonImage.material = _material;
-            _switchCapRect = switchButtonImage.rectTransform;
+            switchCapRect = switchButtonImage.rectTransform;
         
             // 초기 색상 설정
-            _currentTopColor = isOn ? redStartColor : blackStartColor;
-            _currentBottomColor = isOn ? redEndColor : blackEndColor;
+            _currentTopColor = _isOn ? redStartColor : blackStartColor;
+            _currentBottomColor = _isOn ? redEndColor : blackEndColor;
             SetGradientColors(_currentTopColor, _currentBottomColor);
             
             switchButton.onClick.AddListener(OnSwitchButtonClick);
         }
 
-        private void OnSwitchButtonClick()
+        public void SetSwitch(bool isOn)
         {
             if (isOn)
+            {
+                switchBackGroundImage.color = redBGColor;
+                SetGradientColors(redStartColor, redEndColor);
+                SetAnchorX(leftAnchorX);
+            }
+            else
+            {
+                switchBackGroundImage.color = blackBGColor;
+                SetGradientColors(blackStartColor, blackEndColor);
+                SetAnchorX(rightAnchorX);
+            }
+
+            _isOn = isOn;
+        }
+
+        private void OnSwitchButtonClick()
+        {
+            if (_isOn)
             {
                 // To Off
                 ChangeSwitchColor(blackStartColor, blackEndColor);
@@ -82,7 +101,8 @@ namespace UI.Elements
                 AnimateSwitch(true);
             }
             
-            isOn = !isOn;
+            _isOn = !_isOn;
+            onSwitchValueChanged?.Invoke(_isOn);
         }
 
         private void ChangeBackgroundColor(Color targetColor)
@@ -105,7 +125,7 @@ namespace UI.Elements
             float targetAnchor = on ? leftAnchorX : rightAnchorX;
         
             _switchTween = DOTween.To(
-                () => _switchCapRect.anchorMin.x,
+                () => switchCapRect.anchorMin.x,
                 (value) => SetAnchorX(value),
                 targetAnchor,
                 switchDuration
@@ -114,14 +134,14 @@ namespace UI.Elements
     
         private void SetAnchorX(float anchorX)
         {
-            Vector2 anchorMin = _switchCapRect.anchorMin;
-            Vector2 anchorMax = _switchCapRect.anchorMax;
+            Vector2 anchorMin = switchCapRect.anchorMin;
+            Vector2 anchorMax = switchCapRect.anchorMax;
         
             anchorMin.x = anchorX;
             anchorMax.x = anchorX + switchCapWidth;
         
-            _switchCapRect.anchorMin = anchorMin;
-            _switchCapRect.anchorMax = anchorMax;
+            switchCapRect.anchorMin = anchorMin;
+            switchCapRect.anchorMax = anchorMax;
         }
 
         private void ChangeSwitchColor(Color startColor, Color endColor)
