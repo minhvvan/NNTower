@@ -55,11 +55,10 @@ public class AdsManager : Singleton<AdsManager>
 
                 _rewardedAd = ad;
                 
-                RegisterEventHandlers(_rewardedAd);
             });
     }
     
-    public void ShowRewardedAd()
+    public void ShowRewardedAd(Action action)
     {
         const string rewardMsg =
             "Rewarded ad rewarded the user. Type: {0}, amount: {1}.";
@@ -70,11 +69,12 @@ public class AdsManager : Singleton<AdsManager>
             {
                 // TODO: Reward the user.
                 Debug.Log(String.Format(rewardMsg, reward.Type, reward.Amount));
+                RegisterEventHandlers(_rewardedAd, action);
             });
         }
     }
     
-    private void RegisterEventHandlers(RewardedAd ad)
+    private void RegisterEventHandlers(RewardedAd ad, Action action)
     {
         // Raised when a click is recorded for an ad.
         ad.OnAdClicked += () =>
@@ -86,6 +86,7 @@ public class AdsManager : Singleton<AdsManager>
         ad.OnAdFullScreenContentClosed += () =>
         {
             Debug.Log("Rewarded ad full screen content closed.");
+            action?.Invoke();
             LoadRewardedAd();
         };
         // Raised when the ad failed to open full screen content.

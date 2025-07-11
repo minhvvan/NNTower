@@ -18,6 +18,7 @@ public class BlockController : MonoBehaviour
     //쌓은 블록들의 Rigidbody를 가지고 있는 리스트
     private List<Rigidbody2D> blocksRgList = new List<Rigidbody2D>();
 
+    private float spawnHeight;
     private float maxHeight = 0f;
     GameObject currentBlock;
     bool isFalling;
@@ -38,6 +39,8 @@ public class BlockController : MonoBehaviour
     void Start()
     {
         startPos = transform.position;
+        spawnHeight = transform.position.y - floorPoint.position.y;
+        
         EventManager.Instance.AddListener(GameEvents.ItemUsed, OnUseItem);
         EventManager.Instance.AddListener(GameEvents.MoveBtnClicked, OnMoveBtnClicked);
         EventManager.Instance.AddListener(GameEvents.RotationBtnClicked, OnRotationBtnClicked);
@@ -123,7 +126,7 @@ public class BlockController : MonoBehaviour
                     if (height > maxHeight)
                     {
                         maxHeight = height;
-                        transform.position = new Vector3(0f, height + 2f, 0f) + floorPoint.position;
+                        transform.position = new Vector3(0f, height + spawnHeight, 0f) + floorPoint.position;
                     }
 
                     isFalling = false;
