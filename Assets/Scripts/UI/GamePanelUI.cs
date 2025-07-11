@@ -24,6 +24,8 @@ namespace UI
         [SerializeField] private Button rotationBtn;
         [SerializeField] private Button dropBtn;
         
+        [SerializeField] private Button pauseButton;
+        
         [Header("Text")]
         [SerializeField] private TMP_Text CurrentScoreText;
         [SerializeField] private TMP_Text MaxScoreText;
@@ -51,6 +53,7 @@ namespace UI
             RegisterButtonEvents();
             EventManager.Instance.AddListener(GameEvents.SetMaxScore, SetMaxScore);
             EventManager.Instance.AddListener(GameEvents.UpdateScore, UpdateScore);
+            pauseButton.onClick.AddListener(() => {GameManager.Instance.PauseGame();});
             
             // Timer Binding
             EventManager.Instance.AddListener(GameEvents.TimerProgress, UpdateTimer);

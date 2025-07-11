@@ -33,7 +33,7 @@ namespace UI.Elements
 
         public void SetItemNum(int num)
         {
-            SetButtonActive(num != 0);
+            //SetButtonActive(num != 0);
             itemNumText.text = num.ToString();
         }
     }
