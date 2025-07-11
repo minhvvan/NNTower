@@ -1,4 +1,5 @@
 ﻿using System;
+using DG.Tweening;
 using UI.BaseUI;
 using UI.Elements;
 using UnityEngine;
@@ -12,7 +13,10 @@ namespace UI
         [SerializeField] private Button exitBtn;
         [SerializeField] private GradientSwitch sfxSwitch;
         [SerializeField] private GradientSwitch bgmSwitch;
+        [SerializeField] private Image backBlurImage;
 
+        [SerializeField] private float fadeTime;
+        
         private void Start()
         {
             var data = GameManager.Instance.Data;
@@ -40,11 +44,22 @@ namespace UI
 
         private void OnExitButtonClick()
         {
-            Hide();
+            Hide(() =>
+            {
+                backBlurImage.DOFade(0f,  fadeTime).OnComplete(() =>
+                {
+                    gameObject.SetActive(false);
+                });
+            });
         }
 
         public override void Show(Action onShowCallback = null)
         {
+            gameObject.SetActive(true);
+            
+            backBlurImage.color = new Color(0,0,0,0f);
+            backBlurImage.DOFade(.6f, fadeTime);
+            
             UIAnimationUtil.PopupShow(rectTransform, 0.2f, onShowCallback);
         }
 
