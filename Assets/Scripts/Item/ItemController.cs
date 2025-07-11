@@ -42,9 +42,7 @@ public class ItemController : MonoBehaviour
     { 
         if (_itemDict.ContainsKey(itemType))
         {
-            if (_itemDict[itemType] == 0) return;
-            
-            _itemDict[itemType]--;
+            if (_itemDict[itemType] > 0) _itemDict[itemType]--; 
             
             EventManager.Instance.TriggerEvent(GameEvents.ItemUsed, itemType);
             SetItemNum(itemType);

@@ -53,7 +53,10 @@ namespace UI
         {
             Hide();
             //광고 적용 후
-            //GameManager.Instance.GetItemController().UseItem(itemType);
+            AdsManager.Instance.ShowRewardedAd(()=>
+            {
+                GameManager.Instance.GetItemController().UseItem(itemType);
+            });
         }
         private void OnQuitButtonClicked()
         {
