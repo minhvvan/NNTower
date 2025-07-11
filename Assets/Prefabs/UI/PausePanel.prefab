@@ -215,6 +215,8 @@ MonoBehaviour:
   offBgmIcon: {fileID: 21300000, guid: 399a76fd58082704892ca53e34348b31, type: 3}
   onSfxIcon: {fileID: 21300000, guid: 29e00930b791c7e4184b86751ea3d842, type: 3}
   onBgmIcon: {fileID: 21300000, guid: 96d8612388cecb648bf58a98dbe865ea, type: 3}
+  backBlurImage: {fileID: 2221703470196803069}
+  fadeDuration: 0.3
 --- !u!1 &3126875777486754215
 GameObject:
   m_ObjectHideFlags: 0

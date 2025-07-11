@@ -1,4 +1,5 @@
 ﻿using System;
+using DG.Tweening;
 using UI.BaseUI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,6 +25,9 @@ namespace UI
         [SerializeField] private Sprite offBgmIcon;
         [SerializeField] private Sprite onSfxIcon;
         [SerializeField] private Sprite onBgmIcon;
+        
+        [SerializeField] private Image backBlurImage;
+        [SerializeField] private float fadeDuration;
 
         private void Start()
         {
@@ -79,32 +83,42 @@ namespace UI
 
         private void OnRestartButtonClick()
         {
-            Hide();
+            Hide(FadeOutBackBlur);
             GameManager.Instance.ResetGame();
         }
 
         private void OnResumeButtonClick()
         {
-            Hide();
+            Hide(FadeOutBackBlur);
             GameManager.Instance.ResumeGame();
         }
 
         private void OnQuitButtonClick()
         {
-            Hide();
+            Hide(FadeOutBackBlur);
             GameManager.Instance.ChangeState(GameState.GameOver);
+        }
+
+        private void FadeOutBackBlur()
+        {
+            backBlurImage.DOFade(0f, fadeDuration).OnComplete(() =>
+            {
+                gameObject.SetActive(false);
+            });
         }
 
         public override void Show(Action onShowCallback = null)
         {
             transform.gameObject.SetActive(true);
+            backBlurImage.color = new Color(0f, 0f, 0f, 0f);
+            backBlurImage.DOFade(.6f, fadeDuration);
+            
             UIAnimationUtil.PopupShow(rectTransform, 0.2f, onShowCallback);
         }
 
         public override void Hide(Action onHideCallback = null)
         {
             UIAnimationUtil.PopupHide(rectTransform, 0.2f, onHideCallback);
-            transform.gameObject.SetActive(false);
         }
     }
 }
