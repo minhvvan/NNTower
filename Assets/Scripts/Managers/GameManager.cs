@@ -189,6 +189,16 @@ public class GameManager : Singleton<GameManager>
     {
         SaveGameData();
     }
+
+    public GameTimer GetTimer()
+    {
+        return gameTimer;
+    }
+
+    public ItemController GetItemController()
+    {
+        return _itemController;
+    }
 }
 
 

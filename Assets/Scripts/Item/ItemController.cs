@@ -1,6 +1,7 @@
 using System;
 using AYellowpaper.SerializedCollections;
 using Managers;
+using UI;
 using UI.Elements;
 using UnityEngine;
 using Utils;
@@ -13,15 +14,18 @@ public enum ItemType
 public class ItemController : MonoBehaviour
 {
     [SerializeField] private SerializedDictionary<ItemType, ItemButton>  ItemButtons = new ();
+    [SerializeField] private SerializedDictionary<ItemType, ItemPanelUI>  ItemPanels = new ();
     [SerializeField] private ItemData itmData;
 
     private SerializedDictionary<ItemType, int>  _itemDict =  new ();
+    
     
     private void Awake()
     {
         foreach (var pair in ItemButtons)
         {
-            pair.Value.OnItemButtonClicked +=  UseItem;
+            //아이템 패널 열기로 수정
+            pair.Value.OnItemButtonClicked +=  OpenItemPanel;
         }
     }
 
@@ -34,7 +38,7 @@ public class ItemController : MonoBehaviour
         }
     }
 
-    private void UseItem(ItemType itemType)
+    public void UseItem(ItemType itemType)
     { 
         if (_itemDict.ContainsKey(itemType))
         {
@@ -55,6 +59,11 @@ public class ItemController : MonoBehaviour
         }
     }
 
+    public int GetItemNum(ItemType itemType)
+    {
+        return _itemDict.ContainsKey(itemType) ? _itemDict[itemType] : 0;
+    }
+
     public void Initialize()
     {
         foreach (var pair in itmData.itemDict)
@@ -62,5 +71,10 @@ public class ItemController : MonoBehaviour
             _itemDict[pair.Key] = pair.Value;
             SetItemNum(pair.Key);
         }
+    }
+
+    public void OpenItemPanel(ItemType itemType)
+    {
+        ItemPanels[itemType].Show();
     }
 }

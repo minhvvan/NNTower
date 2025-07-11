@@ -1,6 +1,8 @@
 ﻿using DG.Tweening;
+using Managers;
 using UnityEngine;
 using UnityEngine.UI;
+using Utils;
 
 namespace UI.Elements
 {
@@ -15,6 +17,10 @@ namespace UI.Elements
         public void Start()
         {
             containerButton.onClick.AddListener(OnContainerButtonClick);
+            EventManager.Instance.AddListener(GameEvents.ItemUsed,_ =>
+            {
+                OnContainerButtonClick();
+            });
         }
 
         private void OnContainerButtonClick()
