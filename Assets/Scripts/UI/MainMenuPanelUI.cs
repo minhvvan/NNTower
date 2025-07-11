@@ -51,6 +51,9 @@ namespace UI
 
         private void PlayIntroAnimation()
         {
+            // 데이터 로드
+            var data = GameManager.Instance.Data;
+            
             // 초기 상태 설정
             var startButtonRect = startButton.GetComponent<RectTransform>();
             var settingButtonRect = settingButton.GetComponent<RectTransform>();
@@ -64,7 +67,13 @@ namespace UI
             // 애니메이션 시퀀스
             _logoSequence = DOTween.Sequence();
             _logoSequence.Append(logoImage.rectTransform.DOAnchorPosY(originLogoPos.y, 1f).SetEase(Ease.OutBounce))
-                .InsertCallback(0.5f, () => SoundManager.Instance.PlaySfx(Constants.SoundName.IntroMeow))
+                .InsertCallback(0.5f, () =>
+                {
+                    if (!data.BgmMute)
+                    {
+                        SoundManager.Instance.PlaySfx(Constants.SoundName.IntroMeow);
+                    }
+                })
                 .Append(startButtonRect.DOScale(1f, .8f).SetEase(Ease.OutBack))
                 .Join(settingButtonRect.DOScale(1f, .8f).SetEase(Ease.OutBack))
                 .OnComplete(() =>
