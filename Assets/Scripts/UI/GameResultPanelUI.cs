@@ -31,7 +31,7 @@ namespace UI
         
         private void OnScoreShareButtonClick()
         {
-            //TODO: 점수 공유
+            NativeBridge.ShareScore(100, "점");
         }
 
         private void OnMainMenuButtonClick()
