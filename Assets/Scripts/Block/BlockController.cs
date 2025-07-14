@@ -158,6 +158,7 @@ public class BlockController : MonoBehaviour
         GameObject newBlock = Instantiate(block[rand], transform.position, Quaternion.identity);
         Rigidbody2D rg = newBlock.GetComponent<Rigidbody2D>();
         rg.simulated = false;
+        EventManager.Instance.TriggerEvent(GameEvents.NewBlockSpawned);
         return newBlock;
     }
 
@@ -229,6 +230,7 @@ public class BlockController : MonoBehaviour
     
     private void OnDropBtnClicked()
     {
+        if (_isDeleteMode) return;
         drop = true;
     }
     
@@ -290,5 +292,10 @@ public class BlockController : MonoBehaviour
     private int CalculateScore()
     {
         return Mathf.RoundToInt(maxHeight * 100 + blocksRgList.Count * 30);
+    }
+
+    public int GetBlockCount()
+    {
+        return blocksRgList.Count;
     }
 }

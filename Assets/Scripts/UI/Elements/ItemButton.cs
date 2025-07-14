@@ -26,8 +26,17 @@ namespace UI.Elements
             OnItemButtonClicked?.Invoke(itemType);
         }
         
-        private void SetButtonActive(bool active)
+        public void SetButtonActive(bool active)
         {
+            if (itemType == ItemType.Remove)
+            {
+                if (GameManager.Instance.GetBlockController().GetBlockCount() <= 0)
+                {
+                    itemButton.interactable = false;
+                    return;
+                }
+            }
+            
             itemButton.interactable = active;
         }
 

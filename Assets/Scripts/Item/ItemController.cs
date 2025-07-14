@@ -4,6 +4,7 @@ using Managers;
 using UI;
 using UI.Elements;
 using UnityEngine;
+using UnityEngine.UI;
 using Utils;
 
 
@@ -20,13 +21,19 @@ public class ItemController : MonoBehaviour
     private SerializedDictionary<ItemType, int>  _itemDict =  new ();
     
     
-    private void Awake()
+    private void Start()
     {
         foreach (var pair in ItemButtons)
         {
-            //아이템 패널 열기로 수정
+            //아이템 패널 열기
             pair.Value.OnItemButtonClicked +=  OpenItemPanel;
         }
+        EventManager.Instance.AddListener(GameEvents.ItemUsed,_ =>
+            SetItemButtonsActive(false));
+        EventManager.Instance.AddListener(GameEvents.DropBtnClicked,() =>
+            SetItemButtonsActive(false));
+        EventManager.Instance.AddListener(GameEvents.NewBlockSpawned,()=>
+            SetItemButtonsActive(true));
     }
 
     private void AddItem(ItemType itemType)
@@ -74,5 +81,13 @@ public class ItemController : MonoBehaviour
     public void OpenItemPanel(ItemType itemType)
     {
         ItemPanels[itemType].Show();
+    }
+
+    public void SetItemButtonsActive(bool active)
+    {
+        foreach (var button in ItemButtons)
+        {
+            button.Value.SetButtonActive(active);
+        }
     }
 }
