@@ -293,4 +293,9 @@ public class BlockController : MonoBehaviour
     {
         return Mathf.RoundToInt(maxHeight * 100 + blocksRgList.Count * 30);
     }
+
+    public int GetBlockCount()
+    {
+        return blocksRgList.Count;
+    }
 }

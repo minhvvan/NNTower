@@ -4,6 +4,7 @@ using Managers;
 using UI;
 using UI.Elements;
 using UnityEngine;
+using UnityEngine.UI;
 using Utils;
 
 
@@ -24,17 +25,13 @@ public class ItemController : MonoBehaviour
     {
         foreach (var pair in ItemButtons)
         {
-            //아이템 패널 열기로 수정
+            //아이템 패널 열기
             pair.Value.OnItemButtonClicked +=  OpenItemPanel;
         }
         EventManager.Instance.AddListener(GameEvents.ItemUsed,_ =>
-        {
-            SetItemButtonsActive(false);
-        });
+            SetItemButtonsActive(false));
         EventManager.Instance.AddListener(GameEvents.DropBtnClicked,() =>
-        {
-            SetItemButtonsActive(false);
-        });
+            SetItemButtonsActive(false));
         EventManager.Instance.AddListener(GameEvents.NewBlockSpawned,()=>
             SetItemButtonsActive(true));
     }

@@ -199,6 +199,10 @@ public class GameManager : Singleton<GameManager>
     {
         return _itemController;
     }
+    public BlockController GetBlockController()
+    {
+        return _blockController;
+    }
 }
 
 
