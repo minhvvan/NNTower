@@ -19,8 +19,16 @@ namespace UI.Elements
             containerButton.onClick.AddListener(OnContainerButtonClick);
             EventManager.Instance.AddListener(GameEvents.ItemUsed,_ =>
             {
-                OnContainerButtonClick();
+                CloseContainer();
+                SetEnableContainerButton(false);
             });
+            EventManager.Instance.AddListener(GameEvents.DropBtnClicked,() =>
+            {
+                CloseContainer();
+                SetEnableContainerButton(false);
+            });
+            EventManager.Instance.AddListener(GameEvents.NewBlockSpawned,()=>
+                SetEnableContainerButton(true));
         }
 
         private void OnContainerButtonClick()
@@ -48,6 +56,24 @@ namespace UI.Elements
             }
             
             _isItemContainerOpened = !_isItemContainerOpened;
+        }
+
+        private void CloseContainer()
+        {
+            if (_containerSequence != null && _containerSequence.IsActive())
+            {
+                _containerSequence.Kill(true);
+            }
+            _containerSequence = DOTween.Sequence();
+            
+            _containerSequence.Append(itemPanel.DOScaleX(0f, 0.3f)).SetEase(Ease.Linear).
+                Join(itemPanel.DOScaleY(0f, 0.5f)).SetEase(Ease.InQuad);
+            _isItemContainerOpened = false;
+        }
+
+        private void SetEnableContainerButton(bool enable)
+        {
+            containerButton.interactable = enable;
         }
     }
 }

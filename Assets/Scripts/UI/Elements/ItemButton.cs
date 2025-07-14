@@ -26,7 +26,7 @@ namespace UI.Elements
             OnItemButtonClicked?.Invoke(itemType);
         }
         
-        private void SetButtonActive(bool active)
+        public void SetButtonActive(bool active)
         {
             itemButton.interactable = active;
         }
