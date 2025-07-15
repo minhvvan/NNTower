@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 0714202825422234783a67b5899bb77d
+guid: 6991aadd82d997644ae407e1921670c1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3296458247059456650
-    second: T_SettingPanel_0
+      213: -128003971004988668
+    second: T_PopupPanel_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: T_SettingPanel_0
+      name: T_PopupPanel_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 599
-        height: 689
+        height: 694
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 67d3d1f80b0a042d0800000000000000
-      internalID: -3296458247059456650
+      spriteID: 403886a011d393ef0800000000000000
+      internalID: -128003971004988668
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      T_SettingPanel_0: -3296458247059456650
+      T_PopupPanel_0: -128003971004988668
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
