@@ -35,6 +35,8 @@ public class BlockController : MonoBehaviour
     private readonly float checkInterval = 0.1f;
     private readonly float sleepThreshold = 0.01f;
     private readonly float stableTime = 0.3f;
+    
+    [SerializeField] private PopEffect popEffect;
 
     void Start()
     {
@@ -159,6 +161,7 @@ public class BlockController : MonoBehaviour
         Rigidbody2D rg = newBlock.GetComponent<Rigidbody2D>();
         rg.simulated = false;
         EventManager.Instance.TriggerEvent(GameEvents.NewBlockSpawned);
+        SpawnPopEffect(newBlock.transform.position);
         return newBlock;
     }
 
@@ -297,5 +300,10 @@ public class BlockController : MonoBehaviour
     public int GetBlockCount()
     {
         return blocksRgList.Count;
+    }
+
+    public void SpawnPopEffect(Vector3 spawnPos)
+    {
+        Instantiate(popEffect, spawnPos, Quaternion.identity);
     }
 }
