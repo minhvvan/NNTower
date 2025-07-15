@@ -1,8 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using AYellowpaper.SerializedCollections;
 using Managers;
-using UI;
 using Unity.Cinemachine;
 using UnityEngine;
 using Utils;
@@ -155,6 +155,11 @@ public class BlockController : MonoBehaviour
         {
             rand = Random.Range(0, block.Count);
         }
+
+        var soundKey = Constants.SoundName.BlockSpawn0;
+        soundKey += rand;
+        SoundManager.Instance.PlaySfx(soundKey);
+        
         GameObject newBlock = Instantiate(block[rand], transform.position, Quaternion.identity);
         Rigidbody2D rg = newBlock.GetComponent<Rigidbody2D>();
         rg.simulated = false;

@@ -57,6 +57,14 @@ public static class Constants
         ItemContainerOpen,
         ItemContainerClose,
         BlockHit,
+        BlockSpawn0,
+        BlockSpawn1,
+        BlockSpawn2,
+        BlockSpawn3,
+        BlockSpawn4,
+        BlockSpawn5,
+        BlockSpawn6,
+        BlockSpawn7,
     }
     
     #endregion
