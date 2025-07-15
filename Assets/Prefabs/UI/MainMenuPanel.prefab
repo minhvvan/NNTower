@@ -290,7 +290,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
-  soundName: ButtonClick
+  soundName: 3
 --- !u!1 &8442942689094206043
 GameObject:
   m_ObjectHideFlags: 0
@@ -411,4 +411,4 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
-  soundName: ButtonClick
+  soundName: 3

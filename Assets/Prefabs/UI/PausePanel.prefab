@@ -67,6 +67,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8538053626195401376}
   - {fileID: 2824686340324697303}
   - {fileID: 839935938555867627}
   m_Father: {fileID: 736083709433203213}
@@ -104,7 +105,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -3296458247059456650, guid: 0714202825422234783a67b5899bb77d, type: 3}
+  m_Sprite: {fileID: -128003971004988668, guid: 6991aadd82d997644ae407e1921670c1, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -204,13 +205,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rectTransform: {fileID: 875804140019750446}
-  sfxSettingButton: {fileID: 2847420578528821667}
-  bgmSettingButton: {fileID: 3708696539174918129}
+  sfxSettingButton: {fileID: 7419216068782775330}
+  bgmSettingButton: {fileID: 1006848717560769661}
   sfxSettingButtonIcon: {fileID: 3208536457059599649}
   bgmSettingButtonIcon: {fileID: 3378849655015514399}
-  restartButton: {fileID: 5213561425156591883}
-  resumeButton: {fileID: 953050030490331838}
-  quitButton: {fileID: 8976281525197702173}
+  restartButton: {fileID: 2874497788340843922}
+  resumeButton: {fileID: 7688407211769168510}
+  quitButton: {fileID: 1346979263621315767}
   offSfxIcon: {fileID: 21300000, guid: cb908beae0b1b61478491683d9bfbcc6, type: 3}
   offBgmIcon: {fileID: 21300000, guid: 399a76fd58082704892ca53e34348b31, type: 3}
   onSfxIcon: {fileID: 21300000, guid: 29e00930b791c7e4184b86751ea3d842, type: 3}
@@ -228,7 +229,7 @@ GameObject:
   - component: {fileID: 249484897833043606}
   - component: {fileID: 6117843349285737230}
   - component: {fileID: 8694169236767801391}
-  - component: {fileID: 953050030490331838}
+  - component: {fileID: 7688407211769168510}
   m_Layer: 5
   m_Name: BtnResume
   m_TagString: Untagged
@@ -294,7 +295,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &953050030490331838
+--- !u!114 &7688407211769168510
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -303,7 +304,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3126875777486754215}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b047e2e58fa412d89649ccea9e98232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -338,6 +339,145 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  soundName: 3
+--- !u!1 &3459192105886171873
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8538053626195401376}
+  - component: {fileID: 7639884197175508184}
+  - component: {fileID: 950643677171605439}
+  m_Layer: 5
+  m_Name: TxtTitle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8538053626195401376
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3459192105886171873}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 875804140019750446}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.36525613, y: 0.8457808}
+  m_AnchorMax: {x: 0.669265, y: 0.9437439}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!222 &7639884197175508184
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3459192105886171873}
+  m_CullTransparentMesh: 1
+--- !u!114 &950643677171605439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3459192105886171873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 'Pause
+
+'
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 92269ba52affd7b4d8cd3cc6f95628ad, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: df7c8fd0a4ccb1140aad7f05b196ff13, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 70.6
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &3521527378334547495
 GameObject:
   m_ObjectHideFlags: 0
@@ -349,7 +489,7 @@ GameObject:
   - component: {fileID: 6583978129131930472}
   - component: {fileID: 6670841943644981908}
   - component: {fileID: 6892696486798351536}
-  - component: {fileID: 5213561425156591883}
+  - component: {fileID: 2874497788340843922}
   m_Layer: 5
   m_Name: BtnRestart
   m_TagString: Untagged
@@ -415,7 +555,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &5213561425156591883
+--- !u!114 &2874497788340843922
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -424,7 +564,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3521527378334547495}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b047e2e58fa412d89649ccea9e98232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -459,6 +599,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  soundName: 3
 --- !u!1 &4058434301524175000
 GameObject:
   m_ObjectHideFlags: 0
@@ -742,7 +883,7 @@ GameObject:
   - component: {fileID: 1894481994897854438}
   - component: {fileID: 5963274554824000462}
   - component: {fileID: 3208536457059599649}
-  - component: {fileID: 2847420578528821667}
+  - component: {fileID: 7419216068782775330}
   m_Layer: 5
   m_Name: BtnSFX
   m_TagString: Untagged
@@ -807,7 +948,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &2847420578528821667
+--- !u!114 &7419216068782775330
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -816,7 +957,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5874966918756198213}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b047e2e58fa412d89649ccea9e98232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -851,6 +992,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  soundName: 5
 --- !u!1 &6077094363619901323
 GameObject:
   m_ObjectHideFlags: 0
@@ -862,7 +1004,7 @@ GameObject:
   - component: {fileID: 1106153424978487691}
   - component: {fileID: 1132275816006859585}
   - component: {fileID: 5262339924617121309}
-  - component: {fileID: 8976281525197702173}
+  - component: {fileID: 1346979263621315767}
   m_Layer: 5
   m_Name: BtnExit
   m_TagString: Untagged
@@ -928,7 +1070,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8976281525197702173
+--- !u!114 &1346979263621315767
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -937,7 +1079,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6077094363619901323}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b047e2e58fa412d89649ccea9e98232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -972,6 +1114,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  soundName: 3
 --- !u!1 &6093260197908180855
 GameObject:
   m_ObjectHideFlags: 0
@@ -1157,7 +1300,7 @@ GameObject:
   - component: {fileID: 1960405494541183289}
   - component: {fileID: 8855975855315135063}
   - component: {fileID: 3378849655015514399}
-  - component: {fileID: 3708696539174918129}
+  - component: {fileID: 1006848717560769661}
   m_Layer: 5
   m_Name: BtnBGM
   m_TagString: Untagged
@@ -1222,7 +1365,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &3708696539174918129
+--- !u!114 &1006848717560769661
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1231,7 +1374,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7489491751387696110}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b047e2e58fa412d89649ccea9e98232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -1266,3 +1409,4 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  soundName: 5

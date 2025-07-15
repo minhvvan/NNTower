@@ -1262,7 +1262,7 @@ MonoBehaviour:
   rightMoveBtn: {fileID: 6576502072832779950}
   rotationBtn: {fileID: 7555104235995162504}
   dropBtn: {fileID: 1327052515267491848}
-  pauseButton: {fileID: 3880770363547793981}
+  pauseButton: {fileID: 6902827207423845286}
   CurrentScoreText: {fileID: 719865032028721194}
   MaxScoreText: {fileID: 5396400564072434737}
   timerSlider: {fileID: 8901513459892290013}
@@ -1367,7 +1367,7 @@ GameObject:
   - component: {fileID: 1848619601761451671}
   - component: {fileID: 6315804651922717114}
   - component: {fileID: 7634727093614268536}
-  - component: {fileID: 3880770363547793981}
+  - component: {fileID: 6902827207423845286}
   m_Layer: 5
   m_Name: PauseButton
   m_TagString: Untagged
@@ -1432,7 +1432,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &3880770363547793981
+--- !u!114 &6902827207423845286
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1441,11 +1441,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 8526397912618503292}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b047e2e58fa412d89649ccea9e98232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 0
+    m_Mode: 3
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
@@ -1476,6 +1476,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  soundName: 3
 --- !u!1 &8606304509467702833
 GameObject:
   m_ObjectHideFlags: 0

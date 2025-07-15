@@ -564,9 +564,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rectTransform: {fileID: 736083709433203213}
-  restartButton: {fileID: 6024758001018197511}
-  mainMenuButton: {fileID: 5663160540226411085}
-  scoreShareButton: {fileID: 5412936499832198273}
+  restartButton: {fileID: 2611012003690570804}
+  mainMenuButton: {fileID: 6115193562965687370}
+  scoreShareButton: {fileID: 8978787999304651411}
   currentScoreText: {fileID: 2554626315504900901}
   bestScoreText: {fileID: 627470053941223331}
 --- !u!1 &3308967618726411488
@@ -1138,7 +1138,7 @@ GameObject:
   - component: {fileID: 8644926166789244224}
   - component: {fileID: 1175629396953103304}
   - component: {fileID: 52279533214017383}
-  - component: {fileID: 5412936499832198273}
+  - component: {fileID: 8978787999304651411}
   m_Layer: 5
   m_Name: BtnScoreShare
   m_TagString: Untagged
@@ -1204,7 +1204,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &5412936499832198273
+--- !u!114 &8978787999304651411
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1213,7 +1213,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6242211636515498151}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b047e2e58fa412d89649ccea9e98232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -1248,6 +1248,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  soundName: 3
 --- !u!1 &7014587194404502149
 GameObject:
   m_ObjectHideFlags: 0
@@ -1259,7 +1260,7 @@ GameObject:
   - component: {fileID: 4344428517505621383}
   - component: {fileID: 3355114179761515028}
   - component: {fileID: 7582012141601578138}
-  - component: {fileID: 5663160540226411085}
+  - component: {fileID: 6115193562965687370}
   m_Layer: 5
   m_Name: BtnMainMenu
   m_TagString: Untagged
@@ -1325,7 +1326,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &5663160540226411085
+--- !u!114 &6115193562965687370
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1334,7 +1335,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7014587194404502149}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b047e2e58fa412d89649ccea9e98232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -1369,6 +1370,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  soundName: 3
 --- !u!1 &8619242184150122315
 GameObject:
   m_ObjectHideFlags: 0
@@ -1380,7 +1382,7 @@ GameObject:
   - component: {fileID: 3940902132950263729}
   - component: {fileID: 3137636687539962860}
   - component: {fileID: 3647926779724421662}
-  - component: {fileID: 6024758001018197511}
+  - component: {fileID: 2611012003690570804}
   m_Layer: 5
   m_Name: BtnRestart
   m_TagString: Untagged
@@ -1446,7 +1448,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6024758001018197511
+--- !u!114 &2611012003690570804
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1455,7 +1457,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8619242184150122315}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b047e2e58fa412d89649ccea9e98232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -1490,3 +1492,4 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  soundName: 3
