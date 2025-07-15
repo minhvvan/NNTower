@@ -48,9 +48,15 @@ public static class Constants
         BGM,
         IntroMeow,
         ButtonClick,
-        SwitchClick,
+        SwitchOn,
+        SwitchOff,
         ButtonClickBubble,
-        
+        DropButtonClick,
+        MoveButtonClick,
+        RotateButtonClick,
+        ItemContainerOpen,
+        ItemContainerClose,
+        BlockHit,
     }
     
     #endregion

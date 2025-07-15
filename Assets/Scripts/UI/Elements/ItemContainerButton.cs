@@ -45,6 +45,8 @@ namespace UI.Elements
                 // Close
                 _containerSequence.Append(itemPanel.DOScaleX(0f, 0.3f)).SetEase(Ease.Linear).
                     Join(itemPanel.DOScaleY(0f, 0.5f)).SetEase(Ease.InQuad);
+                
+                SoundManager.Instance.PlaySfx(Constants.SoundName.ItemContainerClose);
             }
             else
             {
@@ -53,6 +55,8 @@ namespace UI.Elements
                 
                 _containerSequence.Append(itemPanel.DOScaleX(1f, 0.3f)).SetEase(Ease.Linear).
                     Join(itemPanel.DOScaleY(1f, 0.5f)).SetEase(Ease.InQuad);
+                
+                SoundManager.Instance.PlaySfx(Constants.SoundName.ItemContainerOpen);
             }
             
             _isItemContainerOpened = !_isItemContainerOpened;

@@ -47,7 +47,7 @@ GameObject:
   - component: {fileID: 5281737370137137226}
   - component: {fileID: 2484154343994965403}
   - component: {fileID: 8390438270165836194}
-  - component: {fileID: 1327052515267491848}
+  - component: {fileID: 4473004284965134052}
   m_Layer: 5
   m_Name: DropButton
   m_TagString: Untagged
@@ -113,7 +113,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &1327052515267491848
+--- !u!114 &4473004284965134052
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -122,11 +122,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 201501078806820404}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b047e2e58fa412d89649ccea9e98232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 0
+    m_Mode: 3
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
@@ -157,6 +157,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  soundName: 7
 --- !u!1 &676876241996565256
 GameObject:
   m_ObjectHideFlags: 0
@@ -975,7 +976,7 @@ GameObject:
   - component: {fileID: 961911135740220910}
   - component: {fileID: 3433978333199306185}
   - component: {fileID: 6488607960216593029}
-  - component: {fileID: 6576502072832779950}
+  - component: {fileID: 5842898309012216669}
   m_Layer: 5
   m_Name: RightMoveButton
   m_TagString: Untagged
@@ -1040,7 +1041,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6576502072832779950
+--- !u!114 &5842898309012216669
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1049,11 +1050,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 5681248321463142130}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b047e2e58fa412d89649ccea9e98232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 0
+    m_Mode: 3
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
@@ -1084,6 +1085,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  soundName: 8
 --- !u!1 &7130021447552178155
 GameObject:
   m_ObjectHideFlags: 0
@@ -1095,7 +1097,7 @@ GameObject:
   - component: {fileID: 7318059724867404508}
   - component: {fileID: 8985288599451993298}
   - component: {fileID: 1471786542873141283}
-  - component: {fileID: 8411521581042348702}
+  - component: {fileID: 6356232847898891058}
   m_Layer: 5
   m_Name: LeftMoveButton
   m_TagString: Untagged
@@ -1160,7 +1162,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8411521581042348702
+--- !u!114 &6356232847898891058
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1169,11 +1171,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 7130021447552178155}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b047e2e58fa412d89649ccea9e98232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 0
+    m_Mode: 3
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
@@ -1204,6 +1206,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  soundName: 8
 --- !u!1 &7645499241298500247
 GameObject:
   m_ObjectHideFlags: 0
@@ -1258,10 +1261,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rectTransform: {fileID: 7046944350948197574}
-  leftMoveBtn: {fileID: 8411521581042348702}
-  rightMoveBtn: {fileID: 6576502072832779950}
-  rotationBtn: {fileID: 7555104235995162504}
-  dropBtn: {fileID: 1327052515267491848}
+  leftMoveBtn: {fileID: 6356232847898891058}
+  rightMoveBtn: {fileID: 5842898309012216669}
+  rotationBtn: {fileID: 117827905808252149}
+  dropBtn: {fileID: 4473004284965134052}
   pauseButton: {fileID: 6902827207423845286}
   CurrentScoreText: {fileID: 719865032028721194}
   MaxScoreText: {fileID: 5396400564072434737}
@@ -1624,7 +1627,7 @@ GameObject:
   - component: {fileID: 8046323504147918467}
   - component: {fileID: 4706876078259809720}
   - component: {fileID: 6568173940603994743}
-  - component: {fileID: 7555104235995162504}
+  - component: {fileID: 117827905808252149}
   m_Layer: 5
   m_Name: RotationButton
   m_TagString: Untagged
@@ -1689,7 +1692,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &7555104235995162504
+--- !u!114 &117827905808252149
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1698,11 +1701,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 8869790614462268371}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 2b047e2e58fa412d89649ccea9e98232, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 0
+    m_Mode: 3
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
@@ -1733,6 +1736,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  soundName: 9
 --- !u!1001 &6900387769930650208
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1752,6 +1756,10 @@ PrefabInstance:
     - target: {fileID: 546720935070728077, guid: 4791bc1203be85242bda3b00cc9be400, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1582112223252262292, guid: 4791bc1203be85242bda3b00cc9be400, type: 3}
+      propertyPath: soundName
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 3027264612383936145, guid: 4791bc1203be85242bda3b00cc9be400, type: 3}
       propertyPath: m_Pivot.x
@@ -1833,6 +1841,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3603671450333028609, guid: 4791bc1203be85242bda3b00cc9be400, type: 3}
+      propertyPath: soundName
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 4453864467374846134, guid: 4791bc1203be85242bda3b00cc9be400, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -1860,6 +1872,10 @@ PrefabInstance:
     - target: {fileID: 6069741697349832187, guid: 4791bc1203be85242bda3b00cc9be400, type: 3}
       propertyPath: m_Name
       value: ItemButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 8306189885846825406, guid: 4791bc1203be85242bda3b00cc9be400, type: 3}
+      propertyPath: soundName
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
