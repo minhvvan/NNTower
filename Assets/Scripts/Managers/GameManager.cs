@@ -132,10 +132,6 @@ public class GameManager : Singleton<GameManager>
         //테스트 코드
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            if (_curGameState == GameState.GamePlay)
-            {
-                PauseGame();
-            }
         }
     }
 
