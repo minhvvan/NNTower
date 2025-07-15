@@ -46,9 +46,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SoundDict:
     _serializedList:
-    - Key: BGM
+    - Key: 1
       Value: {fileID: 8300000, guid: 2cebe5ef59f447d4d803665e3ecf1a2f, type: 3}
-    - Key: IntroMeow
+    - Key: 2
       Value: {fileID: 8300000, guid: 69c2d5adf37aa55478c75e9b12be75e9, type: 3}
-    - Key: ButtonClick
+    - Key: 3
       Value: {fileID: 8300000, guid: ffb159a21c8a04135a5616979c828fab, type: 3}
+    - Key: 4
+      Value: {fileID: 8300000, guid: 29bde6326b4c34ad8a12da475f79b50a, type: 3}
+    - Key: 5
+      Value: {fileID: 8300000, guid: 29bde6326b4c34ad8a12da475f79b50a, type: 3}

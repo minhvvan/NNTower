@@ -5,7 +5,7 @@ using UnityEngine;
 public class SoundManager : Singleton<SoundManager>
 {
     [SerializeField] 
-    private SerializedDictionary<string, AudioClip> SoundDict = new();
+    private SerializedDictionary<Constants.SoundName, AudioClip> SoundDict = new();
 
     private AudioSource _bgmSource;
     private AudioSource _sfxSource;
@@ -37,7 +37,7 @@ public class SoundManager : Singleton<SoundManager>
         _bgmSource.Play();
     }
 
-    public void PlayBgm(string clipName, float volume = 1f)
+    public void PlayBgm(Constants.SoundName clipName, float volume = 1f)
     {
         if (!SoundDict.TryGetValue(clipName, out var clip))
         {
@@ -63,7 +63,7 @@ public class SoundManager : Singleton<SoundManager>
         _sfxSource.PlayOneShot(clip, volume);
     }
 
-    public void PlaySfx(string clipName, float volume = 1f)
+    public void PlaySfx(Constants.SoundName clipName, float volume = 1f)
     {
         if (!SoundDict.TryGetValue(clipName, out var clip))
         {

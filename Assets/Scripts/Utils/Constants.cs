@@ -42,11 +42,14 @@ public static class Constants
     
     #region SoundName
 
-    public static class SoundName
+    public enum SoundName
     {
-        public const string BGM = "BGM";
-        public const string IntroMeow = "IntroMeow";
-        public const string ButtonClick = "ButtonClick";
+        None,
+        BGM,
+        IntroMeow,
+        ButtonClick,
+        SwitchClick,
+        ButtonClickBubble,
         
     }
     

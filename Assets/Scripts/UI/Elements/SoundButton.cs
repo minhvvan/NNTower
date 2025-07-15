@@ -5,7 +5,7 @@ namespace UI.Elements
 {
     public class SoundButton : Button
     {
-        [SerializeField] private string soundName = "";
+        [SerializeField] private Constants.SoundName soundName;
         
         protected override void Awake()
         {
@@ -15,10 +15,7 @@ namespace UI.Elements
         
         private void PlaySound()
         {
-            if (!string.IsNullOrEmpty(soundName))
-            {
-                SoundManager.Instance.PlaySfx(soundName);
-            }
+            SoundManager.Instance.PlaySfx(soundName);
         }
         
         protected override void OnDestroy()
