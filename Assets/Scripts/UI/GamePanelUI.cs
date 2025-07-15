@@ -1,4 +1,5 @@
 ﻿using System;
+using DG.Tweening;
 using Managers;
 using TMPro;
 using UI.BaseUI;
@@ -29,6 +30,7 @@ namespace UI
         [Header("Text")]
         [SerializeField] private TMP_Text CurrentScoreText;
         [SerializeField] private TMP_Text MaxScoreText;
+        [SerializeField] private TMP_Text DeleteModeText;
         
         [Header("Timer")]
         [SerializeField] private Slider timerSlider;
@@ -57,6 +59,9 @@ namespace UI
             
             // Timer Binding
             EventManager.Instance.AddListener(GameEvents.TimerProgress, UpdateTimer);
+
+            DeleteModeText.transform.DOScale(1.1f, 1f).SetLoops(-1, LoopType.Yoyo);
+            EventManager.Instance.AddListener(GameEvents.DeleteModeActivated, DeleteModeTextActivate);
         }
 
         private void RegisterButtonEvents()
@@ -100,6 +105,11 @@ namespace UI
         private void UpdateScore(int score)
         {
             CurrentScoreText.text = score.ToString();
+        }
+
+        private void DeleteModeTextActivate(bool activate)
+        {
+            DeleteModeText.enabled = activate;
         }
     }
 }
