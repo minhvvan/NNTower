@@ -7,16 +7,14 @@ public class NativeBridge : MonoBehaviour
     private static extern void CallJS(string jsCode);
     
     // 점수 공유
-    public static void ShareScore(int score, string message = "")
+    public static void ShareScore(int score)
     {
         #if UNITY_WEBGL && !UNITY_EDITOR
-            string msg = string.IsNullOrEmpty(message) ? "" : $", '{message}'";
-            CallJS($"shareScore({score}{msg})");
+            CallJS($"shareScore({score})");
         #else
-            Debug.Log($"점수 공유: {score}점 - {message}");
+            Debug.Log($"점수 공유: {score}점");
         #endif
     }
-    
     // 진동
     public static void Vibrate(int duration = 100)
     {

@@ -15,6 +15,8 @@ namespace UI
         [SerializeField] private Button scoreShareButton;
         [SerializeField] private TMP_Text currentScoreText;
         [SerializeField] private TMP_Text bestScoreText;
+
+        private int _currentScore;
         
         private void Start()
         {
@@ -31,7 +33,7 @@ namespace UI
         
         private void OnScoreShareButtonClick()
         {
-            NativeBridge.ShareScore(100, "점");
+            NativeBridge.ShareScore(_currentScore);
         }
 
         private void OnMainMenuButtonClick()
@@ -42,6 +44,7 @@ namespace UI
 
         public void OnGameOver(int currentScore)
         {
+            _currentScore = currentScore;
             bestScoreText.text = GameManager.Instance.Data.MaxScore.ToString();
             currentScoreText.text = currentScore.ToString();
         }
