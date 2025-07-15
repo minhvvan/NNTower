@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 6a2ef19df9fb9594bbefd50a2f888a91
+guid: 5cd4bbd0425d4e2458f46a0f2c0bfddc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8945841929386459538
-    second: T_Cat_3_0
+      213: 5144155686804426718
+    second: KakaoTalk_20250714_164843355_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -46,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 1024
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -72,12 +72,12 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
-    crunchedCompression: 0
+    crunchedCompression: 1
     allowsAlphaSplitting: 0
     overridden: 0
     ignorePlatformSupport: 0
@@ -98,14 +98,14 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 2048
+    maxTextureSize: 512
     resizeAlgorithm: 0
-    textureFormat: -1
+    textureFormat: 65
     textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 0
+    overridden: 1
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -113,23 +113,82 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: T_Cat_3_0
+      name: KakaoTalk_20250714_164843355_0
       rect:
         serializedVersion: 2
-        x: 114
-        y: 81
-        width: 309
-        height: 350
+        x: 599
+        y: 747
+        width: 1527
+        height: 1578
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 374.5, y: -665}
+        - {x: 309.5, y: -565}
+        - {x: 239.5, y: -582}
+        - {x: 143.5, y: -516}
+        - {x: 57.5, y: -385}
+        - {x: 109.5, y: -329}
+        - {x: 348.5, y: -201}
+        - {x: 446.5, y: -16}
+        - {x: 588.5, y: -97}
+        - {x: 633.5, y: -157}
+        - {x: 716.5, y: -160}
+        - {x: 763.5, y: -98}
+        - {x: 763.5, y: 11}
+        - {x: 644.5, y: 30}
+        - {x: 544.5, y: 110}
+        - {x: 491.5, y: 333}
+        - {x: 553.5, y: 420}
+        - {x: 557.5, y: 523}
+        - {x: 525.5, y: 607}
+        - {x: 554.5, y: 767}
+        - {x: 468.5, y: 787}
+        - {x: 373.5, y: 752}
+        - {x: 229.5, y: 772}
+        - {x: 72.5, y: 733}
+        - {x: -72.5, y: 769}
+        - {x: -124.5, y: 718}
+        - {x: -67.5, y: 553}
+        - {x: -92.5, y: 447}
+        - {x: -16.5, y: 320}
+        - {x: -150.5, y: 171}
+        - {x: -286.5, y: 267}
+        - {x: -312.5, y: 627}
+        - {x: -262.5, y: 689}
+        - {x: -346.5, y: 789}
+        - {x: -457.5, y: 789}
+        - {x: -524.5, y: 692}
+        - {x: -495.5, y: 636}
+        - {x: -506.5, y: 427}
+        - {x: -458.5, y: 186}
+        - {x: -484.5, y: 100}
+        - {x: -469.5, y: -32}
+        - {x: -533.5, y: -71}
+        - {x: -677.5, y: -150}
+        - {x: -763.5, y: -299}
+        - {x: -763.5, y: -388}
+        - {x: -729.5, y: -454}
+        - {x: -661.5, y: -506}
+        - {x: -539.5, y: -509}
+        - {x: -493.5, y: -480}
+        - {x: -513.5, y: -428}
+        - {x: -652.5, y: -371}
+        - {x: -621.5, y: -294}
+        - {x: -549.5, y: -222}
+        - {x: -393.5, y: -205}
+        - {x: -177.5, y: -360}
+        - {x: -53.5, y: -577}
+        - {x: 128.5, y: -716}
+        - {x: 169.5, y: -789}
+        - {x: 288.5, y: -789}
+      tessellationDetail: 0
       bones: []
-      spriteID: e6eff1e892cf9d380800000000000000
-      internalID: -8945841929386459538
+      spriteID: edf884d9756b36740800000000000000
+      internalID: 5144155686804426718
       vertices: []
       indices: 
       edges: []
@@ -138,7 +197,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: e6c3d1015e1ecd644add86cf6497e51c
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +207,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      T_Cat_3_0: -8945841929386459538
+      KakaoTalk_20250714_164843355_0: 5144155686804426718
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
