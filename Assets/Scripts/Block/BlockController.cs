@@ -37,7 +37,8 @@ public class BlockController : MonoBehaviour
     private readonly float sleepThreshold = 0.01f;
     private readonly float stableTime = 0.3f;
     
-    [SerializeField] private PopEffect popEffect;
+    [SerializeField] private ParticleSystem popEffect;
+    [SerializeField] private ParticleSystem smokeEffect;
 
     void Start()
     {
@@ -65,8 +66,10 @@ public class BlockController : MonoBehaviour
                     if (rb != null && blocksRgList.Contains(rb))
                     {
                         blocksRgList.Remove(rb);
+                        Instantiate(smokeEffect,rb.transform.position,Quaternion.identity);
                         Destroy(rb.gameObject);
                         _isDeleteMode = false;
+                        EventManager.Instance.TriggerEvent(GameEvents.DeleteModeActivated, false);
                     }
                 }
             }
@@ -262,6 +265,7 @@ public class BlockController : MonoBehaviour
     {
         if (blocksRgList.Count <= 0) return;
         _isDeleteMode = true;
+        EventManager.Instance.TriggerEvent(GameEvents.DeleteModeActivated, true);
     }
     
     private void OnPanelDragY(float deltaY)
