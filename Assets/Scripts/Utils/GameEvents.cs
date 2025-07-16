@@ -23,6 +23,7 @@ namespace Utils
         public static readonly EventKey TimerExpired  = new EventKey(Constants.EventName.TimerExpired);
         public static readonly EventKey SetMaxScore = new EventKey(Constants.EventName.SetMaxScore);
         public static readonly EventKey NewBlockSpawned = new EventKey(Constants.EventName.NewBlockSpawned);
+        public static readonly EventKey Time30Alert = new EventKey(Constants.EventName.Time30Alert);
     }
 
     // 매개변수 있는 이벤트 키

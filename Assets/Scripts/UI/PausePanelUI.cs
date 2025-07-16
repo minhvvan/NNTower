@@ -7,7 +7,7 @@ using Utils;
 
 namespace UI
 {
-    public class PausePanelUI : PanelUI
+    public class PausePanelUI : PopupPanelUI
     {
         [Header("Settings")]
         [SerializeField] private Button sfxSettingButton;
@@ -26,9 +26,6 @@ namespace UI
         [SerializeField] private Sprite onSfxIcon;
         [SerializeField] private Sprite onBgmIcon;
         
-        [SerializeField] private Image backBlurImage;
-        [SerializeField] private float fadeDuration;
-
         private void Start()
         {
             sfxSettingButton.onClick.AddListener(OnSfxSettingButtonClick);
@@ -101,24 +98,10 @@ namespace UI
 
         private void FadeOutBackBlur()
         {
-            backBlurImage.DOFade(0f, fadeDuration).OnComplete(() =>
+            backBlurImage.DOFade(0f, fadeTime).OnComplete(() =>
             {
                 gameObject.SetActive(false);
             });
-        }
-
-        public override void Show(Action onShowCallback = null)
-        {
-            transform.gameObject.SetActive(true);
-            backBlurImage.color = new Color(0f, 0f, 0f, 0f);
-            backBlurImage.DOFade(.6f, fadeDuration);
-            
-            UIAnimationUtil.PopupShow(rectTransform, 0.2f, onShowCallback);
-        }
-
-        public override void Hide(Action onHideCallback = null)
-        {
-            UIAnimationUtil.PopupHide(rectTransform, 0.2f, onHideCallback);
         }
     }
 }

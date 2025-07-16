@@ -8,7 +8,7 @@ using Utils;
 
 namespace UI
 {
-    public class GameResultPanelUI : PanelUI
+    public class GameResultPanelUI : PopupPanelUI
     {
         [SerializeField] private Button restartButton;
         [SerializeField] private Button mainMenuButton;
@@ -59,16 +59,6 @@ namespace UI
             
             bestScoreText.text = highScore.ToString();
             currentScoreText.text = currentScore.ToString();
-        }
-        
-        public override void Show(Action onShowCallback = null)
-        {
-            UIAnimationUtil.PopupShow(rectTransform, 0.2f, onShowCallback);
-        }
-
-        public override void Hide(Action onHideCallback = null)
-        {
-            UIAnimationUtil.PopupHide(rectTransform, 0.2f, onHideCallback);
         }
     }
 }
