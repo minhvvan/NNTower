@@ -33,6 +33,9 @@ public class BlockController : MonoBehaviour
     private bool drop = false;
     private Vector3 startPos;
 
+    private float minX = -3.8f;
+    private float maxX = 3.8f;
+
     private readonly float checkInterval = 0.1f;
     private readonly float sleepThreshold = 0.01f;
     private readonly float stableTime = 0.3f;
@@ -74,10 +77,14 @@ public class BlockController : MonoBehaviour
                 }
             }
         }
+    }
+
+    void FixedUpdate()
+    {
         // 떨어지지 않을 때만 체크
         if (!isFalling && !_isDeleteMode && currentBlock != null)
         {
-            currentBlock.transform.position += new Vector3(horizontal, 0f, 0f) * (blockMoveData.moveSpeed * Time.deltaTime);
+            MoveBlock();
             
             if (drop)
             {
@@ -97,6 +104,22 @@ public class BlockController : MonoBehaviour
             }
         }
     }
+
+    void MoveBlock()
+    {
+        float moveAmount = horizontal * blockMoveData.moveSpeed * Time.deltaTime;
+        Vector3 newPosition = currentBlock.transform.position + new Vector3(moveAmount, 0f, 0f);
+
+        SpriteRenderer sr = currentBlock.GetComponent<SpriteRenderer>();
+        if (sr == null) return;
+
+        Bounds bounds = sr.bounds;
+        float halfWidth = bounds.extents.x;
+
+        // Clamp 사용해서 항상 허용 가능한 위치로 제한
+        float clampedX = Mathf.Clamp(newPosition.x, minX + halfWidth, maxX - halfWidth);
+        currentBlock.transform.position = new Vector3(clampedX, newPosition.y, newPosition.z);
+    }
     
     // 모든 블럭들이 멈춤 상태인지 체크하는 함수
     bool AreAllBlocksSleeping()
@@ -113,6 +136,7 @@ public class BlockController : MonoBehaviour
     {
         gameCamera.Follow = transform;
         yield return new WaitForSeconds(1f);
+        if(gameCamera.Follow != transform) yield break;
         gameCamera.Follow = null;
     }
     
@@ -134,7 +158,6 @@ public class BlockController : MonoBehaviour
                         maxHeight = height;
                         transform.position = new Vector3(0f, height + spawnHeight, 0f) + floorPoint.position;
                     }
-
                     isFalling = false;
                     currentScore = CalculateScore();
                     EventManager.Instance.TriggerEvent(GameEvents.UpdateScore, currentScore);
@@ -177,7 +200,6 @@ public class BlockController : MonoBehaviour
 
     private void DropBlock()
     {
-        StopCoroutine(FollowSpawnPoint());
         gameCamera.Follow = currentBlock.transform; 
         isFalling = true;
         Rigidbody2D rg = currentBlock.GetComponent<Rigidbody2D>();
@@ -188,7 +210,7 @@ public class BlockController : MonoBehaviour
 
     public void Initialize()
     {
-        //StopAllCoroutines();
+        StopAllCoroutines();
         EventManager.Instance.TriggerEvent(GameEvents.UpdateScore, 0);
         maxHeight = 0;
         currentScore = 0;
@@ -212,9 +234,6 @@ public class BlockController : MonoBehaviour
         {
             switch (itemType)
             {
-                case ItemType.AddTime:
-                    AddTime();
-                    break;
                 case ItemType.Attach:
                     SetAttachCurBlock();
                     break;
@@ -223,8 +242,6 @@ public class BlockController : MonoBehaviour
                     break;
                 case ItemType.Remove:
                     DeleteTouchedBlock();
-                    break;
-                default:
                     break;
             }
         }
@@ -247,10 +264,6 @@ public class BlockController : MonoBehaviour
         drop = true;
     }
     
-    private void AddTime(float time = 10f)
-    {
-        //_remainTime += time;
-    }
     private void SetAttachCurBlock()
     {
         currentBlock.GetComponent<Block>().isConnect = true;
@@ -280,7 +293,7 @@ public class BlockController : MonoBehaviour
             Vector3 move = new Vector3(0f, worldDeltaY, 0f);
 
             Vector3 newPos = Camera.main.transform.position - move;
-            newPos.y = Mathf.Clamp(newPos.y, 0f, maxHeight);
+            newPos.y = Mathf.Clamp(newPos.y, 1.5f, maxHeight + 1.5f);
 
             gameCamera.transform.position = newPos;
         }
@@ -313,7 +326,7 @@ public class BlockController : MonoBehaviour
         return blocksRgList.Count;
     }
 
-    public void SpawnPopEffect(Vector3 spawnPos)
+    private void SpawnPopEffect(Vector3 spawnPos)
     {
         Instantiate(popEffect, spawnPos, Quaternion.identity);
     }

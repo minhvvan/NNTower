@@ -103,10 +103,10 @@ Rigidbody2D:
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
   m_Mass: 1
-  m_LinearDamping: 0.1
-  m_AngularDamping: 0.1
+  m_LinearDamping: 1
+  m_AngularDamping: 1
   m_GravityScale: 0.5
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 7c14185a17a84254fa41f32353611a9a, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -169,7 +169,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.8525391, y: 1.178834}
+    oldSize: {x: 1.8541688, y: 1.1787109}
     newSize: {x: 1.1118164, y: 0.71052533}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
