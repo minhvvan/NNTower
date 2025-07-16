@@ -142,58 +142,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: SoundManager
       objectReference: {fileID: 0}
-    - target: {fileID: 3182713252038090317, guid: 24139d3c3709d274ea61887c5277ea72, type: 3}
-      propertyPath: SoundDict._serializedList.Array.size
-      value: 27
-      objectReference: {fileID: 0}
-    - target: {fileID: 3182713252038090317, guid: 24139d3c3709d274ea61887c5277ea72, type: 3}
-      propertyPath: SoundDict._serializedList.Array.data[21].Key
-      value: 22
-      objectReference: {fileID: 0}
-    - target: {fileID: 3182713252038090317, guid: 24139d3c3709d274ea61887c5277ea72, type: 3}
-      propertyPath: SoundDict._serializedList.Array.data[22].Key
-      value: 23
-      objectReference: {fileID: 0}
-    - target: {fileID: 3182713252038090317, guid: 24139d3c3709d274ea61887c5277ea72, type: 3}
-      propertyPath: SoundDict._serializedList.Array.data[23].Key
-      value: 24
-      objectReference: {fileID: 0}
-    - target: {fileID: 3182713252038090317, guid: 24139d3c3709d274ea61887c5277ea72, type: 3}
-      propertyPath: SoundDict._serializedList.Array.data[24].Key
-      value: 25
-      objectReference: {fileID: 0}
-    - target: {fileID: 3182713252038090317, guid: 24139d3c3709d274ea61887c5277ea72, type: 3}
-      propertyPath: SoundDict._serializedList.Array.data[25].Key
-      value: 26
-      objectReference: {fileID: 0}
-    - target: {fileID: 3182713252038090317, guid: 24139d3c3709d274ea61887c5277ea72, type: 3}
-      propertyPath: SoundDict._serializedList.Array.data[26].Key
-      value: 27
-      objectReference: {fileID: 0}
-    - target: {fileID: 3182713252038090317, guid: 24139d3c3709d274ea61887c5277ea72, type: 3}
-      propertyPath: SoundDict._serializedList.Array.data[21].Value
-      value: 
-      objectReference: {fileID: 8300000, guid: 3715a4dd2a5244352b502095da70f240, type: 3}
-    - target: {fileID: 3182713252038090317, guid: 24139d3c3709d274ea61887c5277ea72, type: 3}
-      propertyPath: SoundDict._serializedList.Array.data[22].Value
-      value: 
-      objectReference: {fileID: 8300000, guid: 3cf9558e7babd4a108a41a205e2e0244, type: 3}
-    - target: {fileID: 3182713252038090317, guid: 24139d3c3709d274ea61887c5277ea72, type: 3}
-      propertyPath: SoundDict._serializedList.Array.data[23].Value
-      value: 
-      objectReference: {fileID: 8300000, guid: 6a43bf99d291c44519112381bf17e5ed, type: 3}
-    - target: {fileID: 3182713252038090317, guid: 24139d3c3709d274ea61887c5277ea72, type: 3}
-      propertyPath: SoundDict._serializedList.Array.data[24].Value
-      value: 
-      objectReference: {fileID: 8300000, guid: c953b6148ad0a2d4688072b2fa4b72e9, type: 3}
-    - target: {fileID: 3182713252038090317, guid: 24139d3c3709d274ea61887c5277ea72, type: 3}
-      propertyPath: SoundDict._serializedList.Array.data[25].Value
-      value: 
-      objectReference: {fileID: 8300000, guid: c5e2a73ad4706440f93bf05df0b465fe, type: 3}
-    - target: {fileID: 3182713252038090317, guid: 24139d3c3709d274ea61887c5277ea72, type: 3}
-      propertyPath: SoundDict._serializedList.Array.data[26].Value
-      value: 
-      objectReference: {fileID: 8300000, guid: 46e7fc2590c4ae64fb8c79606698b98d, type: 3}
     - target: {fileID: 6565138087053178120, guid: 24139d3c3709d274ea61887c5277ea72, type: 3}
       propertyPath: m_LocalPosition.x
       value: 540
