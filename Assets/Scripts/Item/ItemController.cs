@@ -10,7 +10,7 @@ using Utils;
 
 public enum ItemType
 {
-    Change, Attach, AddTime, Remove , None
+    Change, Attach, Remove , None
 }
 public class ItemController : MonoBehaviour
 {
