@@ -7,6 +7,8 @@ public class Block : MonoBehaviour
     public bool isConnect = false;
     void OnCollisionEnter2D(Collision2D collision)
     {
+        SoundManager.Instance.PlaySfx(Constants.SoundName.BlockHit);
+        
         if (isConnect) // 떨어지는 블럭일 때만 결합
         {
             // JointConnect

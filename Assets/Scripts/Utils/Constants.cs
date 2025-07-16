@@ -44,12 +44,36 @@ public static class Constants
     
     #region SoundName
 
-    public static class SoundName
+    public enum SoundName
     {
-        public const string BGM = "BGM";
-        public const string IntroMeow = "IntroMeow";
-        public const string ButtonClick = "ButtonClick";
-        
+        None,
+        BGM,
+        IntroMeow,
+        ButtonClick,
+        SwitchOn,
+        SwitchOff,
+        ButtonClickBubble,
+        DropButtonClick,
+        MoveButtonClick,
+        RotateButtonClick,
+        ItemContainerOpen,
+        ItemContainerClose,
+        BlockHit,
+        BlockSpawn0,
+        BlockSpawn1,
+        BlockSpawn2,
+        BlockSpawn3,
+        BlockSpawn4,
+        BlockSpawn5,
+        BlockSpawn6,
+        BlockSpawn7,
+        CatFoot0,
+        CatFoot1,
+        CatFoot2,
+        CatFoot3,
+        GameOver,
+        Time30Alert,
+        AchieveHighScore,
     }
     
     #endregion

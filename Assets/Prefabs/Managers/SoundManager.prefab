@@ -46,9 +46,57 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SoundDict:
     _serializedList:
-    - Key: BGM
+    - Key: 1
       Value: {fileID: 8300000, guid: 2cebe5ef59f447d4d803665e3ecf1a2f, type: 3}
-    - Key: IntroMeow
+    - Key: 2
       Value: {fileID: 8300000, guid: 69c2d5adf37aa55478c75e9b12be75e9, type: 3}
-    - Key: ButtonClick
+    - Key: 3
       Value: {fileID: 8300000, guid: ffb159a21c8a04135a5616979c828fab, type: 3}
+    - Key: 4
+      Value: {fileID: 8300000, guid: c499da9bf6948491283d5f04a267b83c, type: 3}
+    - Key: 5
+      Value: {fileID: 8300000, guid: 51b25ce0602dd464fb309b3632fa8729, type: 3}
+    - Key: 6
+      Value: {fileID: 8300000, guid: 29bde6326b4c34ad8a12da475f79b50a, type: 3}
+    - Key: 7
+      Value: {fileID: 8300000, guid: 2c5292ba5cf254919a6b9e2b18e04f49, type: 3}
+    - Key: 8
+      Value: {fileID: 8300000, guid: ea585a7758a3e48c89e2321f9564391f, type: 3}
+    - Key: 10
+      Value: {fileID: 8300000, guid: 2aa42b757137445eea181c743c2cc9e4, type: 3}
+    - Key: 11
+      Value: {fileID: 8300000, guid: 928389bfab1bd4589b4d82fb3fac68a1, type: 3}
+    - Key: 9
+      Value: {fileID: 8300000, guid: 6707dc9a298054c319311125667ea300, type: 3}
+    - Key: 12
+      Value: {fileID: 8300000, guid: edc5759e2c5b64b52a0114326f682a10, type: 3}
+    - Key: 13
+      Value: {fileID: 8300000, guid: 9451e659d0ab00a48b12c7d2bbac5566, type: 3}
+    - Key: 14
+      Value: {fileID: 8300000, guid: 69c2d5adf37aa55478c75e9b12be75e9, type: 3}
+    - Key: 15
+      Value: {fileID: 8300000, guid: 6e98150cd820add42b6d6b091bf73e2e, type: 3}
+    - Key: 16
+      Value: {fileID: 8300000, guid: 1368bbb3dbafdde47ab58e880ea75e34, type: 3}
+    - Key: 17
+      Value: {fileID: 8300000, guid: 3069921ab25cdba42b871b3f6a93a682, type: 3}
+    - Key: 18
+      Value: {fileID: 8300000, guid: 9b4ccd00e885b1342b6ef09fbf951d7b, type: 3}
+    - Key: 19
+      Value: {fileID: 8300000, guid: b8251b7e35e646448a82798549d206b4, type: 3}
+    - Key: 20
+      Value: {fileID: 8300000, guid: 673d3a5e26d1fa149956f5414b6e71ff, type: 3}
+    - Key: 21
+      Value: {fileID: 8300000, guid: 40d9fd0dd63ce46eeb816fa51dabddaf, type: 3}
+    - Key: 22
+      Value: {fileID: 8300000, guid: 3715a4dd2a5244352b502095da70f240, type: 3}
+    - Key: 23
+      Value: {fileID: 8300000, guid: 3cf9558e7babd4a108a41a205e2e0244, type: 3}
+    - Key: 24
+      Value: {fileID: 8300000, guid: 6a43bf99d291c44519112381bf17e5ed, type: 3}
+    - Key: 25
+      Value: {fileID: 8300000, guid: c953b6148ad0a2d4688072b2fa4b72e9, type: 3}
+    - Key: 26
+      Value: {fileID: 8300000, guid: c5e2a73ad4706440f93bf05df0b465fe, type: 3}
+    - Key: 27
+      Value: {fileID: 8300000, guid: 46e7fc2590c4ae64fb8c79606698b98d, type: 3}

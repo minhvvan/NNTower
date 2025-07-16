@@ -92,6 +92,7 @@ namespace UI.Elements
                 ChangeSwitchColor(blackStartColor, blackEndColor);
                 ChangeBackgroundColor(blackBGColor);
                 AnimateSwitch(false);
+                SoundManager.Instance.PlaySfx(Constants.SoundName.SwitchOff);
             }
             else
             {
@@ -99,6 +100,7 @@ namespace UI.Elements
                 ChangeSwitchColor(redStartColor, redEndColor);
                 ChangeBackgroundColor(redBGColor);
                 AnimateSwitch(true);
+                SoundManager.Instance.PlaySfx(Constants.SoundName.SwitchOn);
             }
             
             _isOn = !_isOn;

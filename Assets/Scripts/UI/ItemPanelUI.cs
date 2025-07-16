@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using UI.BaseUI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,7 +13,10 @@ namespace UI
         [SerializeField] private Button useButton;
         [SerializeField] private Button useToAdButton;
         [SerializeField] private Button quitButton;
+        [SerializeField] private Image backBlurImage;
 
+        [SerializeField] private float fadeTime;
+        
         private void Start()
         {
             useButton.onClick.AddListener(OnUseButtonClicked);
@@ -23,7 +27,10 @@ namespace UI
         public override void Show(Action onShowCallback = null)
         {
             GameManager.Instance.GetTimer().PauseTimer();
-
+            gameObject.SetActive(true);
+            backBlurImage.color = new Color(0,0,0,0f);
+            backBlurImage.DOFade(.6f, fadeTime);
+                
             if (GameManager.Instance.GetItemController().GetItemNum(itemType) > 0)
             {
                 useButton.gameObject.SetActive(true);
@@ -34,6 +41,7 @@ namespace UI
                 useButton.gameObject.SetActive(false);
                 useToAdButton.gameObject.SetActive(true);
             }
+            
             UIAnimationUtil.PopupShow(rectTransform, 0.2f, onShowCallback);
         }
 
@@ -44,14 +52,25 @@ namespace UI
             GameManager.Instance.GetTimer().ResumeTimer();
         }
 
+        private void HideWithFade()
+        {
+            Hide(() =>
+            {
+                backBlurImage.DOFade(0f,  fadeTime).OnComplete(() =>
+                {
+                    gameObject.SetActive(false);
+                });
+            });
+        }
+
         private void OnUseButtonClicked()
         {
-            Hide();
+            HideWithFade();
             GameManager.Instance.GetItemController().UseItem(itemType);
         }
         private void OnUseToAdButtonClicked()
         {
-            Hide();
+            HideWithFade();
             //광고 적용 후
             AdsManager.Instance.ShowRewardedAd(()=>
             {
@@ -60,7 +79,7 @@ namespace UI
         }
         private void OnQuitButtonClicked()
         {
-            Hide();
+            HideWithFade();
         }
     }
 }

@@ -12,6 +12,7 @@ namespace Timer
         private float _currentTime;
         private bool _isRunning;
         private bool _isExpired;
+        private bool _isPlayedSfx;
 
         private void Start()
         {
@@ -23,6 +24,7 @@ namespace Timer
         {
             _currentTime = maxTime;
             _isExpired = false;
+            _isPlayedSfx = false;
             
             EventManager.Instance.TriggerEvent(GameEvents.TimerProgress, _currentTime/maxTime);
             ResumeTimer();
@@ -44,6 +46,12 @@ namespace Timer
             {
                 _currentTime -= Time.deltaTime;
                 EventManager.Instance.TriggerEvent(GameEvents.TimerProgress, _currentTime/maxTime);
+                if (_currentTime <= 30f && !_isPlayedSfx)
+                {
+                    _isPlayedSfx = true;
+                    SoundManager.Instance.PlaySfx(Constants.SoundName.Time30Alert);
+                }
+                
                 if (_currentTime <= 0 && !_isExpired)
                 {
                     _isExpired = true;
