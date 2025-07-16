@@ -44,8 +44,19 @@ namespace UI
 
         public void OnGameOver(int currentScore)
         {
+            var highScore = GameManager.Instance.Data.MaxScore;
             _currentScore = currentScore;
-            bestScoreText.text = GameManager.Instance.Data.MaxScore.ToString();
+
+            if (_currentScore > highScore)
+            {
+                SoundManager.Instance.PlaySfx(Constants.SoundName.AchieveHighScore);
+            }
+            else
+            {
+                SoundManager.Instance.PlaySfx(Constants.SoundName.GameOver);
+            }
+            
+            bestScoreText.text = highScore.ToString();
             currentScoreText.text = currentScore.ToString();
         }
         

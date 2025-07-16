@@ -65,6 +65,13 @@ public static class Constants
         BlockSpawn5,
         BlockSpawn6,
         BlockSpawn7,
+        CatFoot0,
+        CatFoot1,
+        CatFoot2,
+        CatFoot3,
+        GameOver,
+        Time30Alert,
+        AchieveHighScore,
     }
     
     #endregion
