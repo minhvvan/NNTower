@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using Managers;
 using UI;
 using Unity.Cinemachine;
@@ -39,7 +40,8 @@ public class BlockController : MonoBehaviour
     private readonly float sleepThreshold = 0.01f;
     private readonly float stableTime = 0.3f;
     
-    [SerializeField] private PopEffect popEffect;
+    [SerializeField] private ParticleSystem popEffect;
+    [SerializeField] private ParticleSystem smokeEffect;
 
     void Start()
     {
@@ -67,8 +69,10 @@ public class BlockController : MonoBehaviour
                     if (rb != null && blocksRgList.Contains(rb))
                     {
                         blocksRgList.Remove(rb);
+                        Instantiate(smokeEffect,rb.transform.position,Quaternion.identity);
                         Destroy(rb.gameObject);
                         _isDeleteMode = false;
+                        EventManager.Instance.TriggerEvent(GameEvents.DeleteModeActivated, false);
                     }
                 }
             }
@@ -183,8 +187,14 @@ public class BlockController : MonoBehaviour
         GameObject newBlock = Instantiate(block[rand], transform.position, Quaternion.identity);
         Rigidbody2D rg = newBlock.GetComponent<Rigidbody2D>();
         rg.simulated = false;
-        EventManager.Instance.TriggerEvent(GameEvents.NewBlockSpawned);
+        
+        //스폰 이펙트 생성
         SpawnPopEffect(newBlock.transform.position);
+        //스폰 스케일 DoTween
+        newBlock.transform.localScale = Vector3.zero;
+        newBlock.transform.DOScale(1f, 0.5f).SetEase(Ease.OutBack);
+        
+        EventManager.Instance.TriggerEvent(GameEvents.NewBlockSpawned);
         return newBlock;
     }
 
@@ -268,6 +278,7 @@ public class BlockController : MonoBehaviour
     {
         if (blocksRgList.Count <= 0) return;
         _isDeleteMode = true;
+        EventManager.Instance.TriggerEvent(GameEvents.DeleteModeActivated, true);
     }
     
     private void OnPanelDragY(float deltaY)

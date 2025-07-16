@@ -16,6 +16,7 @@ namespace Utils
         public static readonly EventKey<float> PanelDragY = new EventKey<float>("PanelDragY");
         public static readonly EventKey<int> UpdateScore = new EventKey<int>(Constants.EventName.UpdateScore);
         public static readonly EventKey<int> GameOver = new EventKey<int>(Constants.EventName.GameOver);
+        public static readonly EventKey<bool> DeleteModeActivated = new EventKey<bool>(Constants.EventName.DeleteModeActivated);
         // 매개변수 없는 이벤트들
         public static readonly EventKey LeftMoveBtnClicked = new EventKey(Constants.EventName.LeftMoveBtnClicked);
         public static readonly EventKey DropBtnClicked = new EventKey(Constants.EventName.DropBtnClicked);
