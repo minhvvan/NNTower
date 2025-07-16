@@ -815,11 +815,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rectTransform: {fileID: 4967309072549274767}
+  backBlurImage: {fileID: 352207930084010809}
+  fadeTime: 0.2
   exitBtn: {fileID: 1057070513506005407}
   sfxSwitch: {fileID: 4809807640011208644}
   bgmSwitch: {fileID: 2803081764856761522}
-  backBlurImage: {fileID: 352207930084010809}
-  fadeTime: 0.3
 --- !u!1 &4380207860801338581
 GameObject:
   m_ObjectHideFlags: 0

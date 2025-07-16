@@ -7,15 +7,12 @@ using Utils;
 
 namespace UI
 {
-    public class ItemPanelUI : PanelUI
+    public class ItemPanelUI : PopupPanelUI
     {
         [SerializeField] private ItemType itemType;
         [SerializeField] private Button useButton;
         [SerializeField] private Button useToAdButton;
         [SerializeField] private Button quitButton;
-        [SerializeField] private Image backBlurImage;
-
-        [SerializeField] private float fadeTime;
         
         private void Start()
         {
@@ -27,9 +24,8 @@ namespace UI
         public override void Show(Action onShowCallback = null)
         {
             GameManager.Instance.GetTimer().PauseTimer();
-            gameObject.SetActive(true);
-            backBlurImage.color = new Color(0,0,0,0f);
-            backBlurImage.DOFade(.6f, fadeTime);
+            
+            base.Show(onShowCallback);
                 
             if (GameManager.Instance.GetItemController().GetItemNum(itemType) > 0)
             {
@@ -41,36 +37,23 @@ namespace UI
                 useButton.gameObject.SetActive(false);
                 useToAdButton.gameObject.SetActive(true);
             }
-            
-            UIAnimationUtil.PopupShow(rectTransform, 0.2f, onShowCallback);
         }
 
         public override void Hide(Action onHideCallback = null)
         {
-            UIAnimationUtil.PopupHide(rectTransform, 0.2f, onHideCallback);
+            base.Hide(onHideCallback);
             
             GameManager.Instance.GetTimer().ResumeTimer();
         }
 
-        private void HideWithFade()
-        {
-            Hide(() =>
-            {
-                backBlurImage.DOFade(0f,  fadeTime).OnComplete(() =>
-                {
-                    gameObject.SetActive(false);
-                });
-            });
-        }
-
         private void OnUseButtonClicked()
         {
-            HideWithFade();
+            Hide();
             GameManager.Instance.GetItemController().UseItem(itemType);
         }
         private void OnUseToAdButtonClicked()
         {
-            HideWithFade();
+            Hide();
             //광고 적용 후
             AdsManager.Instance.ShowRewardedAd(()=>
             {
@@ -79,7 +62,7 @@ namespace UI
         }
         private void OnQuitButtonClicked()
         {
-            HideWithFade();
+            Hide();
         }
     }
 }
