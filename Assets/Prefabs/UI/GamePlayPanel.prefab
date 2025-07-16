@@ -1267,10 +1267,11 @@ MonoBehaviour:
   rotationBtn: {fileID: 1561184196376765792}
   dropBtn: {fileID: 5437432598400706652}
   pauseButton: {fileID: 3412963686288498417}
-  CurrentScoreText: {fileID: 719865032028721194}
-  MaxScoreText: {fileID: 5396400564072434737}
-  DeleteModeText: {fileID: 7007072746656202090}
+  currentScoreText: {fileID: 719865032028721194}
+  maxScoreText: {fileID: 5396400564072434737}
+  deleteModeText: {fileID: 7007072746656202090}
   timerSlider: {fileID: 8901513459892290013}
+  timerHighlightColor: {r: 0.95686275, g: 0.5176471, b: 0.5176471, a: 1}
 --- !u!1 &7904117064440555578
 GameObject:
   m_ObjectHideFlags: 0

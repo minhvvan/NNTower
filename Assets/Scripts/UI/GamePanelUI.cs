@@ -28,24 +28,26 @@ namespace UI
         [SerializeField] private Button pauseButton;
         
         [Header("Text")]
-        [SerializeField] private TMP_Text CurrentScoreText;
-        [SerializeField] private TMP_Text MaxScoreText;
-        [SerializeField] private TMP_Text DeleteModeText;
+        [SerializeField] private TMP_Text currentScoreText;
+        [SerializeField] private TMP_Text maxScoreText;
+        [SerializeField] private TMP_Text deleteModeText;
         
         [Header("Timer")]
         [SerializeField] private Slider timerSlider;
+        [SerializeField] private Color timerHighlightColor;
+
+        private Sequence _timerHighlightSequence;
         
         public override void Show(Action callback = null)
         {
-            //UIAnimationUtil.SlideInRight(rectTransform, .2f, callback);
             rectTransform.gameObject.SetActive(true);
+            ResetTimerImage();
             callback?.Invoke();
             SetMaxScore();
         }
 
         public override void Hide(Action callback = null)
         {
-            //UIAnimationUtil.SlideOutRight(rectTransform, .2f, callback);
             rectTransform.gameObject.SetActive(false);
             callback?.Invoke();
         }
@@ -59,9 +61,11 @@ namespace UI
             
             // Timer Binding
             EventManager.Instance.AddListener(GameEvents.TimerProgress, UpdateTimer);
+            EventManager.Instance.AddListener(GameEvents.Time30Alert, HighlightTimer);
 
-            DeleteModeText.transform.DOScale(1.1f, 1f).SetLoops(-1, LoopType.Yoyo);
+            deleteModeText.transform.DOScale(1.1f, 1f).SetLoops(-1, LoopType.Yoyo);
             EventManager.Instance.AddListener(GameEvents.DeleteModeActivated, DeleteModeTextActivate);
+            
         }
 
         private void RegisterButtonEvents()
@@ -91,25 +95,52 @@ namespace UI
         
         private void UpdateTimer(float sliderValue)
         {
-            //TODO: 비율에 따라 색상 변경
             timerSlider.value = sliderValue;
+        }
+        
+        private void HighlightTimer()
+        {
+            if (_timerHighlightSequence != null && _timerHighlightSequence.IsActive())
+            {
+                ResetTimerImage();
+            }
+
+            if (timerSlider.fillRect.TryGetComponent<Image>(out var fillImage))
+            {
+                _timerHighlightSequence = DOTween.Sequence()
+                    .Append(timerSlider.transform.DOScale(1.05f, 0.2f))
+                    .Join(fillImage.DOColor(timerHighlightColor, 0.2f))
+                    .SetLoops(4, LoopType.Yoyo)
+                    .SetEase(Ease.InOutSine);
+            }
+        }
+
+        private void ResetTimerImage()
+        {
+            if (timerSlider.fillRect.TryGetComponent<Image>(out var fillImage))
+            {
+                fillImage.color = Color.white;
+                timerSlider.transform.localScale = Vector3.one;
+            }
+            
+            _timerHighlightSequence.Kill();
         }
 
         private void SetMaxScore()
         {
             var data = GameManager.Instance.Data;
             if(data == null) return;
-            MaxScoreText.text =  data.MaxScore.ToString();
+            maxScoreText.text =  data.MaxScore.ToString();
         }
 
         private void UpdateScore(int score)
         {
-            CurrentScoreText.text = score.ToString();
+            currentScoreText.text = score.ToString();
         }
 
         private void DeleteModeTextActivate(bool activate)
         {
-            DeleteModeText.enabled = activate;
+            deleteModeText.enabled = activate;
         }
     }
 }

@@ -23,6 +23,7 @@ public static class Constants
         public const string GameOver = "GameOver";
         
         public const string DeleteModeActivated = "DeleteModeActivated";
+        public const string Time30Alert = "Time30Alert";
     }
 
     #endregion

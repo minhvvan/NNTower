@@ -46,10 +46,11 @@ namespace Timer
             {
                 _currentTime -= Time.deltaTime;
                 EventManager.Instance.TriggerEvent(GameEvents.TimerProgress, _currentTime/maxTime);
-                if (_currentTime <= 30f && !_isPlayedSfx)
+                if (_currentTime <= 115f && !_isPlayedSfx)
                 {
                     _isPlayedSfx = true;
                     SoundManager.Instance.PlaySfx(Constants.SoundName.Time30Alert);
+                    EventManager.Instance.TriggerEvent(GameEvents.Time30Alert);
                 }
                 
                 if (_currentTime <= 0 && !_isExpired)
