@@ -8,6 +8,7 @@ namespace Timer
     public class GameTimer :  MonoBehaviour
     {
         [SerializeField, Tooltip("초단위")] private float maxTime;
+        [SerializeField, Tooltip("강조 시간")] private float alertTime;
         
         private float _currentTime;
         private bool _isRunning;
@@ -46,7 +47,7 @@ namespace Timer
             {
                 _currentTime -= Time.deltaTime;
                 EventManager.Instance.TriggerEvent(GameEvents.TimerProgress, _currentTime/maxTime);
-                if (_currentTime <= 115f && !_isPlayedSfx)
+                if (_currentTime <= alertTime && !_isPlayedSfx)
                 {
                     _isPlayedSfx = true;
                     SoundManager.Instance.PlaySfx(Constants.SoundName.Time30Alert);
