@@ -14,7 +14,8 @@ public class BlockController : MonoBehaviour
     [SerializeField] private List<GameObject> block;
     [SerializeField] private Transform floorPoint;
     [SerializeField] private BlockMoveData blockMoveData;
-    [SerializeField] CinemachineCamera gameCamera;
+    [SerializeField] CinemachineCamera followCamera;
+    [SerializeField] CinemachineCamera tiltCamera;
     
     //쌓은 블록들의 Rigidbody를 가지고 있는 리스트
     private List<Rigidbody2D> blocksRgList = new List<Rigidbody2D>();
@@ -132,13 +133,6 @@ public class BlockController : MonoBehaviour
         return true;
     }
 
-    IEnumerator FollowSpawnPoint()
-    {
-        gameCamera.Follow = transform;
-        yield return new WaitForSeconds(1f);
-        if(gameCamera.Follow != transform) yield break;
-        gameCamera.Follow = null;
-    }
     
     // 모든 블럭들이 멈춤 상태인지 확인 후 높이 및 카메라랑 스폰 위치 조절
     IEnumerator CheckBlocksSleeping()
@@ -161,7 +155,6 @@ public class BlockController : MonoBehaviour
                     isFalling = false;
                     currentScore = CalculateScore();
                     EventManager.Instance.TriggerEvent(GameEvents.UpdateScore, currentScore);
-                    StartCoroutine(FollowSpawnPoint());
                     currentBlock = CreateBlock();
                     drop = false;
                     yield break;
@@ -199,13 +192,20 @@ public class BlockController : MonoBehaviour
         newBlock.transform.localScale = Vector3.zero;
         newBlock.transform.DOScale(1f, 0.5f).SetEase(Ease.OutBack);
         
+        //새로 스폰될때 tilt카메라로 전환 
+        tiltCamera.transform.position = new Vector3(0, Mathf.Max(0.5f,newBlock.transform.position.y), -15);
+        SwapCamera(tiltCamera);
+        
         EventManager.Instance.TriggerEvent(GameEvents.NewBlockSpawned);
         return newBlock;
     }
 
     private void DropBlock()
     {
-        gameCamera.Follow = currentBlock.transform; 
+        followCamera.transform.position = currentBlock.transform.position;
+        followCamera.Follow = currentBlock.transform;
+        SwapCamera(followCamera);
+        
         isFalling = true;
         Rigidbody2D rg = currentBlock.GetComponent<Rigidbody2D>();
         blocksRgList.Add(rg);
@@ -230,7 +230,9 @@ public class BlockController : MonoBehaviour
         if(currentBlock != null) Destroy(currentBlock);
         blocksRgList.Clear();
         currentBlock = CreateBlock();
-        gameCamera.Follow = transform;
+        
+        //틸트 카메라 초기화
+        tiltCamera.transform.position = new Vector3(0,0.5f,-15f);
     }
     
     private void OnUseItem(ItemType itemType)
@@ -298,9 +300,10 @@ public class BlockController : MonoBehaviour
             Vector3 move = new Vector3(0f, worldDeltaY, 0f);
 
             Vector3 newPos = Camera.main.transform.position - move;
-            newPos.y = Mathf.Clamp(newPos.y, 1.5f, maxHeight + 1.5f);
+            newPos.y = Mathf.Clamp(newPos.y, 0.5f, Mathf.Max(0.5f,maxHeight-1f));
 
-            gameCamera.transform.position = newPos;
+            //틸트 카메라 조정
+            tiltCamera.transform.position = new Vector3(0,newPos.y,-15f);
         }
     }
 
@@ -334,5 +337,19 @@ public class BlockController : MonoBehaviour
     private void SpawnPopEffect(Vector3 spawnPos)
     {
         Instantiate(popEffect, spawnPos, Quaternion.identity);
+    }
+
+    private void SwapCamera(CinemachineCamera nextCam)
+    {
+        if (followCamera == nextCam)
+        {
+            followCamera.Priority = 1;
+            tiltCamera.Priority = 0;
+        }
+        else
+        {
+            followCamera.Priority = 0;
+            tiltCamera.Priority = 1;
+        }
     }
 }
