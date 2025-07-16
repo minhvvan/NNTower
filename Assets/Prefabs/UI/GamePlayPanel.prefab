@@ -920,6 +920,7 @@ RectTransform:
   - {fileID: 9170899172151240592}
   - {fileID: 9223004893172685051}
   - {fileID: 338987335665262362}
+  - {fileID: 1848619601761451671}
   m_Father: {fileID: 7046944350948197574}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
@@ -1217,6 +1218,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7046944350948197574}
   - component: {fileID: 4484629893823428434}
+  - component: {fileID: 6653890729793851720}
   m_Layer: 5
   m_Name: GamePlayPanel
   m_TagString: Untagged
@@ -1238,7 +1240,6 @@ RectTransform:
   m_Children:
   - {fileID: 6814963185503494922}
   - {fileID: 8484811650420694257}
-  - {fileID: 1848619601761451671}
   - {fileID: 4285110876476148356}
   - {fileID: 3649654105364986933}
   - {fileID: 8851076859114238237}
@@ -1272,6 +1273,14 @@ MonoBehaviour:
   deleteModeText: {fileID: 7007072746656202090}
   timerSlider: {fileID: 8901513459892290013}
   timerHighlightColor: {r: 0.95686275, g: 0.5176471, b: 0.5176471, a: 1}
+--- !u!222 &6653890729793851720
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7645499241298500247}
+  m_CullTransparentMesh: 1
 --- !u!1 &7904117064440555578
 GameObject:
   m_ObjectHideFlags: 0
@@ -1393,13 +1402,13 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 7046944350948197574}
+  m_Father: {fileID: 4285110876476148356}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 80, y: -425}
-  m_SizeDelta: {x: 132, y: 132}
-  m_Pivot: {x: 0, y: 1}
+  m_AnchorMin: {x: 0.06410257, y: 0.139726}
+  m_AnchorMax: {x: 0.167735, y: 0.4684932}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &6315804651922717114
 CanvasRenderer:
   m_ObjectHideFlags: 0
