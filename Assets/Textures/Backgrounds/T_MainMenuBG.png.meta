@@ -3,8 +3,8 @@ guid: f891dba61bc18b14ca97b0de09601947
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6850352397346096737
-    second: MainMenuBackground_0
+      213: 220623390310662511
+    second: T_MainMenuBG_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -72,12 +72,12 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 512
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
-    crunchedCompression: 1
+    crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
     ignorePlatformSupport: 0
@@ -111,14 +111,14 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 512
+    maxTextureSize: 2048
     resizeAlgorithm: 0
-    textureFormat: 65
+    textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 1
+    overridden: 0
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
@@ -126,12 +126,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: MainMenuBackground_0
+      name: T_MainMenuBG_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 360
+        width: 361
         height: 640
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1664f0ee537511f50800000000000000
-      internalID: 6850352397346096737
+      spriteID: f610c98fdcfcf0300800000000000000
+      internalID: 220623390310662511
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      MainMenuBackground_0: 6850352397346096737
+      T_MainMenuBG_0: 220623390310662511
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

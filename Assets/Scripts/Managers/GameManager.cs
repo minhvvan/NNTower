@@ -24,6 +24,7 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private GameTimer gameTimer = null;
     
     [SerializeField] private GameObject transitionObject = null;
+    [SerializeField] private GameObject gameCanvas;
 
     protected override void Initialize()
     {
@@ -85,6 +86,8 @@ public class GameManager : Singleton<GameManager>
                 {
                     UIManager.Instance.HidePanel(Constants.UIName.GamePanelUI);
                 });
+                
+                gameCanvas.gameObject.SetActive(false);
                 break;
 
             case GameState.GamePlay:
@@ -94,6 +97,8 @@ public class GameManager : Singleton<GameManager>
                     UIManager.Instance.HidePanel(Constants.UIName.MainMenuPanelUI);
                     ResetGame();
                 });
+                
+                gameCanvas.gameObject.SetActive(true);
                 break;
 
             case GameState.GameOver:
