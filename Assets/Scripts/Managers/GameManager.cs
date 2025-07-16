@@ -54,8 +54,16 @@ public class GameManager : Singleton<GameManager>
             ApplyState(state);
         }
     }
-    
-    
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            SaveGameData(0);
+        }
+    }
+
+
     private IEnumerator ChangeStateWithTransition(GameState nextState)
     {
         // 트랜지션 활성화
@@ -125,14 +133,6 @@ public class GameManager : Singleton<GameManager>
     public void ResumeGame()
     {
         gameTimer.ResumeTimer();
-    }
-
-    public void Update()
-    {
-        //테스트 코드
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-        }
     }
 
     public void SaveGameData()

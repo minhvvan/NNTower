@@ -50,6 +50,7 @@ namespace UI
             if (_currentScore > highScore)
             {
                 SoundManager.Instance.PlaySfx(Constants.SoundName.AchieveHighScore);
+                highScore =  _currentScore;
             }
             else
             {

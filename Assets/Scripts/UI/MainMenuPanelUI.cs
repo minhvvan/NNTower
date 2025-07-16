@@ -78,7 +78,7 @@ namespace UI
                 .Join(settingButtonRect.DOScale(1f, .8f).SetEase(Ease.OutBack))
                 .OnComplete(() =>
                 {
-                    SoundManager.Instance.PlayBgm(Constants.SoundName.BGM);
+                    SoundManager.Instance.PlayBgm(Constants.SoundName.BGM, .3f);
                 });
         }
         
