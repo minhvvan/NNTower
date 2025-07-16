@@ -21,6 +21,8 @@ public static class Constants
         public const string UpdateScore = "UpdateScore";
         
         public const string GameOver = "GameOver";
+        
+        public const string DeleteModeActivated = "DeleteModeActivated";
     }
 
     #endregion

@@ -55,3 +55,6 @@ MonoBehaviour:
   - {fileID: 3716032039022326421, guid: c61a2d03ae11bc04ebed79086b269c77, type: 3}
   floorPoint: {fileID: 0}
   blockMoveData: {fileID: 11400000, guid: 8d30330a856c2f749848eb1c35030cd5, type: 2}
+  gameCamera: {fileID: 0}
+  popEffect: {fileID: 7226888052703040407, guid: c3bbeb49d894040479b13234d21278dd, type: 3}
+  smokeEffect: {fileID: 7226888052703040407, guid: ebe01f66e0d328a4aaee40d66b7d86c8, type: 3}
