@@ -66,7 +66,14 @@ namespace UI
             deleteModeText.transform.DOScale(1.1f, 1f).SetLoops(-1, LoopType.Yoyo);
             EventManager.Instance.AddListener(GameEvents.DeleteModeActivated, DeleteModeTextActivate);
             
+            //드랍중에 일시정지 방지
+            EventManager.Instance.AddListener(GameEvents.DropBtnClicked,() =>
+                SetEnablePauseButton(false));
+            EventManager.Instance.AddListener(GameEvents.NewBlockSpawned,()=>
+                SetEnablePauseButton(true));
+            
         }
+
 
         private void RegisterButtonEvents()
         { 
@@ -142,6 +149,11 @@ namespace UI
         private void DeleteModeTextActivate(bool activate)
         {
             deleteModeText.enabled = activate;
+        }
+        
+        private void SetEnablePauseButton(bool enable)
+        {
+            pauseButton.interactable = enable;
         }
     }
 }
