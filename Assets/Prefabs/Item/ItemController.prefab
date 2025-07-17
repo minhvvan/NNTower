@@ -50,7 +50,7 @@ MonoBehaviour:
       Value: {fileID: 0}
     - Key: 1
       Value: {fileID: 0}
-    - Key: 3
+    - Key: 2
       Value: {fileID: 0}
   ItemPanels:
     _serializedList:
@@ -58,6 +58,6 @@ MonoBehaviour:
       Value: {fileID: 0}
     - Key: 1
       Value: {fileID: 0}
-    - Key: 3
+    - Key: 2
       Value: {fileID: 0}
   itmData: {fileID: 11400000, guid: ae5783e1d305d9440a0e94f9b9cfb4af, type: 2}
