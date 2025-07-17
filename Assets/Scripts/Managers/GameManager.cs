@@ -204,6 +204,36 @@ public class GameManager : Singleton<GameManager>
     {
         return _blockController;
     }
+    
+    public void OnAdLoadComplete(string result)
+    {
+        if (result == "success")
+        {
+            Debug.Log("광고 로드 성공");
+            // 버튼 활성화 등 처리
+        }
+        else
+        {
+            Debug.Log("광고 로드 실패");
+            // 에러 메시지 등 처리
+        }
+    }
+
+    public void OnRewardedAdComplete(string result)
+    {
+        switch (result)
+        {
+            case "success":
+                Debug.Log("광고 시청 완료 - 보상 지급");
+                break;
+            case "dismissed":
+                Debug.Log("광고 닫힘 - 보상 없음");
+                break;
+            case "error":
+                Debug.Log("광고 에러");
+                break;
+        }
+    }
 }
 
 

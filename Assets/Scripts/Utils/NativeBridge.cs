@@ -24,4 +24,23 @@ public class NativeBridge : MonoBehaviour
             Debug.Log($"진동: {duration}ms");
         #endif
     }
+    
+    public static void ShowRewardedAd()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            CallJS("showAd()");
+#else
+        Debug.Log("광고 보여주기 호출됨");
+#endif
+    }
+
+    // ✅ 광고 로드 함수
+    public static void LoadRewardedAd()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            CallJS("loadAd()");
+#else
+        Debug.Log("광고 로드 호출됨");
+#endif
+    }
 }
