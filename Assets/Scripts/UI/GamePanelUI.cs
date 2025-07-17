@@ -95,7 +95,8 @@ namespace UI
         
         private void UpdateTimer(float sliderValue)
         {
-            timerSlider.value = sliderValue;
+            //타이머 보이는 만큼으로 밸류 값 조정
+            timerSlider.value = sliderValue*0.92f+0.08f;
         }
         
         private void HighlightTimer()
