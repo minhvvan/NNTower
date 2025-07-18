@@ -26,8 +26,6 @@ public class BlockController : MonoBehaviour
     bool isFalling;
     private int currentScore = 0;
     
-    private bool _isDeleteMode = false;
-    
     private bool isRotate;
     private float horizontal;
     private float stableTimer;
@@ -56,34 +54,10 @@ public class BlockController : MonoBehaviour
         EventManager.Instance.AddListener(GameEvents.PanelDragY, OnPanelDragY);
     }
 
-    void Update()
-    {
-        if (_isDeleteMode)
-        {
-            if (Input.GetMouseButtonDown(0))
-            {
-                Vector2 worldPos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-                Collider2D hit = Physics2D.OverlapPoint(worldPos);
-                if (hit != null)
-                {
-                    Rigidbody2D rb = hit.attachedRigidbody;
-                    if (rb != null && blocksRgList.Contains(rb))
-                    {
-                        blocksRgList.Remove(rb);
-                        Instantiate(smokeEffect,rb.transform.position,Quaternion.identity);
-                        Destroy(rb.gameObject);
-                        _isDeleteMode = false;
-                        EventManager.Instance.TriggerEvent(GameEvents.DeleteModeActivated, false);
-                    }
-                }
-            }
-        }
-    }
-
     void FixedUpdate()
     {
         // 떨어지지 않을 때만 체크
-        if (!isFalling && !_isDeleteMode && currentBlock != null)
+        if (!isFalling && currentBlock != null)
         {
             MoveBlock();
             
@@ -229,7 +203,6 @@ public class BlockController : MonoBehaviour
         transform.position = startPos;
         isFalling = false;
         drop = false;
-        _isDeleteMode = false;
         foreach (var block in blocksRgList)
         {
             Destroy(block.gameObject);
@@ -255,7 +228,7 @@ public class BlockController : MonoBehaviour
                     ChangeBlock();
                     break;
                 case ItemType.Remove:
-                    DeleteTouchedBlock();
+                    DeleteBlock();
                     break;
             }
         }
@@ -274,7 +247,6 @@ public class BlockController : MonoBehaviour
     
     private void OnDropBtnClicked()
     {
-        if (_isDeleteMode) return;
         drop = true;
     }
     
@@ -288,11 +260,26 @@ public class BlockController : MonoBehaviour
         Destroy(currentBlock.gameObject);
         currentBlock = CreateBlock(curBlockId);
     }
-    private void DeleteTouchedBlock()
+    private void DeleteBlock()
     {
         if (blocksRgList.Count <= 0) return;
-        _isDeleteMode = true;
-        EventManager.Instance.TriggerEvent(GameEvents.DeleteModeActivated, true);
+
+        float topblockHeight = -10;
+        Rigidbody2D topBlock = null;
+        
+        foreach (var block in blocksRgList)
+        {
+            if (block.GetComponent<Collider2D>().bounds.max.y > topblockHeight)
+            {
+                topBlock = block;
+                topblockHeight = block.GetComponent<Collider2D>().bounds.max.y;
+            }
+        }
+        
+        blocksRgList.Remove(topBlock);
+        Instantiate(smokeEffect, topBlock.position , Quaternion.identity);
+        Destroy(topBlock.gameObject);
+        
     }
     
     private void OnPanelDragY(float deltaY)
@@ -346,7 +333,7 @@ public class BlockController : MonoBehaviour
         Instantiate(popEffect, spawnPos, Quaternion.identity);
     }
 
-    private void SwapCamera(CinemachineCamera nextCam)
+    public void SwapCamera(CinemachineCamera nextCam)
     {
         if (followCamera == nextCam)
         {
@@ -358,5 +345,10 @@ public class BlockController : MonoBehaviour
             followCamera.Priority = 0;
             tiltCamera.Priority = 1;
         }
+    }
+
+    public CinemachineCamera GetTiltCamera()
+    {
+        return tiltCamera;
     }
 }
