@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 40890543888212070}
   - component: {fileID: 306490499048209794}
   - component: {fileID: 5996546981555293337}
-  - component: {fileID: -1738095722807258526}
+  - component: {fileID: 4116688773947373986}
+  - component: {fileID: 1512939938527450532}
   m_Layer: 0
   m_Name: CatBlock5
   m_TagString: Untagged
@@ -79,7 +80,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 3437221331995964108, guid: e6d4f987e2435854baeaf90538c97419, type: 3}
+  m_Sprite: {fileID: -7054500078242138352, guid: a1795af0d9aaca54dbea86085cfbb0b0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -131,7 +132,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   blockID: 4
   isConnect: 0
---- !u!60 &-1738095722807258526
+--- !u!60 &4116688773947373986
 PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -169,7 +170,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.3779892, y: 1.3818359}
+    oldSize: {x: 1.3721296, y: 1.3720703}
     newSize: {x: 0.82470703, y: 0.82479537}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -186,7 +187,7 @@ PolygonCollider2D:
       - {x: -0.46730533, y: 0.5083008}
       - {x: -0.4966035, y: 0.4106445}
       - {x: -0.6098896, y: 0.34130856}
-      - {x: -0.6636029, y: 0.27001953}
+      - {x: -0.64797723, y: 0.24365233}
       - {x: -0.6860648, y: 0.20751952}
       - {x: -0.63723457, y: -0.47998044}
       - {x: -0.5766851, y: -0.5385742}
@@ -196,3 +197,22 @@ PolygonCollider2D:
       - {x: -0.11963407, y: -0.68603516}
       - {x: 0.011230953, y: -0.66748047}
   m_UseDelaunayMesh: 0
+--- !u!114 &1512939938527450532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8338620598255520301}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf50b06c4e56423181a66513b6fc6eae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  collisionPoints: []
+  detectionLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  showGizmos: 1
+  soundCooldown: 0.02
+  isCurrentBlock: 1

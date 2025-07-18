@@ -19,7 +19,7 @@ public class BlockController : MonoBehaviour
     
     //쌓은 블록들의 Rigidbody를 가지고 있는 리스트
     private List<Rigidbody2D> blocksRgList = new List<Rigidbody2D>();
-
+    
     private float spawnHeight;
     private float maxHeight = 0f;
     GameObject currentBlock;
@@ -129,6 +129,7 @@ public class BlockController : MonoBehaviour
                     isFalling = false;
                     currentScore = CalculateScore();
                     EventManager.Instance.TriggerEvent(GameEvents.UpdateScore, currentScore);
+                    
                     currentBlock = CreateBlock();
                     drop = false;
                     yield break;
@@ -146,6 +147,12 @@ public class BlockController : MonoBehaviour
     // 블럭 랜덤 생성함수
     GameObject CreateBlock(int exceptId = -1)
     {
+        // 현재 블록 체크 해제
+        if (currentBlock && currentBlock.TryGetComponent<MultiPointCollisionDetector>(out var detector))
+        {
+            detector.isCurrentBlock = false;
+        }
+        
         int rand = Random.Range(0, block.Count);
         while (rand == exceptId)
         {
