@@ -485,13 +485,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1518328278}
     m_Modifications:
-    - target: {fileID: 2364501214529591387, guid: 8fb50a93b9d7e2f47a3c6b79bef60096, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2364501214529591387, guid: 8fb50a93b9d7e2f47a3c6b79bef60096, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
+    - target: {fileID: 4484629893823428434, guid: 8fb50a93b9d7e2f47a3c6b79bef60096, type: 3}
+      propertyPath: deleteModeText
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7046944350948197574, guid: 8fb50a93b9d7e2f47a3c6b79bef60096, type: 3}
       propertyPath: m_Pivot.x
@@ -576,10 +572,6 @@ PrefabInstance:
     - target: {fileID: 7645499241298500247, guid: 8fb50a93b9d7e2f47a3c6b79bef60096, type: 3}
       propertyPath: m_Name
       value: GamePlayPanel
-      objectReference: {fileID: 0}
-    - target: {fileID: 7645499241298500247, guid: 8fb50a93b9d7e2f47a3c6b79bef60096, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -930,8 +922,8 @@ EdgeCollider2D:
   m_Offset: {x: 0, y: 0}
   m_EdgeRadius: 0
   m_Points:
-  - {x: 10, y: 0}
-  - {x: -10, y: 0}
+  - {x: 50, y: 0}
+  - {x: -50, y: 0}
   m_AdjacentStartPoint: {x: 0, y: 0}
   m_AdjacentEndPoint: {x: 0, y: 0}
   m_UseAdjacentStartPoint: 0
