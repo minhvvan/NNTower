@@ -185,8 +185,8 @@ MonoBehaviour:
     wasColliding: 0
     isColliding: 0
     pointName: Point_7
-  - localPosition: {x: 0.80445254, y: -0.11546242}
-    radius: 0.120821
+  - localPosition: {x: 0.7986642, y: -0.10504365}
+    radius: 0.15786564
     wasColliding: 0
     isColliding: 0
     pointName: Point_8

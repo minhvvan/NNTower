@@ -206,12 +206,12 @@ MonoBehaviour:
     isColliding: 0
     pointName: Point_11
   - localPosition: {x: -0.110913225, y: -0.94957244}
-    radius: 0.08054154
+    radius: 0.10787733
     wasColliding: 0
     isColliding: 0
     pointName: Point_12
   - localPosition: {x: 0.18874697, y: -0.9456808}
-    radius: 0.07859574
+    radius: 0.101375535
     wasColliding: 0
     isColliding: 0
     pointName: Point_13
@@ -221,12 +221,12 @@ MonoBehaviour:
     isColliding: 0
     pointName: Point_14
   - localPosition: {x: 0.29771432, y: -0.47478628}
-    radius: 0.06108311
+    radius: 0.074285805
     wasColliding: 0
     isColliding: 0
     pointName: Point_15
   - localPosition: {x: 0.4086275, y: -0.52926993}
-    radius: 0.05524552
+    radius: 0.07174891
     wasColliding: 0
     isColliding: 0
     pointName: Point_16

@@ -145,8 +145,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   collisionPoints:
-  - localPosition: {x: 0.18697026, y: 0.39209294}
-    radius: 0.47537455
+  - localPosition: {x: 0.21336916, y: 0.41585207}
+    radius: 0.49649358
     wasColliding: 0
     isColliding: 0
     pointName: Point_0
@@ -198,7 +198,7 @@ PolygonCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3982535360001407362}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}

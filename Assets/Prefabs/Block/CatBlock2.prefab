@@ -80,12 +80,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -7653797699316802217, guid: bb5e8ca3d2070f742b3b2a523f67a1a0, type: 3}
+  m_Sprite: {fileID: 2684546473764019758, guid: e4250a2ee622e5642ab68302ae169abe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1.2256389, y: 1.9199219}
+  m_Size: {x: 1.2314986, y: 1.9257812}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -145,8 +145,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   collisionPoints:
-  - localPosition: {x: -0.15117943, y: -0.7806623}
-    radius: 0.270936
+  - localPosition: {x: -0.27380407, y: -0.8275484}
+    radius: 0.19159055
     wasColliding: 0
     isColliding: 0
     pointName: Point_0
@@ -160,8 +160,8 @@ MonoBehaviour:
     wasColliding: 0
     isColliding: 0
     pointName: Point_2
-  - localPosition: {x: 0.4567554, y: 0.21034801}
-    radius: 0.16310441
+  - localPosition: {x: 0.49557328, y: 0.21034771}
+    radius: 0.17574608
     wasColliding: 0
     isColliding: 0
     pointName: Point_3
@@ -185,6 +185,11 @@ MonoBehaviour:
     wasColliding: 0
     isColliding: 0
     pointName: Point_7
+  - localPosition: {x: -0.01442647, y: -0.851159}
+    radius: 0.16852558
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_8
   detectionLayer:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -229,8 +234,8 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.2256389, y: 1.9199219}
-    newSize: {x: 1.2256389, y: 1.9199219}
+    oldSize: {x: 1.2314986, y: 1.9257812}
+    newSize: {x: 1.2314986, y: 1.9257812}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0

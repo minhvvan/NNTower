@@ -80,12 +80,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -6300190614658447100, guid: 5167aca8aeef0cf43b51f81c66dfeb0a, type: 3}
+  m_Sprite: {fileID: -810675194194816458, guid: a3e75bc42cd781f4d9baff4b25a1417f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1.4960938, y: 1.7003729}
+  m_Size: {x: 1.5019532, y: 1.7102458}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -151,12 +151,12 @@ MonoBehaviour:
     isColliding: 0
     pointName: Point_0
   - localPosition: {x: 0.6148886, y: 0.27299953}
-    radius: 0.14406139
+    radius: 0.18238562
     wasColliding: 0
     isColliding: 0
     pointName: Point_1
   - localPosition: {x: -0.6279314, y: 0.29046017}
-    radius: 0.153431
+    radius: 0.1693505
     wasColliding: 0
     isColliding: 0
     pointName: Point_2
@@ -254,8 +254,8 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.4960938, y: 1.7003729}
-    newSize: {x: 1.4960938, y: 1.7003729}
+    oldSize: {x: 1.5019532, y: 1.7102458}
+    newSize: {x: 1.5019532, y: 1.7102458}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
