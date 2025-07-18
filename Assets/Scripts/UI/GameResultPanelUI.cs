@@ -57,8 +57,8 @@ namespace UI
                 SoundManager.Instance.PlaySfx(Constants.SoundName.GameOver);
             }
             
-            bestScoreText.text = highScore.ToString();
-            currentScoreText.text = currentScore.ToString();
+            bestScoreText.text = highScore.ToString("N0");
+            currentScoreText.text = currentScore.ToString("N0");
         }
     }
 }

@@ -138,12 +138,12 @@ namespace UI
         {
             var data = GameManager.Instance.Data;
             if(data == null) return;
-            maxScoreText.text =  data.MaxScore.ToString();
+            maxScoreText.text =  data.MaxScore.ToString("N0");
         }
 
         private void UpdateScore(int score)
         {
-            currentScoreText.text = score.ToString();
+            currentScoreText.text = score.ToString("N0");
         }
 
         private void DeleteModeTextActivate(bool activate)
