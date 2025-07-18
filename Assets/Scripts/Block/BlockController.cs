@@ -326,7 +326,7 @@ public class BlockController : MonoBehaviour
         Instantiate(popEffect, spawnPos, Quaternion.identity);
     }
 
-    private void SwapCamera(CinemachineCamera nextCam)
+    public void SwapCamera(CinemachineCamera nextCam)
     {
         if (followCamera == nextCam)
         {
@@ -338,5 +338,10 @@ public class BlockController : MonoBehaviour
             followCamera.Priority = 0;
             tiltCamera.Priority = 1;
         }
+    }
+
+    public CinemachineCamera GetTiltCamera()
+    {
+        return tiltCamera;
     }
 }
