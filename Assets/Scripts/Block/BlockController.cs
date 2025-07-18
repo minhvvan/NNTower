@@ -148,9 +148,9 @@ public class BlockController : MonoBehaviour
     GameObject CreateBlock(int exceptId = -1)
     {
         // 현재 블록 체크 해제
-        if (currentBlock && currentBlock.TryGetComponent<Block>(out var current))
+        if (currentBlock && currentBlock.TryGetComponent<MultiPointCollisionDetector>(out var detector))
         {
-            current.isCurrentBlock = false;
+            detector.isCurrentBlock = false;
         }
         
         int rand = Random.Range(0, block.Count);
