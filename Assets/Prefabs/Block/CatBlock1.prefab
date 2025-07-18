@@ -131,6 +131,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   blockID: 0
   isConnect: 0
+  isCurrentBlock: 1
 --- !u!60 &4285823078683598496
 PolygonCollider2D:
   m_ObjectHideFlags: 0

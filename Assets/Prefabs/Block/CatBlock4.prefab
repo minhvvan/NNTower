@@ -131,6 +131,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   blockID: 3
   isConnect: 0
+  isCurrentBlock: 1
 --- !u!60 &5379266398723796525
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -169,7 +170,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.91388917, y: 2.0146484}
+    oldSize: {x: 0.9130859, y: 2.014859}
     newSize: {x: 0.46191406, y: 1.0250121}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
