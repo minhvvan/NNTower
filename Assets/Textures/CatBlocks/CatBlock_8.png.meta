@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b4d26c91d6d05ba47a9c99f8eff2f012
+guid: f88db2d50deefbe428f3092252d1ee3a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3569498480689214972
-    second: KakaoTalk_20250714_164843355_01_0
+      213: -2712312707166519392
+    second: KakaoTalk_20250718_162529687_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -72,12 +72,12 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 512
+    maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
     compressionQuality: 50
-    crunchedCompression: 1
+    crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
     ignorePlatformSupport: 0
@@ -98,7 +98,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: WebGL
-    maxTextureSize: 1024
+    maxTextureSize: 512
     resizeAlgorithm: 0
     textureFormat: 47
     textureCompression: 1
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: KakaoTalk_20250714_164843355_01_0
+      name: KakaoTalk_20250718_162529687_0
       rect:
         serializedVersion: 2
-        x: 585
+        x: 581
         y: 1019
-        width: 1897
-        height: 1207
+        width: 1904
+        height: 1213
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -165,8 +165,8 @@ TextureImporter:
         - {x: -461.6465, y: -603.5}
       tessellationDetail: 0
       bones: []
-      spriteID: 40a09383b08967ec0800000000000000
-      internalID: -3569498480689214972
+      spriteID: 0afbf8996fdeb5ad0800000000000000
+      internalID: -2712312707166519392
       vertices: []
       indices: 
       edges: []
@@ -175,7 +175,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 4c46f82d9df42c540a9e4def396101ed
+    spriteID: 52907729528e3204ab88a9583ff8346f
     internalID: 0
     vertices: []
     indices: 
@@ -185,7 +185,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      KakaoTalk_20250714_164843355_01_0: -3569498480689214972
+      KakaoTalk_20250718_162529687_0: -2712312707166519392
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

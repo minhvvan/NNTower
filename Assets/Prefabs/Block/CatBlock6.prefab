@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6651920258824483034}
   - component: {fileID: 4536135758910362516}
   - component: {fileID: 6519062121950998842}
-  - component: {fileID: 5734274051923753700}
+  - component: {fileID: -468304665969803843}
   m_Layer: 0
   m_Name: CatBlock6
   m_TagString: Untagged
@@ -79,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -6458803116077165330, guid: 91458af525b617f4a85ef2a8e02895b8, type: 3}
+  m_Sprite: {fileID: 7571168555509231908, guid: 2fef00cd3f6238e45bbc770a235448cc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -131,7 +131,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   blockID: 5
   isConnect: 0
---- !u!60 &5734274051923753700
+--- !u!60 &-468304665969803843
 PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -169,7 +169,7 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.2598201, y: 1.7011719}
+    oldSize: {x: 1.2617732, y: 1.7060547}
     newSize: {x: 0.63916016, y: 0.85897875}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -177,7 +177,7 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: -0.22852549, y: -0.73046875}
+    - - {x: -0.2500108, y: -0.74365234}
       - {x: -0.09082423, y: -0.790039}
       - {x: -0.007812837, y: -0.7519531}
       - {x: -0.04785363, y: -0.65234375}
