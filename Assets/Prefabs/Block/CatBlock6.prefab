@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4536135758910362516}
   - component: {fileID: 6519062121950998842}
   - component: {fileID: 5734274051923753700}
+  - component: {fileID: 6937241480451930108}
   m_Layer: 0
   m_Name: CatBlock6
   m_TagString: Untagged
@@ -131,7 +132,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   blockID: 5
   isConnect: 0
-  isCurrentBlock: 1
 --- !u!60 &5734274051923753700
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -206,3 +206,22 @@ PolygonCollider2D:
       - {x: -0.42670095, y: -0.85058594}
       - {x: -0.31127658, y: -0.85058594}
   m_UseDelaunayMesh: 0
+--- !u!114 &6937241480451930108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3982535360001407362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf50b06c4e56423181a66513b6fc6eae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  collisionPoints: []
+  detectionLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  showGizmos: 1
+  soundCooldown: 0.02
+  isCurrentBlock: 1
