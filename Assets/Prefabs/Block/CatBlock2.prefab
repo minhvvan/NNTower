@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 3945011026714739831}
   - component: {fileID: 5393694868882674359}
   - component: {fileID: 3363906255926682761}
-  - component: {fileID: 6110666595865267596}
   - component: {fileID: 5971349037231282171}
+  - component: {fileID: 7001739582652302433}
   m_Layer: 0
   m_Name: CatBlock2
   m_TagString: Untagged
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.63183594, y: 0.9732487}
+  m_Size: {x: 1.2256389, y: 1.9199219}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -132,7 +132,66 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   blockID: 1
   isConnect: 0
---- !u!60 &6110666595865267596
+--- !u!114 &5971349037231282171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6016960274397166435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf50b06c4e56423181a66513b6fc6eae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  collisionPoints:
+  - localPosition: {x: -0.15117943, y: -0.7806623}
+    radius: 0.270936
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_0
+  - localPosition: {x: -0.12028599, y: -0.30278873}
+    radius: 0.3488673
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_1
+  - localPosition: {x: -0.50784016, y: -0.057094455}
+    radius: 0.14206958
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_2
+  - localPosition: {x: 0.4567554, y: 0.21034801}
+    radius: 0.16310441
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_3
+  - localPosition: {x: -0.26143277, y: 0.19532275}
+    radius: 0.22320378
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_4
+  - localPosition: {x: 0.04507518, y: 0.4898103}
+    radius: 0.41251695
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_5
+  - localPosition: {x: -0.19231808, y: 0.8714414}
+    radius: 0.1
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_6
+  - localPosition: {x: 0.31251693, y: 0.84139174}
+    radius: 0.1
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_7
+  detectionLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  showGizmos: 1
+  soundCooldown: 0.02
+  isCurrentBlock: 1
+--- !u!60 &7001739582652302433
 PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -171,7 +230,7 @@ PolygonCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 1.2256389, y: 1.9199219}
-    newSize: {x: 0.63183594, y: 0.9732487}
+    newSize: {x: 1.2256389, y: 1.9199219}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -212,22 +271,3 @@ PolygonCollider2D:
       - {x: -0.34272727, y: -0.9599609}
       - {x: 0.021946842, y: -0.9599609}
   m_UseDelaunayMesh: 0
---- !u!114 &5971349037231282171
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6016960274397166435}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bf50b06c4e56423181a66513b6fc6eae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  collisionPoints: []
-  detectionLayer:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  showGizmos: 1
-  soundCooldown: 0.02
-  isCurrentBlock: 1
