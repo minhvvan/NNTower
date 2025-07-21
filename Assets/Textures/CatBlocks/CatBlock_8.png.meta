@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: KakaoTalk_20250718_162529687_0
+      name: CatBlock_8
       rect:
         serializedVersion: 2
         x: 581
@@ -185,7 +185,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      KakaoTalk_20250718_162529687_0: -2712312707166519392
+      CatBlock_8: -2712312707166519392
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -47,7 +47,7 @@ MonoBehaviour:
   SoundDict:
     _serializedList:
     - Key: 1
-      Value: {fileID: 8300000, guid: 2cebe5ef59f447d4d803665e3ecf1a2f, type: 3}
+      Value: {fileID: 8300000, guid: 09f019fe2a95688488ca91704bc136ed, type: 3}
     - Key: 2
       Value: {fileID: 8300000, guid: 69c2d5adf37aa55478c75e9b12be75e9, type: 3}
     - Key: 3
