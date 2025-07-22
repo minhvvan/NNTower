@@ -51,6 +51,14 @@ public class SoundManager : Singleton<SoundManager>
     {
         _bgmSource.Stop();
     }
+    
+    public void ResumeBgm()
+    {
+        if (_bgmSource.clip != null && !_bgmSource.isPlaying)
+        {
+            _bgmSource.Play();
+        }
+    }
 
     public void SetBgmMute(bool bgmMute)
     {

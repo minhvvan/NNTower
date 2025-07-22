@@ -6,22 +6,45 @@ public class NativeBridge : MonoBehaviour
     [DllImport("__Internal")]
     private static extern void CallJS(string jsCode);
     
-    // 점수 공유
+    // Unity → JavaScript (기존)
     public static void ShareScore(int score)
     {
-        #if UNITY_WEBGL && !UNITY_EDITOR
+#if UNITY_WEBGL && !UNITY_EDITOR
             CallJS($"shareScore({score})");
-        #else
-            Debug.Log($"점수 공유: {score}점");
-        #endif
+#else
+        Debug.Log($"점수 공유: {score}점");
+#endif
     }
-    // 진동
+    
     public static void Vibrate(int duration = 100)
     {
-        #if UNITY_WEBGL && !UNITY_EDITOR
+#if UNITY_WEBGL && !UNITY_EDITOR
             CallJS($"vibrate({duration})");
-        #else
-            Debug.Log($"진동: {duration}ms");
-        #endif
+#else
+        Debug.Log($"진동: {duration}ms");
+#endif
+    }
+    
+    // JavaScript → Unity (새로 추가)
+    public void OnAppBackground(string state) 
+    {
+        Debug.Log("앱이 백그라운드로 전환됨: " + state);
+        // 게임 일시정지, 사운드 음소거 등
+        SoundManager.Instance.StopBgm();
+        Time.timeScale = 0f;
+    }
+    
+    public void OnAppForeground(string state) 
+    {
+        Debug.Log("앱이 포그라운드로 전환됨: " + state);
+        // 게임 재개
+        SoundManager.Instance.ResumeBgm();
+        Time.timeScale = 1f;
+    }
+    
+    public void OnAppInactive(string state) 
+    {
+        Debug.Log("앱이 비활성 상태: " + state);
+        // 필요시 처리
     }
 }
