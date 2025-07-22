@@ -130,6 +130,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff1d44dcdc014984aa1b153490839033, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attachPointSprite: {fileID: 6731856131482883228, guid: a607eeffdecd7744a92f0e502dc37a67, type: 3}
   blockID: 4
   isConnect: 0
 --- !u!114 &1512939938527450532
