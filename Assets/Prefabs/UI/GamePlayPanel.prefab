@@ -925,7 +925,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0, y: -110}
+  m_AnchoredPosition: {x: 0, y: -140}
   m_SizeDelta: {x: 936, y: 293}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &3439478001272703764
@@ -1269,7 +1269,6 @@ MonoBehaviour:
   pauseButton: {fileID: 3412963686288498417}
   currentScoreText: {fileID: 719865032028721194}
   maxScoreText: {fileID: 5396400564072434737}
-  deleteModeText: {fileID: 0}
   timerSlider: {fileID: 8901513459892290013}
   timerHighlightColor: {r: 0.95686275, g: 0.5176471, b: 0.5176471, a: 1}
 --- !u!222 &6653890729793851720
@@ -1822,7 +1821,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3027264612383936145, guid: 4791bc1203be85242bda3b00cc9be400, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -440
+      value: -470
       objectReference: {fileID: 0}
     - target: {fileID: 3027264612383936145, guid: 4791bc1203be85242bda3b00cc9be400, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
