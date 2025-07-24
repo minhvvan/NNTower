@@ -38,12 +38,6 @@ namespace UI.Elements
             }
             
             itemButton.interactable = active;
-
-            //광고 기능 만들고 아래 기능 지우기
-            if (GameManager.Instance.GetItemController().GetItemNum(itemType) == 0)
-            {
-                itemButton.interactable = false;
-            }
         }
 
         public void SetItemNum(int num)

@@ -3,6 +3,19 @@ using System.Runtime.InteropServices;
 
 public class NativeBridge : MonoBehaviour
 {
+    private static string GenerateShareMessage(int score) {
+        if (score >= 1000) {
+            return $"🏆 냥냥타워에서 {score}점! 고양이 마스터가 되었다냥! 🐱✨";
+        } 
+        if (score >= 500) {
+            return $"🎉 냥냥타워에서 {score}점 달성! 대단한 실력이다냥! 🐱";
+        } 
+        if (score >= 100) {
+            return $"😺 냥냥타워에서 {score}점! 꽤 잘하는데냥? 🐱";
+        }
+        return $"🐾 냥냥타워에서 {score}점! 연습이 더 필요하다냥~ 🐱";
+    }
+    
     [DllImport("__Internal")]
     private static extern void CallJS(string jsCode);
     
@@ -11,6 +24,26 @@ public class NativeBridge : MonoBehaviour
     {
 #if UNITY_WEBGL && !UNITY_EDITOR
             CallJS($"shareScore({score})");
+#elif UNITY_ANDROID
+        AndroidJavaClass intentClass = new AndroidJavaClass("android.content.Intent");
+        AndroidJavaObject intentObject = new AndroidJavaObject("android.content.Intent");
+
+        // 공유 타입 설정
+        intentObject.Call<AndroidJavaObject>("setAction", intentClass.GetStatic<string>("ACTION_SEND"));
+        intentObject.Call<AndroidJavaObject>("setType", "text/plain");
+
+        // 공유할 텍스트 설정
+        intentObject.Call<AndroidJavaObject>("putExtra", intentClass.GetStatic<string>("EXTRA_TEXT"), GenerateShareMessage(score));
+
+        // 현재 액티비티 가져오기
+        AndroidJavaClass unity = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+        AndroidJavaObject currentActivity = unity.GetStatic<AndroidJavaObject>("currentActivity");
+
+        // 공유 인텐트 시작
+        AndroidJavaObject chooser = intentClass.CallStatic<AndroidJavaObject>(
+            "createChooser", intentObject, "Share via");
+
+        currentActivity.Call("startActivity", chooser);
 #else
         Debug.Log($"점수 공유: {score}점");
 #endif
