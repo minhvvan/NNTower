@@ -15,6 +15,7 @@ public class AdsManager : Singleton<AdsManager>
     #endif
 
     private RewardedAd _rewardedAd;
+    private Action _onRewardedAdShow;
     
     void Start()
     {
@@ -25,5 +26,13 @@ public class AdsManager : Singleton<AdsManager>
     public void ShowRewardedAd(Action action)
     {
         NativeBridge.ShowRewardedAd();
+        _onRewardedAdShow = action;
+    }
+
+    public void EndRewardedAd()
+    {
+        _onRewardedAdShow?.Invoke();
+        _onRewardedAdShow = null;
+        NativeBridge.LoadRewardedAd();
     }
 }

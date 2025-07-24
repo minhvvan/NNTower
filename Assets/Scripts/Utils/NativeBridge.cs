@@ -25,6 +25,26 @@ public class NativeBridge : MonoBehaviour
 #endif
     }
     
+    
+    // ✅ 광고 로드 함수
+    public static void LoadRewardedAd()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            CallJS("loadAd()");
+#else
+        Debug.Log("광고 로드 호출됨");
+#endif
+    }
+    
+    public static void ShowRewardedAd()
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            CallJS("showAd()");
+#else
+        Debug.Log("광고 보여주기 호출됨");
+#endif
+    }
+    
     // JavaScript → Unity (새로 추가)
     public void OnAppBackground(string state) 
     {
@@ -47,23 +67,9 @@ public class NativeBridge : MonoBehaviour
         Debug.Log("앱이 비활성 상태: " + state);
         // 필요시 처리
     }
-    
-    public static void ShowRewardedAd()
-    {
-#if UNITY_WEBGL && !UNITY_EDITOR
-            CallJS("showAd()");
-#else
-        Debug.Log("광고 보여주기 호출됨");
-#endif
-    }
 
-    // ✅ 광고 로드 함수
-    public static void LoadRewardedAd()
+    public void OnShowRewardedAd()
     {
-#if UNITY_WEBGL && !UNITY_EDITOR
-            CallJS("loadAd()");
-#else
-        Debug.Log("광고 로드 호출됨");
-#endif
+        AdsManager.Instance.EndRewardedAd();
     }
 }
