@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 6850603910630033482}
   - component: {fileID: 1355293392701595939}
   - component: {fileID: 4741408096522269537}
-  - component: {fileID: 3123835239215809307}
+  - component: {fileID: 3516641552266086915}
+  - component: {fileID: 742513928698012595}
   m_Layer: 0
   m_Name: CatBlock3
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 3920822554540302983}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.16, y: -1.31, z: 0}
+  m_LocalPosition: {x: -0.322, y: -1.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -79,12 +80,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -6300190614658447100, guid: 5167aca8aeef0cf43b51f81c66dfeb0a, type: 3}
+  m_Sprite: {fileID: -810675194194816458, guid: a3e75bc42cd781f4d9baff4b25a1417f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.75683594, y: 0.85751367}
+  m_Size: {x: 1.5019532, y: 1.7102458}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -129,9 +130,94 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff1d44dcdc014984aa1b153490839033, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attachPointSprite: {fileID: 6731856131482883228, guid: a607eeffdecd7744a92f0e502dc37a67, type: 3}
   blockID: 2
   isConnect: 0
---- !u!60 &3123835239215809307
+--- !u!114 &3516641552266086915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3920822554540302983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf50b06c4e56423181a66513b6fc6eae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  collisionPoints:
+  - localPosition: {x: 0.23458485, y: -0.70074654}
+    radius: 0.14210497
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_0
+  - localPosition: {x: 0.6148886, y: 0.27299953}
+    radius: 0.18238562
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_1
+  - localPosition: {x: -0.6279314, y: 0.29046017}
+    radius: 0.1693505
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_2
+  - localPosition: {x: -0.20293847, y: -0.7433473}
+    radius: 0.1433239
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_3
+  - localPosition: {x: -0.32004806, y: 0.7497427}
+    radius: 0.11481708
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_4
+  - localPosition: {x: 0.16298762, y: 0.77641326}
+    radius: 0.1118537
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_5
+  - localPosition: {x: 0.3081948, y: 0.19262159}
+    radius: 0.1622316
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_6
+  - localPosition: {x: -0.08297539, y: 0.41487753}
+    radius: 0.3607801
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_7
+  - localPosition: {x: -0.056304544, y: -0.38524294}
+    radius: 0.2837314
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_8
+  - localPosition: {x: -0.27856043, y: -0.18965828}
+    radius: 0.12963408
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_9
+  - localPosition: {x: 0.09482959, y: -0.07704878}
+    radius: 0.14445111
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_10
+  - localPosition: {x: -0.4178408, y: 0.18373156}
+    radius: 0.1
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_11
+  - localPosition: {x: -0.31708482, y: 0.011853576}
+    radius: 0.1
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_12
+  detectionLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  showGizmos: 1
+  soundCooldown: 0.02
+  isCurrentBlock: 1
+--- !u!60 &742513928698012595
 PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -169,8 +255,8 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.4974098, y: 1.7001953}
-    newSize: {x: 0.75683594, y: 0.85751367}
+    oldSize: {x: 1.5019532, y: 1.7102458}
+    newSize: {x: 1.5019532, y: 1.7102458}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0

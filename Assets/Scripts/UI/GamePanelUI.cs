@@ -30,7 +30,6 @@ namespace UI
         [Header("Text")]
         [SerializeField] private TMP_Text currentScoreText;
         [SerializeField] private TMP_Text maxScoreText;
-        [SerializeField] private TMP_Text deleteModeText;
         
         [Header("Timer")]
         [SerializeField] private Slider timerSlider;
@@ -62,9 +61,6 @@ namespace UI
             // Timer Binding
             EventManager.Instance.AddListener(GameEvents.TimerProgress, UpdateTimer);
             EventManager.Instance.AddListener(GameEvents.Time30Alert, HighlightTimer);
-
-            deleteModeText.transform.DOScale(1.1f, 1f).SetLoops(-1, LoopType.Yoyo);
-            EventManager.Instance.AddListener(GameEvents.DeleteModeActivated, DeleteModeTextActivate);
             
             //드랍중에 일시정지 방지
             EventManager.Instance.AddListener(GameEvents.DropBtnClicked,() =>
@@ -138,18 +134,14 @@ namespace UI
         {
             var data = GameManager.Instance.Data;
             if(data == null) return;
-            maxScoreText.text =  data.MaxScore.ToString();
+            maxScoreText.text =  data.MaxScore.ToString("N0");
         }
 
         private void UpdateScore(int score)
         {
-            currentScoreText.text = score.ToString();
+            currentScoreText.text = score.ToString("N0");
         }
-
-        private void DeleteModeTextActivate(bool activate)
-        {
-            deleteModeText.enabled = activate;
-        }
+        
         
         private void SetEnablePauseButton(bool enable)
         {

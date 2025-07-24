@@ -16,7 +16,7 @@ namespace UI.BaseUI
             gameObject.SetActive(true);
             
             backBlurImage.color = new Color(0,0,0,0f);
-            backBlurImage.DOFade(.6f, fadeTime);
+            backBlurImage.DOFade(.95f, fadeTime);
             
             UIAnimationUtil.PopupShow(rectTransform, 0.2f, onShowCallback);
         }

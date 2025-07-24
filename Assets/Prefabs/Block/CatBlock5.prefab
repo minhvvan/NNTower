@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 40890543888212070}
   - component: {fileID: 306490499048209794}
   - component: {fileID: 5996546981555293337}
-  - component: {fileID: 4116688773947373986}
+  - component: {fileID: 1512939938527450532}
+  - component: {fileID: 2436290193457453415}
   m_Layer: 0
   m_Name: CatBlock5
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 8338620598255520301}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.6066276, y: 2.1276293, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -79,12 +80,12 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -7054500078242138352, guid: a1795af0d9aaca54dbea86085cfbb0b0, type: 3}
+  m_Sprite: {fileID: 3437221331995964108, guid: e6d4f987e2435854baeaf90538c97419, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.82470703, y: 0.82479537}
+  m_Size: {x: 1.3779892, y: 1.3818359}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -129,9 +130,84 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff1d44dcdc014984aa1b153490839033, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attachPointSprite: {fileID: 6731856131482883228, guid: a607eeffdecd7744a92f0e502dc37a67, type: 3}
   blockID: 4
   isConnect: 0
---- !u!60 &4116688773947373986
+--- !u!114 &1512939938527450532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8338620598255520301}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf50b06c4e56423181a66513b6fc6eae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  collisionPoints:
+  - localPosition: {x: 0.4532611, y: 0.4315047}
+    radius: 0.27405232
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_0
+  - localPosition: {x: 0.02900871, y: 0.4858961}
+    radius: 0.22691315
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_1
+  - localPosition: {x: 0.5040266, y: 0.1414175}
+    radius: 0.19427833
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_2
+  - localPosition: {x: 0.06164359, y: -0.5149048}
+    radius: 0.19065227
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_3
+  - localPosition: {x: 0.2320698, y: -0.15229577}
+    radius: 0.25954795
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_4
+  - localPosition: {x: -0.47864392, y: 0.1849306}
+    radius: 0.23053925
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_5
+  - localPosition: {x: -0.4713917, y: -0.13416532}
+    radius: 0.23053923
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_6
+  - localPosition: {x: -0.40249604, y: -0.34085247}
+    radius: 0.27405232
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_7
+  - localPosition: {x: -0.097904444, y: -0.5185309}
+    radius: 0.17977399
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_8
+  - localPosition: {x: -0.43513083, y: 0.42062646}
+    radius: 0.1
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_9
+  - localPosition: {x: -0.20668714, y: 0.41700032}
+    radius: 0.15439135
+    wasColliding: 0
+    isColliding: 0
+    pointName: Point_10
+  detectionLayer:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  showGizmos: 1
+  soundCooldown: 0.02
+  isCurrentBlock: 1
+--- !u!60 &2436290193457453415
 PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -169,8 +245,8 @@ PolygonCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.3721296, y: 1.3720703}
-    newSize: {x: 0.82470703, y: 0.82479537}
+    oldSize: {x: 1.3779892, y: 1.3818359}
+    newSize: {x: 1.3779892, y: 1.3818359}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -186,7 +262,7 @@ PolygonCollider2D:
       - {x: -0.46730533, y: 0.5083008}
       - {x: -0.4966035, y: 0.4106445}
       - {x: -0.6098896, y: 0.34130856}
-      - {x: -0.64797723, y: 0.24365233}
+      - {x: -0.6636029, y: 0.27001953}
       - {x: -0.6860648, y: 0.20751952}
       - {x: -0.63723457, y: -0.47998044}
       - {x: -0.5766851, y: -0.5385742}
