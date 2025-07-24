@@ -68,8 +68,18 @@ public class NativeBridge : MonoBehaviour
         // 필요시 처리
     }
 
+    // 광고 재생
     public void OnShowRewardedAd()
     {
+        SoundManager.Instance.StopBgm();
+        Time.timeScale = 0f;
+    }
+
+    // 광고 
+    public void OnEndRewardedAd()
+    {
+        Time.timeScale = 1f;
+        SoundManager.Instance.ResumeBgm();
         AdsManager.Instance.EndRewardedAd();
     }
 }
