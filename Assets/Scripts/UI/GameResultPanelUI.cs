@@ -3,6 +3,7 @@ using Managers;
 using TMPro;
 using UI.BaseUI;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 using Utils;
 
@@ -12,7 +13,7 @@ namespace UI
     {
         [SerializeField] private Button restartButton;
         [SerializeField] private Button mainMenuButton;
-        [SerializeField] private Button scoreShareButton;
+        [SerializeField] private Button openLeaderBoardButton;
         [SerializeField] private TMP_Text currentScoreText;
         [SerializeField] private TMP_Text bestScoreText;
 
@@ -22,7 +23,7 @@ namespace UI
         {
             restartButton.onClick.AddListener(OnRestartButtonClick);
             mainMenuButton.onClick.AddListener(OnMainMenuButtonClick);
-            scoreShareButton.onClick.AddListener(OnScoreShareButtonClick);
+            openLeaderBoardButton.onClick.AddListener(OnLeaderBoardButtonClick);
         }
 
         private void OnRestartButtonClick()
@@ -31,9 +32,9 @@ namespace UI
             GameManager.Instance.ResetGame();
         }
         
-        private void OnScoreShareButtonClick()
+        private void OnLeaderBoardButtonClick()
         {
-            NativeBridge.ShareScore(_currentScore);
+            NativeBridge.OpenLeaderBoard();
         }
 
         private void OnMainMenuButtonClick()

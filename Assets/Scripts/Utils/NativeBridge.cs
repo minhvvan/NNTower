@@ -25,6 +25,24 @@ public class NativeBridge : MonoBehaviour
 #endif
     }
     
+    public static void OpenLeaderBoard() 
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        CallJS("openLeaderBoard()");
+#else
+        Debug.Log("리더보드 열기");            
+#endif
+    }
+    
+    public static void SubmitScore(int score) 
+    {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        CallJS($"submitScore({score})");
+#else
+        Debug.Log($"점수 공유: {score}점");       
+#endif
+    }
+    
     // JavaScript → Unity (새로 추가)
     public void OnAppBackground(string state) 
     {

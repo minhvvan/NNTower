@@ -56,15 +56,6 @@ public class GameManager : Singleton<GameManager>
         }
     }
 
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            SaveGameData(0);
-        }
-    }
-
-
     private IEnumerator ChangeStateWithTransition(GameState nextState)
     {
         // 트랜지션 활성화
@@ -151,6 +142,7 @@ public class GameManager : Singleton<GameManager>
     {
         if (score <= Data.MaxScore) return;
         Data.MaxScore = score;
+        NativeBridge.SubmitScore(score);
         SaveGameData();
     }
 
