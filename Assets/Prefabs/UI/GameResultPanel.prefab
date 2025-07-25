@@ -46,7 +46,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 268513286033892026}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
   m_Name: 
@@ -266,7 +266,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC810\uC218 \uACF5\uC720\uD558\uAE30\n"
+  m_text: "\uB7AD\uD0B9\uBCF4\uAE30"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8b6f8af6214093f478500d965b27749a, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 128629309031c7246a06c3cf39ad4a9b, type: 2}
@@ -491,7 +491,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &736083709433203213
 RectTransform:
   m_ObjectHideFlags: 0
@@ -567,7 +567,7 @@ MonoBehaviour:
   fadeTime: 0.2
   restartButton: {fileID: 2611012003690570804}
   mainMenuButton: {fileID: 6115193562965687370}
-  scoreShareButton: {fileID: 8978787999304651411}
+  openLeaderBoardButton: {fileID: 8978787999304651411}
   currentScoreText: {fileID: 2554626315504900901}
   bestScoreText: {fileID: 627470053941223331}
 --- !u!1 &3308967618726411488
@@ -700,7 +700,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 37.85
+  m_fontSize: 38.05
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -1141,7 +1141,7 @@ GameObject:
   - component: {fileID: 52279533214017383}
   - component: {fileID: 8978787999304651411}
   m_Layer: 5
-  m_Name: BtnScoreShare
+  m_Name: BtnLeaderBoard
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1164,7 +1164,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 360.5, y: -276.5}
+  m_AnchoredPosition: {x: 360.5, y: -148.66666}
   m_SizeDelta: {x: 721, y: 144.33333}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1175629396953103304
@@ -1268,7 +1268,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4344428517505621383
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1445,7 +1445,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 360.5, y: -480.8333}
+  m_AnchoredPosition: {x: 360.5, y: -353}
   m_SizeDelta: {x: 721, y: 144.33333}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3137636687539962860

@@ -10,6 +10,7 @@ namespace UI
     {
         [SerializeField] private Button startButton;
         [SerializeField] private Button settingButton;
+        [SerializeField] private Button leaderBoardButton;
         [SerializeField] private Image logoImage;
 
         private Sequence _logoSequence;
@@ -25,6 +26,7 @@ namespace UI
             
             startButton.onClick.AddListener(OnStartButtonClick);
             settingButton.onClick.AddListener(OnSettingButtonClick);
+            leaderBoardButton.onClick.AddListener(OnOpenLeaderBoardButtonClick);
         }
 
         private void OnStartButtonClick()
@@ -35,6 +37,11 @@ namespace UI
         private void OnSettingButtonClick()
         {
             UIManager.Instance.ShowPanel(Constants.UIName.SettingsPanelUI);
+        }
+
+        private void OnOpenLeaderBoardButtonClick()
+        {
+            NativeBridge.OpenLeaderBoard();
         }
 
         public override void Show(Action onShowCallback = null)
@@ -57,9 +64,11 @@ namespace UI
             // 초기 상태 설정
             var startButtonRect = startButton.GetComponent<RectTransform>();
             var settingButtonRect = settingButton.GetComponent<RectTransform>();
-        
+            var leaderBoardButtonRect = leaderBoardButton.GetComponent<RectTransform>();
+            
             startButtonRect.localScale = Vector3.zero;
             settingButtonRect.localScale = Vector3.zero;
+            leaderBoardButtonRect.localScale = Vector3.zero;
         
             var originLogoPos = logoImage.rectTransform.anchoredPosition;
             logoImage.rectTransform.anchoredPosition = new Vector2(originLogoPos.x, Screen.height);
@@ -75,6 +84,7 @@ namespace UI
                     }
                 })
                 .Append(startButtonRect.DOScale(1f, .8f).SetEase(Ease.OutBack))
+                .Join(leaderBoardButtonRect.DOScale(1f, .8f).SetEase(Ease.OutBack))
                 .Join(settingButtonRect.DOScale(1f, .8f).SetEase(Ease.OutBack))
                 .OnComplete(() =>
                 {
